@@ -3,7 +3,7 @@ baseline_schema: "3.0"
 pack: "slide-motions"
 document: "sourcecode"
 status: "active"
-updated: "2026-11-15"
+updated: "2026-12-09"
 code_ref: "uncommitted"
 ---
 
@@ -15,11 +15,15 @@ code_ref: "uncommitted"
 |---|---|
 | `slide-motions/` (skill folder) | The unit the junction tool links into `agents` and `claude` skill targets |
 | `slide-motions/SKILL.md` | Entry: Step 0 (resolve official skills), Step 1 (detect the stage), slide rules, reading table into the official skill folders, hand-off. Frontmatter holds `name` and `description` only |
-| `slide-motions/references/live-motion.md` | Own work: stand-in clock playthrough and ambient loops |
-| `slide-motions/references/resolve-upstream.md` | Own work: Step 0 in full (client, search locations, mode) |
-| `slide-motions/references/install-upstream.md` | Own work: install routes per client and scope, asked before running |
-| `slide-motions/references/project-workflow.md` | Own work: Step 1 in full (stage, intake, content file, folder layout, generator, toolchain, `.gitignore`, README) |
-| `slide-motions/references/deck-site.md` | Own work: cover thumbnails, the homepage of all decks, the GitHub Pages deploy, `slide/site.json`, install into a deck repository, verification |
+| `slide-motions/references/` | Own work, one folder per concern, never deeper (SLM-D32) |
+| `slide-motions/references/upstream/resolve.md` | Step 0 in full (client, search locations, mode) |
+| `slide-motions/references/upstream/install.md` | Install routes per client and scope, asked before running |
+| `slide-motions/references/workflow/stages.md` | Step 1: the stage table and which file runs next |
+| `slide-motions/references/storyline/discover.md` | Intake questions |
+| `slide-motions/references/storyline/outline-words.md` | Content file sections, script, verified figures |
+| `slide-motions/references/build/repo-layout.md` | Folder layout, generator, toolchain, `.gitignore`, README |
+| `slide-motions/references/build/live-motion.md` | Stand-in clock playthrough and ambient loops |
+| `slide-motions/references/site/deck-site.md` | Cover thumbnails, the homepage of all decks, the GitHub Pages deploy, `slide/site.json`, install into a deck repository, verification |
 | `slide-motions/scripts/` | Own work, copied unchanged into a deck repository (SLM-D31): `decks.mjs` (finds decks), `thumbs.mjs` (`npm run thumbs`), `build-site.mjs` (`npm run site`), `pages.yml` (becomes `.github/workflows/pages.yml`); each headed `slide-motions site v1` |
 | `AGENTS.md` | Rules for an agent improving the skill: where a change goes, constraints, checks, upstream pairing and update procedure, pack records, approval |
 | `README.md`, `LICENSE` | Repo front page, Apache-2.0 text for own work |
@@ -29,4 +33,4 @@ code_ref: "uncommitted"
 
 ## Reading flow
 
-The agent loads `SKILL.md`, which sends it first to `references/resolve-upstream.md` (Step 0): identify its client, find `slideshow` and `hyperframes` (skill list, plugin root, standalone stores), and read `references/install-upstream.md` only when they are missing. Step 1 sends it to `references/project-workflow.md` before any file is written, to settle the stage and where content and decks go. It then reads the stock `slideshow` skill and applies the layer in `SKILL.md`. The reading table sends it to one file per need inside the official skill folders found in Step 0. `deck-site.md` is read once a deck is built and the person wants its cover, a homepage or a deploy; it sends the agent to the engine files in `scripts/`. `live-motion.md` is read only when the deck should animate while presented; the official `slideshow` skill's `references/standalone-harness.md` only for a deck opened without `present`, with the npm script paths given in the reading table.
+The agent loads `SKILL.md`, which sends it first to `references/upstream/resolve.md` (Step 0): identify its client, find `slideshow` and `hyperframes` (skill list, plugin root, standalone stores), and read `references/upstream/install.md` only when they are missing. Step 1 sends it to `references/workflow/stages.md` before any file is written, to settle the stage; that table sends it on to the intake (`storyline/discover.md`), the content file (`storyline/outline-words.md`) and where content and decks go (`build/repo-layout.md`). It then reads the stock `slideshow` skill and applies the layer in `SKILL.md`. The reading table sends it to one file per need inside the official skill folders found in Step 0. `site/deck-site.md` is read once a deck is built and the person wants its cover, a homepage or a deploy; it sends the agent to the engine files in `scripts/`. `build/live-motion.md` is read only when the deck should animate while presented; the official `slideshow` skill's `references/standalone-harness.md` only for a deck opened without `present`, with the npm script paths given in the reading table.

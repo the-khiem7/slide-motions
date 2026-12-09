@@ -3,7 +3,7 @@ baseline_schema: "3.0"
 pack: "slide-motions"
 document: "roadmap"
 status: "active"
-updated: "2026-11-15"
+updated: "2026-12-09"
 code_ref: "uncommitted"
 ---
 
@@ -21,8 +21,17 @@ code_ref: "uncommitted"
 | SLM-P6 | Deck project workflow and lessons from the vLLM deck | SLM-P1 | complete |
 | SLM-P7 | GitHub Pages deploy pilot in S4 | SLM-P6 | in progress |
 | SLM-P8 | Carry deploy and thumbnail into the skill | SLM-P7 | in progress |
+| SLM-P9 | References grouped by concern | SLM-P6, SLM-P8 | complete |
+| SLM-P10 | Storyline phases | SLM-P9 | planned |
+| SLM-P11 | FCAJ theme | SLM-P9 | planned |
+| SLM-P12 | Benchmark on the VPC Peering and Transit Gateway talk | SLM-P10, SLM-P11 | planned |
 
 ## Next action
+
+Phases 10 to 12 (SLM-P10 storyline, SLM-P11 FCAJ theme, SLM-P12 benchmark), in that order, approved by the user 2026-12-09:
+
+- Commit each phase locally with `commit-composer-max`, no ticket reference; never push.
+- SLM-P12 runs in `C:\.repos\Personal\the-khiem7\cloudmastery` with a flat layout (SLM-Q5) and its own pack from `baselinedocs-init`; only what concerns the skill comes back to this pack.
 
 Phase 7 (SLM-P7, GitHub Pages deploy pilot), in `C:\.repos\Personal\S4`:
 
@@ -103,3 +112,32 @@ Phase 7 (SLM-P7, GitHub Pages deploy pilot), in `C:\.repos\Personal\S4`:
 - Evidence: the four engine files are byte-identical to S4's (`cmp`). Installed by the steps of `deck-site.md` into a fresh scratch repository (no `slide/site.json`, no `src/build.mjs`, `origin` `https://github.com/someone/demo-decks.git`, `node_modules` junctioned to S4's): `npm run site` built it with title `demo-decks`, `lang` en, a not-built card linking `blob/main/content/demo/other.md`, and `npm run thumbs` wrote a 15 KB `cover.webp`; the scratch repository and the junction were removed and S4's `node_modules` checked intact. `AGENTS.md` checks: no `../` in `SKILL.md`, every named reference present and every reference named, 15 official paths ok at `v0.9.41`, no en or em dash, description 869 characters. Lesson for the verification text: cover images use `loading="lazy"`; right after `load` they read `complete` false and width 0, and 960 after 1.5 s.
 - Acceptance: the live site of SLM-P7 builds from the files in `slide-motions/scripts/`; a fresh session installs them from `deck-site.md`.
 - Not run: the workflow on GitHub, the live site, a fresh session reading `deck-site.md`, an engine run in a repository other than S4 with a real `site.json` of another look, the split toolchain (SLM-Q4).
+
+## SLM-P9: Phase 9 - References grouped by concern
+
+- Deliver: `slide-motions/references/` regrouped into `upstream/` (`resolve.md`, `install.md`), `workflow/stages.md`, `storyline/` (`discover.md`, `outline-words.md`), `build/` (`repo-layout.md`, `live-motion.md`) and `site/deck-site.md` by `git mv`; `project-workflow.md` split verbatim into the stage table, the intake, the content file and the layout; `SKILL.md` Step 0, Step 1 and the reading table; `AGENTS.md` "Reference layout", paths and a recursive reference check; `README.md` layout rows.
+- Status: complete, uncommitted.
+- Evidence, 2026-12-09: no `../` in `SKILL.md`; the reference paths named in `SKILL.md` equal the files found under `references/` in every subfolder; no en or em dash in `AGENTS.md`, `README.md` or the skill folder; description 869 characters; the 15 official paths of the reading table exist at `v0.9.41` (`gh api`); no old file name left in `AGENTS.md`, `README.md` or the skill folder. No rule text changed, so no deck was rebuilt.
+- Decisions: SLM-D32.
+
+## SLM-P10: Phase 10 - Storyline phases
+
+- Deliver: `references/storyline/discover.md` (intake, research, two or three story angles), `outline-words.md` (assertion titles, numbered revision rounds, content file), `outline-visual.md` (visual type, metaphor, motion beats, storyboard snapshots); `workflow/stages.md` Brainstorm row; `SKILL.md` reading rows.
+- Status: planned.
+- Acceptance: the `AGENTS.md` checks pass; the phases are run for real in SLM-P12.
+- Decisions: SLM-D33.
+
+## SLM-P11: Phase 11 - FCAJ theme
+
+- Deliver: `slide-motions/theme/fcaj/` with `THEME.md`, `theme.css`, CSS and SVG backgrounds, WebP assets at 2560x1440 for the ribbon and illustration, the logo as lossless WebP, header, footer, left stripe, `closing-qr.md`, GSAP background motion; `AGENTS.md` theme layout rule; `SKILL.md` theme step.
+- Source: `.requirement/base-slide/1.pptx` to `3.pptx` (git-ignored), 1920x1080 slides with default masters, every element placed per slide.
+- Status: planned.
+- Acceptance: each rebuilt background snapshot side by side with its source; a demo deck passes `check --json` and plays in `present`.
+- Decisions: SLM-D34 to SLM-D37.
+
+## SLM-P12: Phase 12 - Benchmark on the VPC Peering and Transit Gateway talk
+
+- Scope: the user's section at FCAJ x FPT University Cloud Mastery, event day "CloudOps - Enterprise In Action", audience bootcamp students learning AWS; tech stack VPC Peering and Transit Gateway; the section title comes out of the discover phase. Repository `C:\.repos\Personal\the-khiem7\cloudmastery`, new git repository, no remote.
+- Deliver: the deck built through SLM-P10 with the FCAJ theme; a topic pack there.
+- Status: planned.
+- Acceptance: rounds of outline revision counted; every slide titled by an assertion; motion explains the mechanism (peering mesh against the transit hub); theme matches the sample decks in snapshots; `check --json` clean; `present` played live.
