@@ -25,6 +25,7 @@ code_ref: "uncommitted"
 | `slide-motions/references/build/repo-layout.md` | Folder layout, generator, toolchain, `.gitignore`, README |
 | `slide-motions/references/build/live-motion.md` | Stand-in clock playthrough and ambient loops |
 | `slide-motions/references/site/deck-site.md` | Cover thumbnails, the homepage of all decks, the GitHub Pages deploy, `slide/site.json`, install into a deck repository, verification |
+| `slide-motions/theme/` | Brand templates, one folder per template, applied only when named (SLM-D34); the FCAJ template is described in the pack `theme-fcaj` |
 | `slide-motions/scripts/` | Own work, copied unchanged into a deck repository (SLM-D31): `decks.mjs` (finds decks), `thumbs.mjs` (`npm run thumbs`), `build-site.mjs` (`npm run site`), `pages.yml` (becomes `.github/workflows/pages.yml`); each headed `slide-motions site v1` |
 | `AGENTS.md` | Rules for an agent improving the skill: where a change goes, constraints, checks, upstream pairing and update procedure, pack records, approval |
 | `README.md`, `LICENSE` | Repo front page, Apache-2.0 text for own work |

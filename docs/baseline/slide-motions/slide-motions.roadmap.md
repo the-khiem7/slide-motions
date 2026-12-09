@@ -23,7 +23,7 @@ code_ref: "uncommitted"
 | SLM-P8 | Carry deploy and thumbnail into the skill | SLM-P7 | in progress |
 | SLM-P9 | References grouped by concern | SLM-P6, SLM-P8 | complete |
 | SLM-P10 | Storyline phases | SLM-P9 | in progress |
-| SLM-P11 | FCAJ theme | SLM-P9 | planned |
+| SLM-P11 | FCAJ theme | SLM-P9 | complete |
 | SLM-P12 | Benchmark on the VPC Peering and Transit Gateway talk | SLM-P10, SLM-P11 | planned |
 
 ## Next action
@@ -31,6 +31,7 @@ code_ref: "uncommitted"
 Phases 10 to 12 (SLM-P10 storyline, SLM-P11 FCAJ theme, SLM-P12 benchmark), in that order, approved by the user 2026-12-09:
 
 - Commit each phase locally with `commit-composer-max`, no ticket reference; never push.
+- SLM-P11 is delivered and uncommitted; the user approves its commit grouping. SLM-P12 starts only when the user asks, and decides there whether the local GSAP copy (FCAJ-D8 in pack `theme-fcaj`) becomes a general build rule.
 - SLM-P12 runs in `C:\.repos\Personal\the-khiem7\cloudmastery` with a flat layout (SLM-Q5) and its own pack from `baselinedocs-init`; only what concerns the skill comes back to this pack.
 
 Phase 7 (SLM-P7, GitHub Pages deploy pilot), in `C:\.repos\Personal\S4`:
@@ -131,11 +132,10 @@ Phase 7 (SLM-P7, GitHub Pages deploy pilot), in `C:\.repos\Personal\S4`:
 
 ## SLM-P11: Phase 11 - FCAJ theme
 
-- Deliver: `slide-motions/theme/fcaj/` with `THEME.md`, `theme.css`, CSS and SVG backgrounds, WebP assets at 2560x1440 for the ribbon and illustration, the logo as lossless WebP, header, footer, left stripe, `closing-qr.md`, GSAP background motion; `AGENTS.md` theme layout rule; `SKILL.md` theme step.
-- Source: `.requirement/base-slide/1.pptx` to `3.pptx` (git-ignored), 1920x1080 slides with default masters, every element placed per slide.
-- Status: planned.
-- Acceptance: each rebuilt background snapshot side by side with its source; a demo deck passes `check --json` and plays in `present`.
-- Decisions: SLM-D34 to SLM-D37.
+- Deliver: the skill side of the theme: `AGENTS.md` "Theme layout", a "Where an improvement goes" row and two checks; `SKILL.md` "Themes (only when named)", two reading rows and the description (1014 characters); `README.md` feature line and layout row. The theme itself, its evidence and its decisions live in the pack `theme-fcaj` (FCAJ-P1 and FCAJ-D1 to FCAJ-D10).
+- Status: complete, uncommitted.
+- Evidence, 2026-12-09: no `../` in `SKILL.md`; the reference and theme paths named in `SKILL.md` equal the files found under `references/` and `theme/`; no en or em dash in the changed files; description 1014 characters; the demo deck of FCAJ-P1 passes `check --json`.
+- Decisions: SLM-D34. SLM-D35, SLM-D36 and SLM-D37 (backgrounds, closing QR, brand assets) and SLM-Q6, SLM-Q7, SLM-Q8, SLM-Q9 and SLM-Q10 (raster size, aurora backgrounds, font, page number, GSAP copy) moved to the pack `theme-fcaj` as FCAJ-D1 to FCAJ-D8.
 
 ## SLM-P12: Phase 12 - Benchmark on the VPC Peering and Transit Gateway talk
 

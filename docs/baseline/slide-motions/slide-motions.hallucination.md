@@ -46,10 +46,7 @@ code_ref: "uncommitted"
 | SLM-D31 | Site engine shared across repositories, per-repository `slide/site.json` | decided | SLM-Q3, SLM-D25, SLM-D26, SLM-Q4 |
 | SLM-D32 | References grouped by concern, two levels deep | decided | SLM-D13 |
 | SLM-D33 | Storyline phases: discover, word outline, visual and motion outline with storyboard | decided | SLM-D21, SLM-D32 |
-| SLM-D34 | Template themes in `theme/<name>/`, identity only, called by name | decided | SLM-D35, SLM-D36, SLM-D37 |
-| SLM-D35 | Theme backgrounds as CSS or SVG, raster only when not reproducible | decided | SLM-D34 |
-| SLM-D36 | Closing QR slide belongs to the FCAJ theme only | decided | SLM-D34 |
-| SLM-D37 | FCAJ and AWS brand assets committed to the repository | decided | SLM-D34, SLM-Q2 |
+| SLM-D34 | Template themes in `theme/<name>/`, identity only, called by name | decided | - |
 | SLM-Q1 | Drop the usage beacon | open | - |
 | SLM-Q2 | Licence status of a skill derived from the official `slideshow` | open | SLM-D3 |
 | SLM-Q4 | Site engine under a split toolchain | open | SLM-D16, SLM-D31 |
@@ -299,27 +296,6 @@ code_ref: "uncommitted"
 - Why: object layouts turned into rules make every later deck look the same and limit the creative work [user]; the FCAJ theme serves only the FCAJ Hall events [user].
 - What breaks if ignored: decks converge on the cards and stat tiles of the sample deck; a deck for another event silently gets FCAJ branding.
 - Rejected: three tiers with component tokens in the theme and general design rules in `references/design/` - the user chose to drop object rules for creative freedom [user]. Activation when a deck repository declares the theme - the user wants it called directly [user].
-
-### SLM-D35: Theme backgrounds as CSS or SVG, raster only when not reproducible
-
-- Decision: a theme background is rebuilt in CSS or SVG when a side-by-side snapshot against the source matches; only what cannot be rebuilt (the glossy 3D ribbon, illustrations) ships as WebP at 2560x1440. Background motion uses GSAP, since the runtime freezes CSS animation. Decided by the user, 2026-12-09.
-- Why: CSS and SVG stay sharp at any size and can move with GSAP [user]; Full HD blurs on a 40-50 inch hall TV and on a projector, so a raster takes 2K [user].
-- Evidence 2026-12-09, first trial at 1920x1080 in headless Chrome against the sources from the sample decks: navy glow and the two PowerPoint gradient fills close in CSS; the four aurora sweeps right in colour, curve shape needing tuning; the cube pattern right in stroke style through SVG `<use>`; the light arc short of the 3D form; the glossy ribbon not reproducible in layered SVG [agent].
-- Rejected: WebP at 1920x1080 - blurs on hall screens [user]. Gradients exported as images - static and heavier [user].
-
-### SLM-D36: Closing QR slide belongs to the FCAJ theme only
-
-- Decision: the closing slide with QR codes (default LinkedIn and the deck's GitHub repository) and its method live in `theme/fcaj/closing-qr.md`, not in the general rules; the codes are generated locally as inline SVG, never through an online QR service, and the QR image of the sample deck is not reused. Decided by the user, 2026-12-09.
-- Why: FCAJ talks are public speaking, where QR codes at the end are good practice [user]; the method stays out of the main rules [user]; an online generator would receive the person's URLs [agent].
-- What breaks if ignored: every deck of every theme gets a QR slide it may not want.
-- Rejected: the method shared by every deck as an option, on by default for FCAJ - the user kept it in the theme [user].
-
-### SLM-D37: FCAJ and AWS brand assets committed to the repository
-
-- Decision: the FCAJ theme commits the AWS and First Cloud AI Journey logo, the copyright line and the background assets taken from the sample decks into `slide-motions/theme/fcaj/`. Decided by the user, 2026-12-09.
-- Why: the user is the organizer of FCAJ and approves the push [user].
-- What breaks if ignored: not applicable. The licence of the skill text itself is still SLM-Q2.
-- Rejected: keeping the assets out of git and extracting them from the PowerPoint files with a script - the user approved committing them [user]. A separate private repository for the theme - the user chose this repository [user].
 
 ## Open questions
 
