@@ -1,6 +1,6 @@
 ---
 name: slide-motions
-description: Build a HyperFrames slideshow to present live - slides, fragment reveals, presenter mode with speaker notes, and motion that plays in the presented deck (entrances at real speed, ambient loops) - served by `hyperframes present`, or turn an existing page into one. Also runs the deck project from an idea or a content file - brainstormed content and script, one folder per deck, shared toolchain, .gitignore and a README listing every deck, plus each deck's cover thumbnail and a GitHub Pages site with a homepage of all decks. Use when the person wants a deck or presentation rather than a rendered video, or asks for a HyperFrames slideshow with animation. A wrapper over the official HyperFrames skills: it resolves them first, installs them with the person's approval when missing, then layers the live-motion rules on top of the stock slideshow skill.
+description: Build a HyperFrames slideshow to present live - slides, fragment reveals, presenter mode with speaker notes, and motion that plays in the presented deck (entrances at real speed, ambient loops) - served by `hyperframes present`, or turn an existing page into one. Also runs the deck project from a one-line idea or a content file - story angles to pick from, a word outline and a visual and motion outline revised in rounds until approved, a storyboard, then the script, one folder per deck, shared toolchain, .gitignore and a README listing every deck, plus each deck's cover thumbnail and a GitHub Pages site with a homepage of all decks. Use when the person wants a deck or presentation rather than a rendered video, or asks for a HyperFrames slideshow with animation. A wrapper over the official HyperFrames skills: it resolves them first, installs them with the person's approval when missing, then layers the live-motion rules on top of the stock slideshow skill.
 metadata:
   upstream-hyperframes-version: "v0.9.41"
 ---
@@ -17,7 +17,7 @@ Carry the mode found in Step 0 through the session. In plugin mode every `npx hy
 
 ## Step 1 - Detect the stage (before writing any file)
 
-Read `references/workflow/stages.md`. It decides whether this is a brainstorm, a review of a given content file, a rebuild or a new deck, and sends the agent to the next file: the intake questions in `references/storyline/discover.md`, the content file in `references/storyline/outline-words.md`, and where files go in `references/build/repo-layout.md` (content in `content/<topic>/<variant>.md`, the deck in `slide/<topic>/<variant>/`, one toolchain at the repository root, `.gitignore` and a README listing every deck). Without it a second content file on the same topic overwrites or collides with the first deck. After a deck is built, capture its cover thumbnail, and when the person wants the decks online or a homepage of them, follow `references/site/deck-site.md`.
+Read `references/workflow/stages.md`. It decides whether this is a brainstorm, a review of a given content file, a rebuild or a new deck, and sends the agent to the next file. An idea or a one-line topic runs the storyline phases, each gated on the person's approval: discover and pick a story angle (`references/storyline/discover.md`), the word outline and content file (`references/storyline/outline-words.md`), the visual and motion outline with a storyboard (`references/storyline/outline-visual.md`). Without them the agent builds a talk the person never chose. Where files go is in in `references/build/repo-layout.md` (content in `content/<topic>/<variant>.md`, the deck in `slide/<topic>/<variant>/`, one toolchain at the repository root, `.gitignore` and a README listing every deck). Without it a second content file on the same topic overwrites or collides with the first deck. After a deck is built, capture its cover thumbnail, and when the person wants the decks online or a homepage of them, follow `references/site/deck-site.md`.
 
 ## Where to read more
 
@@ -35,8 +35,9 @@ Paths are inside the official skill folders found in Step 0.
 | Inside a HyperFrames plugin | `hyperframes` `references/plugin-installation.md` |
 | Motion that plays in the presented deck | `references/build/live-motion.md` (this skill) |
 | Stage of the work and which file runs next | `references/workflow/stages.md` (this skill) |
-| Intake questions | `references/storyline/discover.md` (this skill) |
-| Content file sections, script, verified figures | `references/storyline/outline-words.md` (this skill) |
+| Intake, research, story angles | `references/storyline/discover.md` (this skill) |
+| Word outline, revision rounds, content file sections, script, verified figures | `references/storyline/outline-words.md` (this skill) |
+| Visual and motion outline, storyboard | `references/storyline/outline-visual.md` (this skill) |
 | Folder layout, generator, toolchain, `.gitignore`, README | `references/build/repo-layout.md` (this skill) |
 | Cover thumbnail of a deck, homepage of all decks, GitHub Pages deploy, `slide/site.json` | `references/site/deck-site.md` and the engine files in `scripts/` (this skill) |
 | A deck opened without `present` | `slideshow` `references/standalone-harness.md`. Its script paths into the HyperFrames monorepo (`packages/player/dist/...`) do not exist for an npm user: use `node_modules/hyperframes/dist/hyperframes-player.global.js` and `node_modules/hyperframes/dist/hyperframes-slideshow.global.js`, copied from the installed package `dist` folder when the project has no `node_modules` |

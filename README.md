@@ -25,7 +25,7 @@ Everything the HyperFrames slideshow gives you comes along:
 
 And it runs the project around the deck:
 
-- from an idea: a content file with the table of contents, the script and sourced figures, approved before anything is built
+- from a one-line idea: two or three story angles to pick from, a word outline titled by claims and a visual and motion outline revised in rounds until you accept them, a storyboard to review by eye, then the script and sourced figures, all before the final build
 - one folder per content file, so a second version of a topic never overwrites the first
 - one shared toolchain, a `.gitignore`, and a README that lists every deck with the command that serves it
 - a cover thumbnail of each deck for the README, and a GitHub Pages site with a homepage of all decks, each with "Open deck" and "Audience" buttons, deployed by a browser-free workflow
@@ -84,7 +84,7 @@ Open the URL it prints, then click Present, or press P, to open the audience tab
 | `slide-motions/SKILL.md` | The skill: finding the official skills, detecting the stage, then the rules for slides, the root clock, the runtime include, fragments, hotspots and hand-off |
 | `slide-motions/references/upstream/` | Finding the official skills (client, search locations, mode) and installing them per client and scope, asked before running |
 | `slide-motions/references/workflow/stages.md` | Which stage the work is at and which file runs next |
-| `slide-motions/references/storyline/` | Intake questions and the content file: sections, script, verified figures |
+| `slide-motions/references/storyline/` | Discovery and story angles, the word outline and content file, the visual and motion outline and storyboard |
 | `slide-motions/references/build/` | Folder layout, generator, toolchain, `.gitignore`, README; entrances that play at real speed and ambient loops in the presented deck, with code |
 | `slide-motions/references/site/deck-site.md` | Cover thumbnails, the homepage of all decks, the GitHub Pages deploy and the `slide/site.json` settings |
 | `slide-motions/scripts/` | The deck-site engine copied into a deck repository: `decks.mjs`, `thumbs.mjs`, `build-site.mjs` and the `pages.yml` workflow |
