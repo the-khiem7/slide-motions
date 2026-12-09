@@ -4,7 +4,7 @@ pack: "slide-motions"
 document: "hallucination"
 status: "active"
 updated: "2026-12-09"
-code_ref: "2d65729"
+code_ref: "f3e42ab"
 ---
 
 # slide-motions - Decisions and Open Questions
@@ -52,6 +52,7 @@ code_ref: "2d65729"
 | SLM-D40 | Site engine stays root-only, no split-toolchain support | decided | SLM-D16, SLM-D31, SLM-Q4 |
 | SLM-D41 | The reference folder `build/` is renamed `deck/` | decided | SLM-D32 |
 | SLM-Q2 | Licence status of a skill derived from the official `slideshow` | open | SLM-D3 |
+| SLM-Q11 | Whether the GitHub `origin` is an allowed publication target under the STYL Git server rule | open | SLM-Q2, SLM-D30 |
 
 ## Closed decisions
 
@@ -332,3 +333,8 @@ code_ref: "2d65729"
 
 - Question: `slide-motions/SKILL.md` is derived from the official `slideshow` `SKILL.md`. The upstream repository is Apache-2.0, but its skill folders carry no licence statement of their own and the CLI package declares Apache-2.0. Is the attribution in `AGENTS.md` ("Upstream pairing") enough for the derived text?
 - Recommendation: confirm with whoever handles licensing before the repo is published or shared; until then keep it private. This is not a legal conclusion.
+
+### SLM-Q11: Whether the GitHub `origin` is an allowed publication target under the STYL Git server rule
+
+- Question: the organization instructions require source code to be pushed to the STYL Git server at `https://git.styl.solutions` and allow any other Git server only with explicit approval from the CISO. `origin` is `https://github.com/the-khiem7/slide-motions.git`, public, and `origin/main` was updated by a push at 2026-12-09 22:42 +0700 to `f3e42ab` (the reflog says "update by push"; the agent did not push). Is this repository covered by that rule, and if so was the approval given?
+- Recommendation [agent]: the owner confirms with the CISO whether a personal skill repository under `C:\.repos\Skills` is in scope, and records the answer here; until then the agent pushes nothing. This is not a compliance conclusion.

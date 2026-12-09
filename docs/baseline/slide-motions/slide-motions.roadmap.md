@@ -4,7 +4,7 @@ pack: "slide-motions"
 document: "roadmap"
 status: "active"
 updated: "2026-12-09"
-code_ref: "2d65729"
+code_ref: "f3e42ab"
 ---
 
 # slide-motions - Roadmap
@@ -41,6 +41,7 @@ Phase 7 (SLM-P7, GitHub Pages deploy pilot), in `C:\.repos\Personal\S4`:
 - SLM-P8 files are in this repository's working tree, uncommitted: commit them when the user asks. Earlier commits `81c2a26` to `b3c6d8c` are not pushed.
 - Open: SLM-Q2 (licence). The engine stays root-only under a split toolchain (SLM-D40).
 - Never use `npx skills add` or `update` for this skill.
+- The folder `references/build/` is now `references/deck/` (SLM-D41), committed as `bc2399d` and `f3e42ab`; `origin/main` was at `f3e42ab` after a push at 2026-12-09 22:42 +0700 that the agent did not make. Open: SLM-Q11 (whether the GitHub `origin` is an allowed target under the STYL Git server rule) next to SLM-Q2 (licence). Push nothing until the user rules.
 
 ## SLM-P1: Phase 1 - Build the wrapper
 
@@ -141,7 +142,7 @@ Phase 7 (SLM-P7, GitHub Pages deploy pilot), in `C:\.repos\Personal\S4`:
 
 - Scope: the user's section at FCAJ x FPT University Cloud Mastery, event day "CloudOps - Enterprise In Action", audience bootcamp students learning AWS; tech stack VPC Peering and Transit Gateway; the section title comes out of the discover phase. Repository `C:\.repos\Personal\the-khiem7\cloudmastery`, new git repository, no remote.
 - Deliver: the deck built through SLM-P10 with the FCAJ theme; a topic pack there.
-- Status: in progress. Discover done (three angles merged by the user, title "VPC Peering & Transit Gateway: Connecting the Sky"); word outline accepted in round 1 (29 slides); visual outline, storyboard and build done 2026-12-09 by an orchestrator with Sonnet subagents (deck `check --json` clean, 29 slides snapshotted, `present` serves every asset); presenter feedback, speaker script and live check pending.
+- Status: in progress. Discover done (three angles merged by the user, title "VPC Peering & Transit Gateway: Connecting the Sky"); word outline accepted in round 1 (29 slides); visual outline, storyboard and build done 2026-12-09 by an orchestrator with Sonnet subagents (deck `check --json` clean, 29 slides snapshotted, `present` serves every asset); presenter feedback, speaker script and live check pending. `references/deck/live-motion.md` is readable after the rename (SLM-D41), so the live-motion method can now be applied to the deck; not applied yet.
 - Observations from the build, 2026-12-09, for the skill (none applied): the whole folder `references/build/` was unreadable here (`live-motion.md` and `repo-layout.md` denied by a managed policy on `*/build` paths; the folder was then renamed `deck/`, SLM-D41), so the deck has seek-only motion and its own fragment assembler instead of the skill's generator; the official `slideshow` at 0.10.17 still lacks the root clock and the runtime rule and ships `dist/hyperframe.runtime.iife.js`, so those `SKILL.md` rules hold; the slideshow component enters a slide with fragments by seeking to its first fragment, so the first fragment must be the slide's opening rest state, which `SKILL.md` does not say; one icon file in several `<img>` tags makes `check` warn `duplicate_media_discovery_risk`; GSAP overwrites an SVG group's `transform` attribute when the group is tweened (drawn at 0,0); a second `fromTo` on the same property needs `immediateRender: false`; the FCAJ page number fails contrast on the bloom and aurora backgrounds; the official VPC group icon is purple while the deck drew green VPC borders.
 - Observations so far, for the skill: Step 0 of `SKILL.md` was skipped at first because `workflow/stages.md` sent the agent straight to discover; no official HyperFrames skill was installed on this machine, and the user chose a project-scoped install, which also wrote `skills-lock.json` at the repository root; the installed official skills are for CLI 0.10.17, newer than the paired v0.9.41, and their header says every `npx hyperframes` runs through `plugin-cli.mjs` even in a standalone install, unlike `SKILL.md`; `storyline/discover.md` asks nothing about visual register, so the first angles carried one everyday metaphor through a technical talk and the user redirected them to AWS architecture diagrams with official icons, an isometric hardware illustration and Apple-keynote-style recap tiles; `outline-words.md` has no exemption for the cover, recaps and closing from the claim-title rule; the permission settings deny reading `references/build/repo-layout.md`. None of these is applied to the skill yet.
 - Acceptance: rounds of outline revision counted; every slide titled by an assertion; motion explains the mechanism (peering mesh against the transit hub); theme matches the sample decks in snapshots; `check --json` clean; `present` played live.

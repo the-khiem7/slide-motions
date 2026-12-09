@@ -4,7 +4,7 @@ pack: "slide-motions"
 document: "introduction"
 status: "active"
 updated: "2026-12-09"
-code_ref: "2d65729"
+code_ref: "f3e42ab"
 ---
 
 # slide-motions - Introduction
@@ -17,7 +17,7 @@ One agent skill, `slide-motions`: build a HyperFrames slideshow that presents li
 
 | Claim | State |
 |---|---|
-| Repo `C:\.repos\Skills\slide-motions` on `main`, public `origin` `the-khiem7/slide-motions`; `bbca5f3` to `b597984` pushed, SLM-P6 and the pack committed in `81c2a26` to `b3c6d8c`, not pushed (ahead 7 of `origin/main`); the deck-site files are uncommitted | observed 2026-11-15 (SLM-D30) |
+| Repo `C:\.repos\Skills\slide-motions` on `main`, public `origin` `the-khiem7/slide-motions`; `origin/main` equals `f3e42ab` (reflog: updated by push 2026-12-09 22:42 +0700, not by the agent); working tree clean; whether `origin` is an allowed target is open, SLM-Q11 | observed 2026-12-09 |
 | `references/site/deck-site.md` and the four engine files in `slide-motions/scripts/` hold the cover capture, the homepage, the captured `present` shell and the Pages workflow (SLM-D23 to SLM-D31); `SKILL.md` Step 1 and the reading table reach them | implemented 2026-11-15, uncommitted; run in S4 and in a fresh scratch repository with defaults; no deploy to GitHub observed; a split toolchain is not supported (SLM-D40) |
 | `slide-motions/SKILL.md` is a wrapper: Step 0 (identify client, resolve plugin or standalone official skills) plus the layer over `slideshow` - root clock, single-file runtime include, frozen CSS transitions, mid-point rest frame, `present` serving the raw root `index.html`, run from the parent folder - and a reading table into the official skill folders | implemented, static checks 2026-11-14 |
 | `references/upstream/resolve.md` holds Step 0 in full: client, search locations, mode | implemented, static checks 2026-11-14 |
