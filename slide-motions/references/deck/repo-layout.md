@@ -20,7 +20,8 @@ Read before writing any deck file: it fixes the folder layout, the generator, th
 
 For more than about ten slides, generate `index.html` from `slide/<topic>/<variant>/src/build.mjs` and its stylesheet instead of editing the composition by hand.
 
-- The script holds the slide list (id, script key, duration, fragments in local seconds, HTML, timeline code), computes each `data-start` and the absolute fragment times, writes the island, and reads each slide's notes from the content file's `### Slide <N> - ` section.
+- The script holds the slide list (id, script key, HTML, timeline code written as beats), computes each `data-start` and the absolute fragment times, writes the island, and reads each slide's notes from the content file's `### Slide <N> - ` section.
+- Each slide's holds and length are measured from its beats by a derive step and kept in a generated file per slide, never typed (`references/deck/click-timing.md`). Why: typed fragment times drift from the tweens, and a hold inside a tween freezes the motion until the next click.
 - Why: a single-file deck of twenty slides passes 900 lines; hand edits drift from the script, and notes pasted by hand go stale when the script changes.
 - Edits go to `src/` and the content file, never to `index.html`, which the next build overwrites.
 

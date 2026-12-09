@@ -13,4 +13,6 @@ Read before writing any content or deck file: it decides what the person brought
 
 Do not build a deck from an outline the person has not accepted: the rebuild that follows costs more than the gate.
 
-After every build and every deck edit, run the layout and alignment check (`references/layout/alignment-check.md`) before handing the deck over: a clean `check --json` does not catch a title that wraps badly or a chip off its centre line.
+After every build and every deck edit, run the layout and alignment check (`references/layout/alignment-check.md`) and the timing audit (`references/deck/click-timing.md`) before handing the deck over: a clean `check --json` does not catch a title that wraps badly, a chip off its centre line, a hold inside a tween or motion after the last hold.
+
+At the end of every build phase, before the deck goes to the presenter, run the click walk on the presented deck (`scripts/click-walk.mjs`, `references/deck/click-timing.md`): it is the only check that presses the presenter's keys in the live deck instead of seeking. A phase whose slides were built by subagent workers is accepted only after the orchestrator ran both gates itself.

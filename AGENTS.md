@@ -15,6 +15,7 @@ A wrapper over the official HyperFrames skills. It carries no copy of an officia
 | How to find the official skills, a new search location, a new client | `slide-motions/references/upstream/resolve.md` | `SKILL.md`, which keeps only the stub |
 | A new install route, a changed install command, a new client's route | `slide-motions/references/upstream/install.md` | `upstream/resolve.md` |
 | A layout rule or the layout audit (`scripts/layout-audit.mjs`, a standalone tool, not part of the site engine) | `slide-motions/references/layout/` and the script; try it on a real deck | `SKILL.md` body beyond its one-line rule |
+| A click-timing rule, the beat method, the timing audit or the click walk (`scripts/timing-audit.mjs`, `scripts/click-walk.mjs`, standalone tools) | `slide-motions/references/deck/click-timing.md` and the scripts; try them on a real deck, the click walk on `present` | `SKILL.md` body beyond its one-line rule |
 | A change to the deck-site engine (cover capture, homepage, site build, Pages workflow) | the files in `slide-motions/scripts/` and the guidance in `slide-motions/references/site/deck-site.md`; raise the `slide-motions site v<N>` header in every engine file | a copy inside one deck repository only, which leaves the others behind |
 | A brand template for a named event or organisation (backgrounds, header, footer, fonts, closing slide) | `slide-motions/theme/<template-name>/` (see "Theme layout"), plus one row in the "Where to read more" table and one name in the "Themes" section of `SKILL.md` | `slide-motions/references/`, which holds methods every deck may use; `SKILL.md` body |
 | The upstream version the skill is paired with | `metadata.upstream-hyperframes-version` in the `SKILL.md` frontmatter, and the commit in "Upstream pairing" below | any other file |
@@ -35,7 +36,7 @@ Every improvement lands in a reference file, one of two ways:
 | `upstream/` | Finding and installing the official HyperFrames skills |
 | `workflow/` | Which stage the work is at and which file runs next |
 | `storyline/` | Topic discovery, the word outline and content file, the visual and motion outline |
-| `deck/` | The deck repository layout, the generator, the toolchain, live motion |
+| `deck/` | The deck repository layout, the generator, the toolchain, live motion, click timing, isometric scenes |
 | `layout/` | Header, body and footer placement, title wrapping, the layout and alignment check, the section summary board |
 | `site/` | Cover thumbnails, the homepage of all decks, the Pages deploy |
 

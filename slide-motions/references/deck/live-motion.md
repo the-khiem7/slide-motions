@@ -1,6 +1,6 @@
 # Live motion in a presented deck
 
-`<hyperframes-slideshow>` moves between slides and fragments only by seeking: `playTo(t)` calls `player.seek(t)`, and the runtime then calls `totalTime(localTime, false)` once on the active slide's registered timeline. Nothing plays. A deck built only from seekable timelines therefore shows every slide as a finished still. This page adds two kinds of motion that run only in the presented deck, so `snapshot`, `check` and render still see the plain seek-only composition.
+`<hyperframes-slideshow>` moves between slides and fragments only by seeking: `playTo(t)` calls `player.seek(t)`, and the runtime then calls `totalTime(localTime, false)` once on the active slide's registered timeline (on a slide change, first on the slide being left, at its end, then on the slide entered). Nothing plays. Which hold each click lands on, and how to make every hold a finished frame, is in `references/deck/click-timing.md`. A deck built only from seekable timelines therefore shows every slide as a finished still. This page adds two kinds of motion that run only in the presented deck, so `snapshot`, `check` and render still see the plain seek-only composition.
 
 | Kind | What the audience sees | How |
 |---|---|---|
@@ -26,7 +26,10 @@ Build each slide's timeline as usual, every hold fully landed when seeked to. Ou
 
 ```js
 var current = null;
-function follow(id, tl, t) {
+function follow(id, tl, t, dur) {
+  // A slide change also seeks the slide being left, to its end (forwards) or its start (back, after the entered
+  // slide). Holds lie strictly inside a slide, so an edge seek is that hidden slide: never make it current.
+  if (t <= 0.0005 || t >= dur - 0.0005) { gsap.killTweensOf(tl); tl.time(t); return; }
   var entering = current !== id;
   var back = entering && current !== null &&
     +document.getElementById(id).dataset.start < +document.getElementById(current).dataset.start;
@@ -44,7 +47,7 @@ function register(id, tl) {
   var seek = clock.totalTime;
   clock.totalTime = function (t) {
     var r = seek.apply(clock, arguments);
-    if (arguments.length) follow(id, tl, clock.time());
+    if (arguments.length) follow(id, tl, clock.time(), clock.duration());
     return r;
   };
   window.__timelines[id] = clock;
@@ -53,6 +56,7 @@ function register(id, tl) {
 
 - Entering forwards replays the entrance from 0, so a slide visited twice still animates in.
 - Going back lands at once. Replaying every fragment on the way back is slow and reads as a glitch.
+- The edge-seek guard keeps `current` on the slide on screen. Without it, after Prev the slide just left became `current`, and the next Next inside the entered slide counted as entering it, so the slide replayed from 0. The click walk (`references/deck/click-timing.md`) found this in a real deck.
 - `ease: "none"` keeps the eases authored inside `tl`. The tween duration is the distance in timeline seconds, so motion runs at authored speed. A rest frame at the slide's mid-point simply idles after the last reveal.
 - A press during a playthrough kills the running tween and continues from the current position.
 - Hotspot branches and their Back button go through the same seek, so they work unchanged.
