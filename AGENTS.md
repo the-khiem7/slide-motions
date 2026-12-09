@@ -15,6 +15,7 @@ A wrapper over the official HyperFrames skills. It carries no copy of an officia
 | How to find the official skills, a new search location, a new client | `slide-motions/references/upstream/resolve.md` | `SKILL.md`, which keeps only the stub |
 | A new install route, a changed install command, a new client's route | `slide-motions/references/upstream/install.md` | `upstream/resolve.md` |
 | A change to the deck-site engine (cover capture, homepage, site build, Pages workflow) | the files in `slide-motions/scripts/` and the guidance in `slide-motions/references/site/deck-site.md`; raise the `slide-motions site v<N>` header in every engine file | a copy inside one deck repository only, which leaves the others behind |
+| A brand template for a named event or organisation (backgrounds, header, footer, fonts, closing slide) | `slide-motions/theme/<template-name>/` (see "Theme layout"), plus one row in the "Where to read more" table and one name in the "Themes" section of `SKILL.md` | `slide-motions/references/`, which holds methods every deck may use; `SKILL.md` body |
 | The upstream version the skill is paired with | `metadata.upstream-hyperframes-version` in the `SKILL.md` frontmatter, and the commit in "Upstream pairing" below | any other file |
 | Why something was decided, a rejected option, an open question, status | the pack `docs/baseline/slide-motions/` | `README.md`, code comments in the skill |
 | A fault that belongs to HyperFrames itself | report it to the person to raise upstream | any file here, unless it needs a workaround, then it is a rule in `SKILL.md` with the fault named |
@@ -37,6 +38,22 @@ Every improvement lands in a reference file, one of two ways:
 | `site/` | Cover thumbnails, the homepage of all decks, the Pages deploy |
 
 A new concern gets a new folder and a row here in the same change.
+
+### Theme layout
+
+A brand template lives in `slide-motions/theme/<template-name>/`, kebab-case, one folder per template, and is applied only when the person names it. Why: a theme applied by default would put one event's brand on every deck, and a theme mixed into `references/` would be read as a method every deck must follow.
+
+| Path | Holds |
+|---|---|
+| `theme/<name>/THEME.md` | When to use it, how to install it into a deck, the slide skeleton, the background catalogue with its source fidelity, the background motion recipes, how to verify |
+| `theme/<name>/<topic>.md` | A part only some decks of the theme need (for example `closing-qr.md`), named from `THEME.md` and from the "Where to read more" table |
+| `theme/<name>/assets/` | Everything copied into a deck as one folder: `theme.css`, `brand/`, `backgrounds/`, `fonts/`, with every `url()` relative to `theme.css` |
+
+- A theme sets identity only: backgrounds, header, footer, fonts, a closing slide. It sets no rule for text boxes, cards or diagrams inside a slide. Why: object rules narrow the visual outline to one look and were dropped for that reason.
+- Background order of preference: CSS, then SVG, then a raster in WebP (2560x1440 at most, or the source size when smaller) only when CSS and SVG cannot reproduce it. Why: CSS and SVG are a few kilobytes, sharp at any size and can be moved by GSAP; a raster is kept for shading a gradient cannot draw.
+- Record each background's measured difference to its source in the background catalogue of `THEME.md`, so the next agent knows which ones are approximations.
+- A font ships only under a licence that allows redistribution, with the licence file next to it. A font with a Reserved Font Name is shipped unmodified or not at all.
+- No personal data in a theme: no presenter name, profile link or QR code copied from a source deck.
 
 Then make `SKILL.md` reach it, because an agent never opens a file `SKILL.md` does not name:
 
@@ -69,6 +86,8 @@ Run from the repository root and report the result as observed, never as assumed
 
 - `grep -n '\.\./' slide-motions/SKILL.md` finds nothing.
 - Every `references/<concern>/<file>.md` named in `SKILL.md` exists, and every file under `slide-motions/references/`, in every subfolder, is named in `SKILL.md` (a file nothing names is never read): `find slide-motions/references -name '*.md'` against `grep -o 'references/[a-z-]*/[a-z-]*\.md' slide-motions/SKILL.md`.
+- Every `theme/<name>/*.md` is named in `SKILL.md` and every theme file `SKILL.md` names exists: `find slide-motions/theme -name '*.md'` against `grep -o 'theme/[a-z-]*/[a-zA-Z-]*\.md' slide-motions/SKILL.md`.
+- A change to a theme is tried on a demo deck: copy its `assets/` in, `check --json` clean, `snapshot --at` each slide next to the source slide, `present` opened with no 404 for a theme asset.
 - Every official path named in the "Where to read more" table exists at the paired version: `gh api "repos/heygen-com/hyperframes/contents/<path>?ref=<tag>"`, with `<tag>` from the frontmatter.
 - No en or em dash: `LC_ALL=C grep -n $'\xe2\x80\x93\|\xe2\x80\x94'` over the changed files finds nothing.
 - Description length: `sed -n '3p' slide-motions/SKILL.md | wc -c` stays below 1024.
@@ -95,6 +114,7 @@ The pack in `docs/baseline/slide-motions/` is the decision log and status record
 - The user closes a decision. A choice between alternatives the user has not ruled on is an open question with your Recommendation, tagged `[agent]`, never a decision. Tag a reason `[user]` only when the user stated or confirmed it.
 - Work that finishes or starts goes in `slide-motions.roadmap.md` as a phase with its final evidence; a layout change goes in `slide-motions.sourcecode.md`; a change of current truth goes in `slide-motions.introduction.md`.
 - Do not delete a decision or a claim that was disproven: relocate it as a closed entry that records what was believed and what disproved it.
+- A theme keeps its own pack, `docs/baseline/theme-<name>/` (prefix in capitals), for its decisions, its phases and its evidence: the FCAJ theme is `docs/baseline/theme-fcaj/`. The pack `slide-motions` keeps only the skill-side rule that applies a theme. Why: one pack mixing the skill and every theme made each theme change read the other concerns.
 - The `baselinedocs-save` and `baselinedocs-sync-decisions` skills do this work; use them when available.
 
 ## Approval and commits

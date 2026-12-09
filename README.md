@@ -29,6 +29,7 @@ And it runs the project around the deck:
 - one folder per content file, so a second version of a topic never overwrites the first
 - one shared toolchain, a `.gitignore`, and a README that lists every deck with the command that serves it
 - a cover thumbnail of each deck for the README, and a GitHub Pages site with a homepage of all decks, each with "Open deck" and "Audience" buttons, deployed by a browser-free workflow
+- the FCAJ brand theme when you name it: the event backgrounds redrawn in CSS and SVG, header, footer, Arimo font, background motion, and a closing slide with your LinkedIn and GitHub QR codes generated on your machine
 
 ## <picture><source media="(prefers-color-scheme: dark)" srcset="assets/ic-how-dark.webp"><img src="assets/ic-how.webp" alt="" height="32" align="top"></picture> How it works
 
@@ -87,6 +88,7 @@ Open the URL it prints, then click Present, or press P, to open the audience tab
 | `slide-motions/references/storyline/` | Discovery and story angles, the word outline and content file, the visual and motion outline and storyboard |
 | `slide-motions/references/build/` | Folder layout, generator, toolchain, `.gitignore`, README; entrances that play at real speed and ambient loops in the presented deck, with code |
 | `slide-motions/references/site/deck-site.md` | Cover thumbnails, the homepage of all decks, the GitHub Pages deploy and the `slide/site.json` settings |
+| `slide-motions/theme/fcaj/` | The FCAJ theme, used only when named: `THEME.md`, `closing-qr.md` and the `assets/` folder copied into a deck (`theme.css`, logo, backgrounds, font) |
 | `slide-motions/scripts/` | The deck-site engine copied into a deck repository: `decks.mjs`, `thumbs.mjs`, `build-site.mjs` and the `pages.yml` workflow |
 | `AGENTS.md` | Rules for an agent that improves this skill |
 | `assets/` | README images; their HTML sources are in `assets/source/` |
