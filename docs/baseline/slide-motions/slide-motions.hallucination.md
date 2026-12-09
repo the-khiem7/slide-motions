@@ -50,6 +50,7 @@ code_ref: "2d65729"
 | SLM-D38 | Usage beacon of the upstream skill stays out of `SKILL.md` | decided | SLM-Q1 |
 | SLM-D39 | Flat layout for a repository that holds one talk | decided | SLM-D14, SLM-Q5 |
 | SLM-D40 | Site engine stays root-only, no split-toolchain support | decided | SLM-D16, SLM-D31, SLM-Q4 |
+| SLM-D41 | The reference folder `build/` is renamed `deck/` | decided | SLM-D32 |
 | SLM-Q2 | Licence status of a skill derived from the official `slideshow` | open | SLM-D3 |
 
 ## Closed decisions
@@ -317,6 +318,13 @@ code_ref: "2d65729"
 - Why: no repository has split yet, and untested engine code is not added (`AGENTS.md`, "Before adding a rule") [agent]; the user chose not to build it now [user].
 - What breaks if ignored: after a split the engine cannot find `hyperframes` at the root and fails; the stop-and-ask rule prevents a silent failure.
 - Rejected: resolving `hyperframes` for each deck from the deck folder first and the root second, with the capture, the site build and the install per deck - the user chose to wait for a repository that splits [user].
+
+### SLM-D41: The reference folder `build/` is renamed `deck/`
+
+- Decision: `slide-motions/references/build/` (`repo-layout.md`, `live-motion.md`) is renamed `slide-motions/references/deck/` with `git mv`; every path in `SKILL.md`, `AGENTS.md` ("Reference layout"), `README.md`, `references/site/deck-site.md`, `references/storyline/outline-visual.md`, `references/workflow/stages.md` and `theme/fcaj/THEME.md` follows. Decided by the user, 2026-12-09.
+- Why: Claude's managed policy denies reads of any path matching `*/build`, so an agent in the SLM-P12 benchmark could not read `live-motion.md` or `repo-layout.md`, and the deck lost its live-motion method [user].
+- What breaks if ignored: on a machine with that policy the two files are unreadable, so the generator layout and the live-motion method are never applied.
+- Related: SLM-D32 (folders per concern) is unchanged except for this one folder name; the earlier entries and phase records that cite `build/` are history and keep the old name.
 
 ## Open questions
 
