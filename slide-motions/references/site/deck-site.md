@@ -1,6 +1,6 @@
 # Deck site and thumbnails
 
-Read when a deck is built and the person wants its cover in the README, a homepage listing every deck, or the decks online on GitHub Pages. It assumes the layout of `references/build/repo-layout.md`.
+Read when a deck is built and the person wants its cover in the README, a homepage listing every deck, or the decks online on GitHub Pages. It assumes the layout of `references/deck/repo-layout.md`.
 
 ## What ships
 
@@ -74,12 +74,12 @@ Fill `theme` once, at setup, from the `:root` tokens of the deck's `src/deck.css
 
 ## Limits
 
-- The engine finds `hyperframes` and the font package in the root `node_modules`. After the toolchain split of `references/build/repo-layout.md` (a `package.json` per deck) it does not find them; do not run it unchanged after a split.
-- Windows: stop every `hyperframes present` the session started before moving a deck folder, as in `references/build/repo-layout.md`. `build-site.mjs` stops its own servers.
+- The engine finds `hyperframes` and the font package in the root `node_modules`. After the toolchain split of `references/deck/repo-layout.md` (a `package.json` per deck) it does not find them; do not run it unchanged after a split.
+- Windows: stop every `hyperframes present` the session started before moving a deck folder, as in `references/deck/repo-layout.md`. `build-site.mjs` stops its own servers.
 
 ## Verify before handing over
 
-Serve `_site/` under `/<repo>/`, as GitHub Pages does, and drive it with `puppeteer-core` (already a dependency of `hyperframes`; the Chrome path comes from `npx hyperframes browser path`). Load with `waitUntil: "domcontentloaded"` and wait about 6 s, as in `references/build/live-motion.md`.
+Serve `_site/` under `/<repo>/`, as GitHub Pages does, and drive it with `puppeteer-core` (already a dependency of `hyperframes`; the Chrome path comes from `npx hyperframes browser path`). Load with `waitUntil: "domcontentloaded"` and wait about 6 s, as in `references/deck/live-motion.md`.
 
 - The homepage lists every deck, the covers load, and a 390 px viewport has no horizontal scroll. Cover images use `loading="lazy"`: right after `load` they read `complete` false and a width of 0, so wait a second before asserting.
 - A deck tab and a `?mode=audience` tab open in the same browser: three ArrowRight presses on the deck tab move both to the same slide.

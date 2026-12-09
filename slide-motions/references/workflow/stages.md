@@ -1,12 +1,12 @@
 # Detect the stage
 
-Read before writing any content or deck file: it decides what the person brought and which reference file runs next. Where files go is in `references/build/repo-layout.md`.
+Read before writing any content or deck file: it decides what the person brought and which reference file runs next. Where files go is in `references/deck/repo-layout.md`.
 
 | The person brings | Stage | Do |
 |---|---|---|
 | An idea, a one-line topic, a tech stack or a table of contents only | Brainstorm | Run the storyline phases in order, each with its gate: discover and pick an angle (`references/storyline/discover.md`), word outline (`references/storyline/outline-words.md`), visual and motion outline and storyboard (`references/storyline/outline-visual.md`); then the script and the build |
 | A content file or a presentation guideline | Review | Check it against the content file sections in `references/storyline/outline-words.md`, ask for what is missing as labelled questions, run any storyline phase it lacks with its gate, then build |
-| The same approved content, deck asked again | Rebuild | Ask where the new build goes (`references/build/repo-layout.md`, Layout) |
+| The same approved content, deck asked again | Rebuild | Ask where the new build goes (`references/deck/repo-layout.md`, Layout) |
 | A new content file on a topic that already has a deck | New deck | Build into a new variant folder; never touch the other decks |
 | Changes to a built deck | Deck edit | A change to a claim goes back to the word outline, a change to what a slide shows to the visual outline; then edit `src/` and the content file and rebuild |
 | A built deck the person wants in the README, on a homepage or online | Publish | Capture the thumbnail and set up the site, see `references/site/deck-site.md` |

@@ -86,7 +86,7 @@ Open the URL it prints, then click Present, or press P, to open the audience tab
 | `slide-motions/references/upstream/` | Finding the official skills (client, search locations, mode) and installing them per client and scope, asked before running |
 | `slide-motions/references/workflow/stages.md` | Which stage the work is at and which file runs next |
 | `slide-motions/references/storyline/` | Discovery and story angles, the word outline and content file, the visual and motion outline and storyboard |
-| `slide-motions/references/build/` | Folder layout, generator, toolchain, `.gitignore`, README; entrances that play at real speed and ambient loops in the presented deck, with code |
+| `slide-motions/references/deck/` | Folder layout, generator, toolchain, `.gitignore`, README; entrances that play at real speed and ambient loops in the presented deck, with code |
 | `slide-motions/references/site/deck-site.md` | Cover thumbnails, the homepage of all decks, the GitHub Pages deploy and the `slide/site.json` settings |
 | `slide-motions/theme/fcaj/` | The FCAJ theme, used only when named: `THEME.md`, `closing-qr.md` and the `assets/` folder copied into a deck (`theme.css`, logo, backgrounds, font) |
 | `slide-motions/scripts/` | The deck-site engine copied into a deck repository: `decks.mjs`, `thumbs.mjs`, `build-site.mjs` and the `pages.yml` workflow |

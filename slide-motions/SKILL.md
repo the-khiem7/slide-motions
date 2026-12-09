@@ -17,7 +17,7 @@ Carry the mode found in Step 0 through the session. In plugin mode every `npx hy
 
 ## Step 1 - Detect the stage (before writing any file)
 
-Read `references/workflow/stages.md`. It decides whether this is a brainstorm, a review of a given content file, a rebuild or a new deck, and sends the agent to the next file. An idea or a one-line topic runs the storyline phases, each gated on the person's approval: discover and pick a story angle (`references/storyline/discover.md`), the word outline and content file (`references/storyline/outline-words.md`), the visual and motion outline with a storyboard (`references/storyline/outline-visual.md`). Without them the agent builds a talk the person never chose. Where files go is in in `references/build/repo-layout.md` (content in `content/<topic>/<variant>.md`, the deck in `slide/<topic>/<variant>/`, one toolchain at the repository root, `.gitignore` and a README listing every deck). Without it a second content file on the same topic overwrites or collides with the first deck. After a deck is built, capture its cover thumbnail, and when the person wants the decks online or a homepage of them, follow `references/site/deck-site.md`.
+Read `references/workflow/stages.md`. It decides whether this is a brainstorm, a review of a given content file, a rebuild or a new deck, and sends the agent to the next file. An idea or a one-line topic runs the storyline phases, each gated on the person's approval: discover and pick a story angle (`references/storyline/discover.md`), the word outline and content file (`references/storyline/outline-words.md`), the visual and motion outline with a storyboard (`references/storyline/outline-visual.md`). Without them the agent builds a talk the person never chose. Where files go is in in `references/deck/repo-layout.md` (content in `content/<topic>/<variant>.md`, the deck in `slide/<topic>/<variant>/`, one toolchain at the repository root, `.gitignore` and a README listing every deck). Without it a second content file on the same topic overwrites or collides with the first deck. After a deck is built, capture its cover thumbnail, and when the person wants the decks online or a homepage of them, follow `references/site/deck-site.md`.
 
 ## Themes (only when named)
 
@@ -37,12 +37,12 @@ Paths are inside the official skill folders found in Step 0.
 | Searching and installing a ready-made visual | `hyperframes-registry` `SKILL.md`, `references/search.md`, `references/wiring-blocks.md`, `references/wiring-components.md` |
 | Sound effects for a standalone deck | `media-use` `references/resolve.md` |
 | Inside a HyperFrames plugin | `hyperframes` `references/plugin-installation.md` |
-| Motion that plays in the presented deck | `references/build/live-motion.md` (this skill) |
+| Motion that plays in the presented deck | `references/deck/live-motion.md` (this skill) |
 | Stage of the work and which file runs next | `references/workflow/stages.md` (this skill) |
 | Intake, research, story angles | `references/storyline/discover.md` (this skill) |
 | Word outline, revision rounds, content file sections, script, verified figures | `references/storyline/outline-words.md` (this skill) |
 | Visual and motion outline, storyboard | `references/storyline/outline-visual.md` (this skill) |
-| Folder layout, generator, toolchain, `.gitignore`, README | `references/build/repo-layout.md` (this skill) |
+| Folder layout, generator, toolchain, `.gitignore`, README | `references/deck/repo-layout.md` (this skill) |
 | FCAJ theme, only when named: backgrounds, header, footer, background motion | `theme/fcaj/THEME.md` (this skill) |
 | FCAJ closing slide with LinkedIn and GitHub QR codes | `theme/fcaj/closing-qr.md` (this skill) |
 | Cover thumbnail of a deck, homepage of all decks, GitHub Pages deploy, `slide/site.json` | `references/site/deck-site.md` and the engine files in `scripts/` (this skill) |
@@ -87,7 +87,7 @@ The official skills describe video work too (render, captions, film types). A de
 
 - `sceneId` equals a scene's `data-composition-id` (or give `startTime`/`endTime`). `notes` are presenter-only. `ttsScript`, `ttsAudioUrl` and `ttsDurationMs` are reserved and not wired yet.
 - **Fragments are absolute timeline times** (the same clock as `data-start`, not offsets inside the slide) within the slide's `[start, end]`. Navigation seeks, it never plays: each hold state must look right when the timeline is seeked straight to that time. A slide without fragments enters at a rest frame inside it (its mid-point).
-- **Seek-only navigation makes every slide appear as a finished still.** For entrances that play and ambient loops in the presented deck, while stills, checks and renders stay seek-only, follow `references/build/live-motion.md`.
+- **Seek-only navigation makes every slide appear as a finished still.** For entrances that play and ambient loops in the presented deck, while stills, checks and renders stay seek-only, follow `references/deck/live-motion.md`.
 - **Every slide is on the main line.** Put every slide in the main `slides` array and never place content behind a hotspot or a call-to-action button: a presenter who forgets to click moves on and the audience never sees it. Build a side explanation as its own main-line slide next to the slide it explains. Use hotspots and `slideSequences` only when the person explicitly asks for an optional branch; then branch slides are ordinary scenes listed only in `slideSequences`, a hotspot's `target` is a sequence `id`, `region` is a percentage box (omit it for a full-slide button), and Back returns to the slide that held the hotspot.
 - **SVG `<defs>` ids are unique per slide** in a single-file deck. A `<pattern>` or gradient defined inside one slide does not paint in another slide that references the same id while the defining slide is hidden, so hatching and fills vanish. Define the defs in the slide that uses them, with the slide id in the defs id.
 - Text the audience must read is at least 40 px at 1920×1080. Before hand-building any named visual, search `npx hyperframes catalog --query "<the visual, in English>" --json`: it ranks the whole registry with nothing installed (`hyperframes-registry` `references/search.md`).

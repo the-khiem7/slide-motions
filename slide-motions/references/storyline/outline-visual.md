@@ -41,7 +41,7 @@ Before hand-building any named visual, search the registry as `SKILL.md` says.
 - One idea per fragment. A fragment that reveals two things the presenter names at different moments becomes two fragments.
 - A figure reused on the next slide keeps its colour, size and place, and morphs there instead of entering again, so the audience sees it is the same thing.
 - Ambient motion only where it means something (packets in a flow, a sync turning) and only on slides held long enough to watch it. Text-heavy slides stay still so the audience can read.
-- Entrances and ambient loops that play in the presented deck follow `references/build/live-motion.md`; a background that moves follows the theme's own guidance.
+- Entrances and ambient loops that play in the presented deck follow `references/deck/live-motion.md`; a background that moves follows the theme's own guidance.
 - Every slide planned for more than about two minutes of speaking has at least one beat or one ambient motion (`outline-words.md`, speaking time).
 - Gate: the person accepts the visual outline before the storyboard.
 
@@ -49,7 +49,7 @@ Before hand-building any named visual, search the registry as `SKILL.md` says.
 
 A low-fidelity build that the person reviews by eye instead of reading the table.
 
-- Build the deck skeleton in the deck folder (`references/build/repo-layout.md`) with the generator: every slide with its real background (or the theme's), its title, and grey boxes labelled with the visual they stand for; each fragment as a numbered marker on the box it reveals. No motion, no final visuals.
+- Build the deck skeleton in the deck folder (`references/deck/repo-layout.md`) with the generator: every slide with its real background (or the theme's), its title, and grey boxes labelled with the visual they stand for; each fragment as a numbered marker on the box it reveals. No motion, no final visuals.
 - `npx hyperframes snapshot <deck> --at <t>` at each slide's rest frame and each fragment time; give the person the image paths, or one contact sheet when `sharp` is installed.
 - Revise in rounds as for the word outline; a change that alters a claim goes back to the word outline.
 - Gate: the person accepts the storyboard. Then write the script (`### Slide <N> - <title>` sections of the content file), and build the final deck from the same generator, so the storyboard is the first version of the deck, not a throwaway.

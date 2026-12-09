@@ -22,7 +22,7 @@ A wrapper over the official HyperFrames skills. It carries no copy of an officia
 
 Every improvement lands in a reference file, one of two ways:
 
-1. **Add to an existing reference file** when one already owns the topic: `build/live-motion.md` for live motion, `upstream/resolve.md` for finding the official skills, `upstream/install.md` for install routes. Extend that file, in its own section if the point is distinct, rather than starting a parallel file on the same topic.
+1. **Add to an existing reference file** when one already owns the topic: `deck/live-motion.md` for live motion, `upstream/resolve.md` for finding the official skills, `upstream/install.md` for install routes. Extend that file, in its own section if the point is distinct, rather than starting a parallel file on the same topic.
 2. **Create a new reference file** in the topic folder of `slide-motions/references/` that owns the concern, when no existing file owns the topic. Name it for the topic (kebab-case, `.md`), start it with a one-line statement of when to read it, and write it in the same style as the existing ones. Content that only some decks need always goes here, never into the `SKILL.md` body.
 
 ### Reference layout
@@ -34,7 +34,7 @@ Every improvement lands in a reference file, one of two ways:
 | `upstream/` | Finding and installing the official HyperFrames skills |
 | `workflow/` | Which stage the work is at and which file runs next |
 | `storyline/` | Topic discovery, the word outline and content file, the visual and motion outline |
-| `build/` | The deck repository layout, the generator, the toolchain, live motion |
+| `deck/` | The deck repository layout, the generator, the toolchain, live motion |
 | `site/` | Cover thumbnails, the homepage of all decks, the Pages deploy |
 
 A new concern gets a new folder and a row here in the same change.

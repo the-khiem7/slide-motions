@@ -63,7 +63,7 @@ The glossy ribbons and the illustration stay raster because a gradient or SVG ca
 
 ## Background motion
 
-Move only `transform` and `opacity` on a background: the SVG backgrounds are blurred shapes, and animating their filter or path repaints the whole blur on every frame. Every tween goes in the slide's registered GSAP timeline with `fromTo`, so a seek lands on the same frame. For motion that plays while the deck is presented, follow `references/build/live-motion.md`.
+Move only `transform` and `opacity` on a background: the SVG backgrounds are blurred shapes, and animating their filter or path repaints the whole blur on every frame. Every tween goes in the slide's registered GSAP timeline with `fromTo`, so a seek lands on the same frame. For motion that plays while the deck is presented, follow `references/deck/live-motion.md`.
 
 | Recipe | Tween | Fits |
 |---|---|---|
