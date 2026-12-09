@@ -24,14 +24,14 @@ code_ref: "2d65729"
 | SLM-P9 | References grouped by concern | SLM-P6, SLM-P8 | complete |
 | SLM-P10 | Storyline phases | SLM-P9 | in progress |
 | SLM-P11 | FCAJ theme | SLM-P9 | complete |
-| SLM-P12 | Benchmark on the VPC Peering and Transit Gateway talk | SLM-P10, SLM-P11 | planned |
+| SLM-P12 | Benchmark on the VPC Peering and Transit Gateway talk | SLM-P10, SLM-P11 | in progress |
 
 ## Next action
 
 Phases 10 to 12 (SLM-P10 storyline, SLM-P11 FCAJ theme, SLM-P12 benchmark), in that order, approved by the user 2026-12-09:
 
 - Commit each phase locally with `commit-composer-max`, no ticket reference; never push.
-- SLM-P11 is delivered and uncommitted; the user approves its commit grouping. SLM-P12 starts only when the user asks, and decides there whether the local GSAP copy (FCAJ-D8 in pack `theme-fcaj`) becomes a general build rule.
+- SLM-P12 started 2026-12-09 at the user's request and runs in its own repository and pack (`docs/baseline/vpc-connectivity/` there, prefix VPC), whose roadmap holds the talk's next action. It decides whether the local GSAP copy (FCAJ-D8 in pack `theme-fcaj`) becomes a general build rule. Skill improvements found on the way are proposed to the user and applied only when approved.
 - SLM-P12 runs in `C:\.repos\Personal\the-khiem7\cloudmastery` with the flat layout of SLM-D39 and its own pack from `baselinedocs-init`; only what concerns the skill comes back to this pack.
 
 Phase 7 (SLM-P7, GitHub Pages deploy pilot), in `C:\.repos\Personal\S4`:
@@ -141,5 +141,6 @@ Phase 7 (SLM-P7, GitHub Pages deploy pilot), in `C:\.repos\Personal\S4`:
 
 - Scope: the user's section at FCAJ x FPT University Cloud Mastery, event day "CloudOps - Enterprise In Action", audience bootcamp students learning AWS; tech stack VPC Peering and Transit Gateway; the section title comes out of the discover phase. Repository `C:\.repos\Personal\the-khiem7\cloudmastery`, new git repository, no remote.
 - Deliver: the deck built through SLM-P10 with the FCAJ theme; a topic pack there.
-- Status: planned.
+- Status: in progress. Discover done (three angles merged by the user, title "VPC Peering & Transit Gateway: Connecting the Sky"); word outline accepted in round 1 (29 slides); visual outline, storyboard, build and live check not started.
+- Observations so far, for the skill: Step 0 of `SKILL.md` was skipped at first because `workflow/stages.md` sent the agent straight to discover; no official HyperFrames skill was installed on this machine, and the user chose a project-scoped install, which also wrote `skills-lock.json` at the repository root; the installed official skills are for CLI 0.10.17, newer than the paired v0.9.41, and their header says every `npx hyperframes` runs through `plugin-cli.mjs` even in a standalone install, unlike `SKILL.md`; `storyline/discover.md` asks nothing about visual register, so the first angles carried one everyday metaphor through a technical talk and the user redirected them to AWS architecture diagrams with official icons, an isometric hardware illustration and Apple-keynote-style recap tiles; `outline-words.md` has no exemption for the cover, recaps and closing from the claim-title rule; the permission settings deny reading `references/build/repo-layout.md`. None of these is applied to the skill yet.
 - Acceptance: rounds of outline revision counted; every slide titled by an assertion; motion explains the mechanism (peering mesh against the transit hub); theme matches the sample decks in snapshots; `check --json` clean; `present` played live.
