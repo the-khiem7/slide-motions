@@ -21,7 +21,7 @@ Read `references/workflow/stages.md`. It decides whether this is a brainstorm, a
 
 ## Themes (only when named)
 
-Apply a theme only when the person names it; otherwise the deck's look comes from the visual outline. A theme in `theme/<name>/THEME.md` sets the brand identity only (backgrounds, header, footer, fonts) and never fixes the layout inside a slide, so it cannot narrow the visual outline. Available: `theme/fcaj/THEME.md` (FCAJ, AWS First Cloud AI Journey events), with its closing QR codes in `theme/fcaj/closing-qr.md`.
+Apply a theme only when the person names it; otherwise the deck's look comes from the visual outline. A theme in `theme/<name>/THEME.md` sets the brand identity only (backgrounds, header, footer, fonts) and never fixes the layout inside a slide, so it cannot narrow the visual outline. Available: `theme/fcaj/THEME.md` (FCAJ, AWS First Cloud AI Journey events), with its closing QR codes in `theme/fcaj/closing-qr.md` and its isometric scene colours in `theme/fcaj/isometric.md`.
 
 ## Where to read more
 
@@ -38,6 +38,7 @@ Paths are inside the official skill folders found in Step 0.
 | Sound effects for a standalone deck | `media-use` `references/resolve.md` |
 | Inside a HyperFrames plugin | `hyperframes` `references/plugin-installation.md` |
 | Motion that plays in the presented deck | `references/deck/live-motion.md` (this skill) |
+| Isometric scenes and camera zoom into a part of a diagram | `references/deck/isometric.md` (this skill) |
 | Stage of the work and which file runs next | `references/workflow/stages.md` (this skill) |
 | Intake, research, story angles | `references/storyline/discover.md` (this skill) |
 | Word outline, revision rounds, content file sections, script, verified figures | `references/storyline/outline-words.md` (this skill) |
@@ -48,6 +49,7 @@ Paths are inside the official skill folders found in Step 0.
 | Section recap or summary slide as a keynote board | `references/layout/keynote-summary.md` (this skill) |
 | FCAJ theme, only when named: backgrounds, header, footer, background motion | `theme/fcaj/THEME.md` (this skill) |
 | FCAJ closing slide with LinkedIn and GitHub QR codes | `theme/fcaj/closing-qr.md` (this skill) |
+| FCAJ colours, shading and label sizes of an isometric scene | `theme/fcaj/isometric.md` (this skill) |
 | Cover thumbnail of a deck, homepage of all decks, GitHub Pages deploy, `slide/site.json` | `references/site/deck-site.md` and the engine files in `scripts/` (this skill) |
 | A deck opened without `present` | `slideshow` `references/standalone-harness.md`. Its script paths into the HyperFrames monorepo (`packages/player/dist/...`) do not exist for an npm user: use `node_modules/hyperframes/dist/hyperframes-player.global.js` and `node_modules/hyperframes/dist/hyperframes-slideshow.global.js`, copied from the installed package `dist` folder when the project has no `node_modules` |
 | Finding the official skills | `references/upstream/resolve.md` (this skill) |
