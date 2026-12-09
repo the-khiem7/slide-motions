@@ -54,6 +54,8 @@ code_ref: "935d12e"
 | SLM-D42 | Layout rules: header follows content, even title wraps, layout check, keynote summary board | decided | SLM-D32, SLM-D34 |
 | SLM-Q2 | Licence status of a skill derived from the official `slideshow` | open | SLM-D3 |
 | SLM-Q11 | Whether the GitHub `origin` is an allowed publication target under the STYL Git server rule | open | SLM-Q2, SLM-D30 |
+| SLM-Q12 | Fold idle-skip and faster fragment steps into `live-motion.md` | open | SLM-D42 |
+| SLM-Q13 | A reference file for isometric scenes with a camera zoom-in | open | SLM-D42 |
 
 ## Closed decisions
 
@@ -347,3 +349,13 @@ code_ref: "935d12e"
 
 - Question: the organization instructions require source code to be pushed to the STYL Git server at `https://git.styl.solutions` and allow any other Git server only with explicit approval from the CISO. `origin` is `https://github.com/the-khiem7/slide-motions.git`, public, and `origin/main` was updated by a push at 2026-12-09 22:42 +0700 to `f3e42ab` (the reflog says "update by push"; the agent did not push). Is this repository covered by that rule, and if so was the approval given?
 - Recommendation [agent]: the owner confirms with the CISO whether a personal skill repository under `C:\.repos\Skills` is in scope, and records the answer here; until then the agent pushes nothing. This is not a compliance conclusion.
+
+### SLM-Q12: Fold idle-skip and faster fragment steps into `live-motion.md`
+
+- Question: `references/deck/live-motion.md` tweens the visible timeline across the whole gap between two fragments at authored speed, idle stretches included; on the SLM-P12 deck the presenter found the wait too long. The deck now computes the window in which tweens run, jumps over the idle stretch before and after it, plays steps at 1.5x and entrances at 1x, and lands on the fragment time at the end (verified by `live-probe.mjs`: elements moving at 0.12 s, at rest by 1.6 s). Does the skill's `follow()` take this?
+- Recommendation [agent]: yes, as the default in `live-motion.md` with the speeds as parameters, since every deck with multi-step slides hits the same wait.
+
+### SLM-Q13: A reference file for isometric scenes with a camera zoom-in
+
+- Question: on the SLM-P12 deck isometric scenes proved the strongest technical visual (user, 2026-12-10). The method held a 30-degree projection, slabs per boundary, official icons standing upright and unaltered, a camera group zoomed with `svgOrigin: "0 0"`, scene edges faded by a mask, and two GSAP faults (a tweened group's `transform` attribute is overwritten; changing only `scale` under `svgOrigin: "0 0"` rescales an unchanged `x` and shifts the scene). Does the skill get a reference for it, and does the projection kit ship as a script?
+- Recommendation [agent]: a reference `references/deck/isometric.md` with the rules and the two faults, plus the kit as a standalone script once its `bridge()` takes any direction; wait for the presenter's review of the isometric slides first.
