@@ -3,7 +3,7 @@ baseline_schema: "3.1.0"
 pack: "theme-fcaj"
 document: "roadmap"
 status: "active"
-updated: "2026-12-09"
+updated: "2026-12-10"
 code_ref: "uncommitted"
 ---
 
@@ -42,5 +42,5 @@ FCAJ-P1 is delivered and uncommitted. Waiting for the user:
 ## FCAJ-P2: Phase 2 - Live check in a presented deck
 
 - Scope: the theme used in the real talk deck of SLM-P12 (pack `slide-motions`): the background motion recipes of `THEME.md` played through `present` with entrances at real speed, the closing QR codes scanned from a phone, the deployed GitHub Pages site opened with the local GSAP copy (FCAJ-D8) and with the network cut.
-- Status: in progress; the benchmark deck plays live with entrances at real speed (2026-12-10); the header placement changed there (FCAJ-D11); background recipes, QR scan and the network-off run not checked yet.
+- Status: in progress; the benchmark deck plays live with entrances at real speed (2026-12-10); the header placement changed there (FCAJ-D11); the click walk on that deck rested every one of 85 next and 29 prev presses on the presenter tab and on the audience tab (2026-12-10); isometric scene values recorded in `isometric.md` (FCAJ-D12); background recipes, QR scan and the network-off run not checked yet.
 - Acceptance: each recipe plays without a jump on seek-back; both QR codes open the right page from a phone; the deck still plays with the network off.

@@ -3,8 +3,8 @@ baseline_schema: "3.0"
 pack: "slide-motions"
 document: "sourcecode"
 status: "active"
-updated: "2026-12-09"
-code_ref: "f3e42ab"
+updated: "2026-12-10"
+code_ref: "uncommitted"
 ---
 
 # slide-motions - Source Layout
@@ -24,9 +24,12 @@ code_ref: "f3e42ab"
 | `slide-motions/references/storyline/outline-visual.md` | Visual and motion outline, motion meanings, low-fidelity storyboard snapshots |
 | `slide-motions/references/deck/repo-layout.md` | Folder layout, generator, toolchain, `.gitignore`, README |
 | `slide-motions/references/deck/live-motion.md` | Stand-in clock playthrough and ambient loops |
+| `slide-motions/references/deck/click-timing.md` | What each click seeks, the timeline rules, beats that measure the holds, the timing audit and the click walk (SLM-D43) |
+| `slide-motions/references/deck/isometric.md` | Isometric scenes: projection, kit API, generators, camera zoom, pitfalls (SLM-D44) |
+| `slide-motions/references/layout/` | `header-title.md`, `alignment-check.md`, `keynote-summary.md`: header placement, title wraps, the layout check, the section summary board (SLM-D42) |
 | `slide-motions/references/site/deck-site.md` | Cover thumbnails, the homepage of all decks, the GitHub Pages deploy, `slide/site.json`, install into a deck repository, verification |
 | `slide-motions/theme/` | Brand templates, one folder per template, applied only when named (SLM-D34); the FCAJ template is described in the pack `theme-fcaj` |
-| `slide-motions/scripts/` | Own work, copied unchanged into a deck repository (SLM-D31): `decks.mjs` (finds decks), `thumbs.mjs` (`npm run thumbs`), `build-site.mjs` (`npm run site`), `pages.yml` (becomes `.github/workflows/pages.yml`); each headed `slide-motions site v1` |
+| `slide-motions/scripts/` | Own work, copied unchanged into a deck repository (SLM-D31): `decks.mjs` (finds decks), `thumbs.mjs` (`npm run thumbs`), `build-site.mjs` (`npm run site`), `pages.yml` (becomes `.github/workflows/pages.yml`); each headed `slide-motions site v1`. Standalone tools, not part of the site engine: `layout-audit.mjs` (SLM-D42), `timing-audit.mjs` and `click-walk.mjs` (SLM-D43) |
 | `AGENTS.md` | Rules for an agent improving the skill: where a change goes, constraints, checks, upstream pairing and update procedure, pack records, approval |
 | `README.md`, `LICENSE` | Repo front page, Apache-2.0 text for own work |
 | `assets/` | README images: WebP and GIF pairs (light, dark), `banner-social.png` for the GitHub social preview |

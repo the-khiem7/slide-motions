@@ -4,7 +4,7 @@ pack: "slide-motions"
 document: "hallucination"
 status: "active"
 updated: "2026-12-10"
-code_ref: "935d12e"
+code_ref: "uncommitted"
 ---
 
 # slide-motions - Decisions and Open Questions
@@ -52,10 +52,12 @@ code_ref: "935d12e"
 | SLM-D40 | Site engine stays root-only, no split-toolchain support | decided | SLM-D16, SLM-D31, SLM-Q4 |
 | SLM-D41 | The reference folder `build/` is renamed `deck/` | decided | SLM-D32 |
 | SLM-D42 | Layout rules: header follows content, even title wraps, layout check, keynote summary board | decided | SLM-D32, SLM-D34 |
+| SLM-D43 | Click timing: holds measured from beats, timing audit after every build, click walk at the end of a phase | decided | SLM-D42, SLM-Q12 |
+| SLM-D44 | Isometric reference split: method in `references/deck/`, FCAJ part in `theme/fcaj/` | decided | SLM-Q13, SLM-D34, SLM-Q14 |
 | SLM-Q2 | Licence status of a skill derived from the official `slideshow` | open | SLM-D3 |
 | SLM-Q11 | Whether the GitHub `origin` is an allowed publication target under the STYL Git server rule | open | SLM-Q2, SLM-D30 |
 | SLM-Q12 | Fold idle-skip and faster fragment steps into `live-motion.md` | open | SLM-D42 |
-| SLM-Q13 | A reference file for isometric scenes with a camera zoom-in | open | SLM-D42 |
+| SLM-Q14 | Ship the isometric kit as a theme-neutral script | open | SLM-D44 |
 
 ## Closed decisions
 
@@ -338,6 +340,20 @@ code_ref: "935d12e"
 - Evidence: the rules and the audit were applied on the benchmark deck first (`check` ok, the audit clean of title, gap and footer findings on every slide except a real overflow, the rebuilt slides snapshotted); the audit was fixed twice on that deck (painted elements only, then clipped boxes) before its copy here.
 
 
+### SLM-D43: Click timing: holds measured from beats, timing audit after every build, click walk at the end of a phase
+
+- Decision: the skill gains `references/deck/click-timing.md` (what each click seeks, six timeline rules, the `beats()` helper that measures each hold from where its beat's last tween ends, the gates), the standalone tools `scripts/timing-audit.mjs` and `scripts/click-walk.mjs`, a "Holds come from beats" rule under "What changes from a video project" and a timing-audit rule under "Slide layout" in `SKILL.md`, the timing audit after every build and the click walk at the end of every build phase in `workflow/stages.md`, with the orchestrator re-running both before accepting workers' slides; `deck/repo-layout.md` says the generator measures holds instead of holding typed fragments. Decided by the user, 2026-12-10.
+- Why: on the benchmark deck the presenter saw slides open blank, freeze mid-motion, change slide on a click meant to finish a motion, and stop on an emptied frame, after the subagent workers had reported done [user]. The timing audit measured 15 tweens across a hold and 43 after the last hold: fragment times were a typed grid (1.5, 3.5, 5.5 s) independent of the tweens, the skill stated the hold rule only as an outcome, and no check compared tweens with holds (`check` verifies fragments sit inside their slide, the layout audit looks at one hold, the live probe at four presses) [agent].
+- What breaks if ignored: workers optimise for the gate they are given, so timing faults reach the presenter again.
+- Evidence: on the benchmark deck after the rework, 29 slides and 84 holds, the timing audit has no finding, `check --json` is ok, and the click walk rests 85 next and 29 prev presses with 0 failures, on the presenter tab and on the audience tab.
+- Lesson: the click walk found a fault in the `follow()` of `references/deck/live-motion.md`: the runtime also seeks the slide being left (to its end going forwards, to its start going back, after the entered slide), so after Prev the left slide became `current` and the next Next replayed the entered slide from 0. Fixed there by ignoring seeks to a slide's edges. Lengths measured to the millisecond made `check` report overlapping slides through floating-point sums; lengths are rounded up to eighths of a second. The runtime floors every seek to its 30 fps grid, so the hold pad (0.05 s) stays above one frame.
+
+### SLM-D44: Isometric reference split: method in `references/deck/`, FCAJ part in `theme/fcaj/`
+
+- Decision: the isometric method (projection, kit API, generator and world module, camera, billboards, edge mask, beats, pitfalls) goes in `references/deck/isometric.md`; what the FCAJ theme sets for a scene (background, colours, placement) goes in `theme/fcaj/isometric.md`; both named in `SKILL.md`. Decided by the user, 2026-12-10.
+- Why: the user asked for the generic part in the references and the FCAJ-dedicated part in the theme [user]; a theme sets identity only, so the method cannot live inside it (SLM-D34) [agent].
+- Closes SLM-Q13.
+
 ## Open questions
 
 ### SLM-Q2: Licence status of a skill derived from the official `slideshow`
@@ -355,7 +371,7 @@ code_ref: "935d12e"
 - Question: `references/deck/live-motion.md` tweens the visible timeline across the whole gap between two fragments at authored speed, idle stretches included; on the SLM-P12 deck the presenter found the wait too long. The deck now computes the window in which tweens run, jumps over the idle stretch before and after it, plays steps at 1.5x and entrances at 1x, and lands on the fragment time at the end (verified by `live-probe.mjs`: elements moving at 0.12 s, at rest by 1.6 s). Does the skill's `follow()` take this?
 - Recommendation [agent]: yes, as the default in `live-motion.md` with the speeds as parameters, since every deck with multi-step slides hits the same wait.
 
-### SLM-Q13: A reference file for isometric scenes with a camera zoom-in
+### SLM-Q14: Ship the isometric kit as a theme-neutral script
 
-- Question: on the SLM-P12 deck isometric scenes proved the strongest technical visual (user, 2026-12-10). The method held a 30-degree projection, slabs per boundary, official icons standing upright and unaltered, a camera group zoomed with `svgOrigin: "0 0"`, scene edges faded by a mask, and two GSAP faults (a tweened group's `transform` attribute is overwritten; changing only `scale` under `svgOrigin: "0 0"` rescales an unchanged `x` and shifts the scene). Does the skill get a reference for it, and does the projection kit ship as a script?
-- Recommendation [agent]: a reference `references/deck/isometric.md` with the rules and the two faults, plus the kit as a standalone script once its `bridge()` takes any direction; wait for the presenter's review of the isometric slides first.
+- Question: the benchmark deck's `scripts/iso-kit.mjs` holds that deck's navy face colours, gradient stops, packet and blocked colours, the Arimo label font and the `assets/aws-icons/` path, so it was not copied into the skill; `references/deck/isometric.md` tells a deck to reimplement the API or copy the benchmark's file and replace those constants. Does the skill ship a kit with those values as options?
+- Recommendation [agent]: yes, after the presenter's review of the isometric slides: move the constants into an options object with neutral defaults, keep the benchmark deck's copy byte-identical, and name it in `references/deck/isometric.md`.

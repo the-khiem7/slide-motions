@@ -4,7 +4,7 @@ pack: "theme-fcaj"
 document: "hallucination"
 status: "active"
 updated: "2026-12-10"
-code_ref: "935d12e"
+code_ref: "uncommitted"
 ---
 
 # theme-fcaj - Decisions and Open Questions
@@ -24,6 +24,7 @@ code_ref: "935d12e"
 | FCAJ-D9 | Lesson: header sizes read from a grouped PowerPoint shape | decided; title sizes and header positions changed by FCAJ-D11 | FCAJ-D11 |
 | FCAJ-D10 | Lesson: the logo as a repeated image trips a lint warning | decided | - |
 | FCAJ-D11 | Header, body and footer placed by variables that follow the content | decided | FCAJ-D9 |
+| FCAJ-D12 | Isometric scene colours and placement in `isometric.md` | decided | FCAJ-D11 |
 
 ## Closed decisions
 
@@ -103,6 +104,12 @@ code_ref: "935d12e"
 - What breaks if ignored: content under a one-line title starts 100 px lower than it needs to, and a two-line title collides with the body.
 - Rejected: the source header positions and sizes kept as fixed (FCAJ-D9's fix) - the user asked for a header that moves [user].
 - Evidence: applied on the SLM-P12 deck (pack `vpc-connectivity` there): `check --json` ok, the layout audit clean of title and gap findings, the rebuilt slides snapshotted.
+
+### FCAJ-D12: Isometric scene colours and placement in `isometric.md`
+
+- Decision: `theme/fcaj/isometric.md` holds what FCAJ sets for an isometric scene: the `slate` background, the theme colours used by the kit (edge, packet, slab fills, halo), the scene size inside `.fcaj-body`, the 40 px minimum text, the camera centres, the edge mask and the footer band; the method stays in `references/deck/isometric.md` of the skill. Decided by the user, 2026-12-10.
+- Why: the user asked for the FCAJ-dedicated part in the theme folder and the generic part in the references [user].
+- Evidence: values taken from the benchmark deck's world modules and slide styles by a Sonnet worker; not verified there: whether a gradient background works under a scene, and how the edge mask relates to the stripe.
 
 ## Open questions
 

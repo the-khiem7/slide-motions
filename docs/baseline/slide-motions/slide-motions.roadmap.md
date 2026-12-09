@@ -3,8 +3,8 @@ baseline_schema: "3.0"
 pack: "slide-motions"
 document: "roadmap"
 status: "active"
-updated: "2026-12-09"
-code_ref: "f3e42ab"
+updated: "2026-12-10"
+code_ref: "uncommitted"
 ---
 
 # slide-motions - Roadmap
@@ -25,6 +25,7 @@ code_ref: "f3e42ab"
 | SLM-P10 | Storyline phases | SLM-P9 | in progress |
 | SLM-P11 | FCAJ theme | SLM-P9 | complete |
 | SLM-P12 | Benchmark on the VPC Peering and Transit Gateway talk | SLM-P10, SLM-P11 | in progress |
+| SLM-P13 | Click timing gates and the isometric reference | SLM-P12 | complete |
 
 ## Next action
 
@@ -137,6 +138,13 @@ Phase 7 (SLM-P7, GitHub Pages deploy pilot), in `C:\.repos\Personal\S4`:
 - Status: complete, uncommitted.
 - Evidence, 2026-12-09: no `../` in `SKILL.md`; the reference and theme paths named in `SKILL.md` equal the files found under `references/` and `theme/`; no en or em dash in the changed files; description 1014 characters; the demo deck of FCAJ-P1 passes `check --json`.
 - Decisions: SLM-D34. SLM-D35, SLM-D36 and SLM-D37 (backgrounds, closing QR, brand assets) and SLM-Q6, SLM-Q7, SLM-Q8, SLM-Q9 and SLM-Q10 (raster size, aurora backgrounds, font, page number, GSAP copy) moved to the pack `theme-fcaj` as FCAJ-D1 to FCAJ-D8.
+
+## SLM-P13: Phase 13 - Click timing gates and the isometric reference
+
+- Deliver: SLM-D43 (`references/deck/click-timing.md`, `scripts/timing-audit.mjs`, `scripts/click-walk.mjs`, the rules in `SKILL.md`, `workflow/stages.md` and `deck/repo-layout.md`, the edge-seek fix in `deck/live-motion.md`, a row in `AGENTS.md`); SLM-D44 (`references/deck/isometric.md`, `theme/fcaj/isometric.md`, written by a Sonnet worker from the benchmark deck and reviewed by the orchestrator).
+- Status: complete 2026-12-10; approved by the user (click timing analysis answers: beats, gate, beat method, click walk; isometric placement).
+- Evidence: the scripts were tried on the benchmark deck first and copied byte-identical (`cmp`); results there in SLM-D43. Checks of `AGENTS.md`: no `../` in `SKILL.md`; every reference and theme file named in `SKILL.md` and every named file present; no en or em dash; description 1014 characters.
+- Not verified: the click walk in plugin mode (it needs `--url` there), a deck on another theme (its chrome selectors in the timing audit's skip list).
 
 ## SLM-P12: Phase 12 - Benchmark on the VPC Peering and Transit Gateway talk
 
