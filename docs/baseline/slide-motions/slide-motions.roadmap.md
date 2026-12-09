@@ -4,7 +4,7 @@ pack: "slide-motions"
 document: "roadmap"
 status: "active"
 updated: "2026-12-09"
-code_ref: "uncommitted"
+code_ref: "2d65729"
 ---
 
 # slide-motions - Roadmap
@@ -32,14 +32,14 @@ Phases 10 to 12 (SLM-P10 storyline, SLM-P11 FCAJ theme, SLM-P12 benchmark), in t
 
 - Commit each phase locally with `commit-composer-max`, no ticket reference; never push.
 - SLM-P11 is delivered and uncommitted; the user approves its commit grouping. SLM-P12 starts only when the user asks, and decides there whether the local GSAP copy (FCAJ-D8 in pack `theme-fcaj`) becomes a general build rule.
-- SLM-P12 runs in `C:\.repos\Personal\the-khiem7\cloudmastery` with a flat layout (SLM-Q5) and its own pack from `baselinedocs-init`; only what concerns the skill comes back to this pack.
+- SLM-P12 runs in `C:\.repos\Personal\the-khiem7\cloudmastery` with the flat layout of SLM-D39 and its own pack from `baselinedocs-init`; only what concerns the skill comes back to this pack.
 
 Phase 7 (SLM-P7, GitHub Pages deploy pilot), in `C:\.repos\Personal\S4`:
 
 - Steps 1 to 6 of SLM-P7 are done in the S4 working tree. The user commits S4 with `commit-composer` and pushes it; the agent does neither. S4's `.github/workflows/pages.yml` changed after the plan (SLM-D27 and SLM-D29 amendments) and the copy in `slide-motions/scripts/` equals it: commit both.
 - The user switches Pages to "GitHub Actions" by hand (SLM-D23). After the push, check the workflow run and the live site against the SLM-P7 acceptance and the live part of the SLM-P8 acceptance.
 - SLM-P8 files are in this repository's working tree, uncommitted: commit them when the user asks. Earlier commits `81c2a26` to `b3c6d8c` are not pushed.
-- Open: SLM-Q4 (the engine under a split toolchain) and SLM-Q2 (licence).
+- Open: SLM-Q2 (licence). The engine stays root-only under a split toolchain (SLM-D40).
 - Never use `npx skills add` or `update` for this skill.
 
 ## SLM-P1: Phase 1 - Build the wrapper
@@ -112,7 +112,7 @@ Phase 7 (SLM-P7, GitHub Pages deploy pilot), in `C:\.repos\Personal\S4`:
 - Status: in progress. Delivered 2026-11-15, uncommitted: `slide-motions/scripts/` (`decks.mjs`, `thumbs.mjs`, `build-site.mjs`, `pages.yml`, header `slide-motions site v1`), `references/deck-site.md`, a `SKILL.md` description, Step 1 sentence and reading-table row, `project-workflow.md` (Publish stage, thumbnail and `site.json` paths, `_site/` in `.gitignore`, cover gallery in the README), `README.md` bullets and layout rows, and `AGENTS.md` (layout row, engine check, update step, remote line corrected).
 - Evidence: the four engine files are byte-identical to S4's (`cmp`). Installed by the steps of `deck-site.md` into a fresh scratch repository (no `slide/site.json`, no `src/build.mjs`, `origin` `https://github.com/someone/demo-decks.git`, `node_modules` junctioned to S4's): `npm run site` built it with title `demo-decks`, `lang` en, a not-built card linking `blob/main/content/demo/other.md`, and `npm run thumbs` wrote a 15 KB `cover.webp`; the scratch repository and the junction were removed and S4's `node_modules` checked intact. `AGENTS.md` checks: no `../` in `SKILL.md`, every named reference present and every reference named, 15 official paths ok at `v0.9.41`, no en or em dash, description 869 characters. Lesson for the verification text: cover images use `loading="lazy"`; right after `load` they read `complete` false and width 0, and 960 after 1.5 s.
 - Acceptance: the live site of SLM-P7 builds from the files in `slide-motions/scripts/`; a fresh session installs them from `deck-site.md`.
-- Not run: the workflow on GitHub, the live site, a fresh session reading `deck-site.md`, an engine run in a repository other than S4 with a real `site.json` of another look, the split toolchain (SLM-Q4).
+- Not run: the workflow on GitHub, the live site, a fresh session reading `deck-site.md`, an engine run in a repository other than S4 with a real `site.json` of another look, the split toolchain (SLM-D40).
 
 ## SLM-P9: Phase 9 - References grouped by concern
 

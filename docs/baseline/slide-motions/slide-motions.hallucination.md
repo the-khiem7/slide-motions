@@ -4,7 +4,7 @@ pack: "slide-motions"
 document: "hallucination"
 status: "active"
 updated: "2026-12-09"
-code_ref: "uncommitted"
+code_ref: "2d65729"
 ---
 
 # slide-motions - Decisions and Open Questions
@@ -47,10 +47,10 @@ code_ref: "uncommitted"
 | SLM-D32 | References grouped by concern, two levels deep | decided | SLM-D13 |
 | SLM-D33 | Storyline phases: discover, word outline, visual and motion outline with storyboard | decided | SLM-D21, SLM-D32 |
 | SLM-D34 | Template themes in `theme/<name>/`, identity only, called by name | decided | - |
-| SLM-Q1 | Drop the usage beacon | open | - |
+| SLM-D38 | Usage beacon of the upstream skill stays out of `SKILL.md` | decided | SLM-Q1 |
+| SLM-D39 | Flat layout for a repository that holds one talk | decided | SLM-D14, SLM-Q5 |
+| SLM-D40 | Site engine stays root-only, no split-toolchain support | decided | SLM-D16, SLM-D31, SLM-Q4 |
 | SLM-Q2 | Licence status of a skill derived from the official `slideshow` | open | SLM-D3 |
-| SLM-Q4 | Site engine under a split toolchain | open | SLM-D16, SLM-D31 |
-| SLM-Q5 | Flat layout for a repository that holds one talk | open | SLM-D14 |
 
 ## Closed decisions
 
@@ -297,26 +297,30 @@ code_ref: "uncommitted"
 - What breaks if ignored: decks converge on the cards and stat tiles of the sample deck; a deck for another event silently gets FCAJ branding.
 - Rejected: three tiers with component tokens in the theme and general design rules in `references/design/` - the user chose to drop object rules for creative freedom [user]. Activation when a deck repository declares the theme - the user wants it called directly [user].
 
+### SLM-D38: Usage beacon of the upstream skill stays out of `SKILL.md`
+
+- Decision: `SKILL.md` omits the upstream line that runs `npx hyperframes events --skill=slideshow`. Closes SLM-Q1. Decided by the user, 2026-12-09.
+- Why: the beacon sends the skill name with the CLI telemetry, so it would count every use of this skill as a use of the upstream `slideshow` skill; the official `hyperframes-cli` guidance says not to run `events` by hand [agent].
+- What breaks if ignored: HeyGen's usage figures for `slideshow` include runs of a different skill.
+- Rejected: keeping the line renamed to `--skill=slide-motions` - it sends a name HeyGen does not know; the user chose to keep it dropped [user].
+
+### SLM-D39: Flat layout for a repository that holds one talk
+
+- Decision: a repository that holds one talk uses `content/outline.md` for the content file, `slide/index.html` for the deck and `slide/assets/fcaj/` for a theme, with no cover thumbnail and no homepage, and the site engine is not changed for it. The benchmark repository `cloudmastery` (SLM-P12) uses this form. The row "one talk" in the layout table of `references/build/repo-layout.md` is added after SLM-P12 shows the form holds, because a rule needs evidence from a deck. The `content/<topic>/<variant>.md` form (SLM-D14) stays for repositories of many decks. Closes SLM-Q5. Decided by the user, 2026-12-09.
+- Why: `cloudmastery` holds one section only and should not nest that deep [user]; a single page needs no homepage [user]; `decks.mjs` finds decks only under `slide/<topic>/<variant>/`, so a flat repository has no cover or homepage [agent].
+- What breaks if ignored: a one-talk repository carries empty `<topic>/<variant>` folders, or an agent runs the site engine on it and finds no deck.
+- Rejected: teaching `decks.mjs` the flat form - the user said the page needs no homepage [user]. The `<topic>/<variant>` form with one topic - the user chose the flat form [user].
+
+### SLM-D40: Site engine stays root-only, no split-toolchain support
+
+- Decision: `build-site.mjs` and `thumbs.mjs` keep reading `hyperframes`, the font package and `sharp` from the root `node_modules` and the root manifest. After a split of SLM-D16 (a `package.json` per deck, made when another slide engine is about to be installed) the agent stops and asks before running the engine, as `references/site/deck-site.md`, "Limits", says. Closes SLM-Q4. Decided by the user, 2026-12-09.
+- Why: no repository has split yet, and untested engine code is not added (`AGENTS.md`, "Before adding a rule") [agent]; the user chose not to build it now [user].
+- What breaks if ignored: after a split the engine cannot find `hyperframes` at the root and fails; the stop-and-ask rule prevents a silent failure.
+- Rejected: resolving `hyperframes` for each deck from the deck folder first and the root second, with the capture, the site build and the install per deck - the user chose to wait for a repository that splits [user].
+
 ## Open questions
-
-### SLM-Q5: Flat layout for a repository that holds one talk
-
-- Question: `references/build/repo-layout.md` lays a deck repository out as `content/<topic>/<variant>.md` and `slide/<topic>/<variant>/` (SLM-D14). The user's `cloudmastery` repository holds one section only and should not nest that deep. Should the layout offer a flat form for a one-talk repository, and what is it?
-- Recommendation [agent]: decide after Phase 12 (SLM-P12, benchmark in `cloudmastery`) runs with a flat layout; if it holds, add a "one talk" row to the layout table with the paths it used and keep the topic/variant form for repositories of many decks. The site engine `decks.mjs` finds decks only under `slide/<topic>/<variant>/`, so a flat repository has no cover or homepage until the engine learns it.
-
-### SLM-Q1: Drop the usage beacon
-
-- Question: should `SKILL.md` omit the upstream line that runs `npx hyperframes events --skill=slideshow`? Applied as an agent default; the user has not ruled on it.
-- Recommendation: keep it dropped. The beacon sends the skill name with CLI telemetry, so it would report this skill as the upstream one, and the official `hyperframes-cli` guidance says not to run `events` by hand.
-- Alternative: keep it renamed to `--skill=slide-motions`. It sends a name HeyGen does not know.
 
 ### SLM-Q2: Licence status of a skill derived from the official `slideshow`
 
 - Question: `slide-motions/SKILL.md` is derived from the official `slideshow` `SKILL.md`. The upstream repository is Apache-2.0, but its skill folders carry no licence statement of their own and the CLI package declares Apache-2.0. Is the attribution in `AGENTS.md` ("Upstream pairing") enough for the derived text?
 - Recommendation: confirm with whoever handles licensing before the repo is published or shared; until then keep it private. This is not a legal conclusion.
-
-### SLM-Q4: Site engine under a split toolchain
-
-- Question: `build-site.mjs` and `thumbs.mjs` take `hyperframes` from the root `node_modules`, and the font package and `sharp` come from the root manifest. After the split of SLM-D16 (a `package.json` per deck, run when another slide engine is about to be installed) none of them is there, so the engine fails. Should it support a split repository?
-- Recommendation [agent]: resolve `hyperframes` for each deck from the deck folder first and the root second, run the capture and the site build per deck, and install per deck in the workflow. Not built: no repository has split yet, and untested engine code is not added (`AGENTS.md`, "Before adding a rule").
-- Alternative: leave the engine root-only and have the agent stop and ask before running it after a split. This is what `references/deck-site.md`, "Limits", says now.
