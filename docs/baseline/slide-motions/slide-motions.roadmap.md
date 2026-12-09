@@ -22,7 +22,7 @@ code_ref: "uncommitted"
 | SLM-P7 | GitHub Pages deploy pilot in S4 | SLM-P6 | in progress |
 | SLM-P8 | Carry deploy and thumbnail into the skill | SLM-P7 | in progress |
 | SLM-P9 | References grouped by concern | SLM-P6, SLM-P8 | complete |
-| SLM-P10 | Storyline phases | SLM-P9 | planned |
+| SLM-P10 | Storyline phases | SLM-P9 | in progress |
 | SLM-P11 | FCAJ theme | SLM-P9 | planned |
 | SLM-P12 | Benchmark on the VPC Peering and Transit Gateway talk | SLM-P10, SLM-P11 | planned |
 
@@ -123,7 +123,9 @@ Phase 7 (SLM-P7, GitHub Pages deploy pilot), in `C:\.repos\Personal\S4`:
 ## SLM-P10: Phase 10 - Storyline phases
 
 - Deliver: `references/storyline/discover.md` (intake, research, two or three story angles), `outline-words.md` (assertion titles, numbered revision rounds, content file), `outline-visual.md` (visual type, metaphor, motion beats, storyboard snapshots); `workflow/stages.md` Brainstorm row; `SKILL.md` reading rows.
-- Status: planned.
+- Status: in progress; files delivered 2026-12-09, the run in SLM-P12 pending.
+- Evidence, 2026-12-09: the official `slideshow` `SKILL.md` at `v0.9.41` says nothing on content, outline or storyboard, so nothing restates upstream. `SKILL.md` Step 1, the description (983 characters) and three reading rows; `workflow/stages.md` Brainstorm, Review and Deck edit rows route through the phases; `README.md` feature line and layout row. `AGENTS.md` checks: no `../`; named references equal the files in every subfolder; every `references/<concern>/<file>.md` cited inside a reference exists; no en or em dash.
+- Not run: the phases on a real talk (SLM-P12); the storyboard snapshot and contact sheet commands.
 - Acceptance: the `AGENTS.md` checks pass; the phases are run for real in SLM-P12.
 - Decisions: SLM-D33.
 
