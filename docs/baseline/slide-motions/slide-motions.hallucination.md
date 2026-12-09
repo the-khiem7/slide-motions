@@ -3,8 +3,8 @@ baseline_schema: "3.0"
 pack: "slide-motions"
 document: "hallucination"
 status: "active"
-updated: "2026-12-09"
-code_ref: "f3e42ab"
+updated: "2026-12-10"
+code_ref: "935d12e"
 ---
 
 # slide-motions - Decisions and Open Questions
@@ -51,6 +51,7 @@ code_ref: "f3e42ab"
 | SLM-D39 | Flat layout for a repository that holds one talk | decided | SLM-D14, SLM-Q5 |
 | SLM-D40 | Site engine stays root-only, no split-toolchain support | decided | SLM-D16, SLM-D31, SLM-Q4 |
 | SLM-D41 | The reference folder `build/` is renamed `deck/` | decided | SLM-D32 |
+| SLM-D42 | Layout rules: header follows content, even title wraps, layout check, keynote summary board | decided | SLM-D32, SLM-D34 |
 | SLM-Q2 | Licence status of a skill derived from the official `slideshow` | open | SLM-D3 |
 | SLM-Q11 | Whether the GitHub `origin` is an allowed publication target under the STYL Git server rule | open | SLM-Q2, SLM-D30 |
 
@@ -326,6 +327,14 @@ code_ref: "f3e42ab"
 - Why: Claude's managed policy denies reads of any path matching `*/build`, so an agent in the SLM-P12 benchmark could not read `live-motion.md` or `repo-layout.md`, and the deck lost its live-motion method [user].
 - What breaks if ignored: on a machine with that policy the two files are unreadable, so the generator layout and the live-motion method are never applied.
 - Related: SLM-D32 (folders per concern) is unchanged except for this one folder name; the earlier entries and phase records that cite `build/` are history and keep the old name.
+
+### SLM-D42: Layout rules: header follows content, even title wraps, layout check, keynote summary board
+
+- Decision: `SKILL.md` gains the section "Slide layout (every deck)" with four rules, detailed in the new concern folder `references/layout/` (`header-title.md`, `alignment-check.md`, `keynote-summary.md`) and the standalone tool `scripts/layout-audit.mjs`: the header, body and footer move with each slide's content density; a title is one line or two even lines, reworded keeping its claim; a layout and alignment check runs after every build; a section summary is a keynote board of 8 to 11 mixed tiles on one static colour. Decided by the user, 2026-12-10, from their review of the SLM-P12 deck.
+- Why: on the benchmark deck the header wasted space and a two-line title touched the body, titles wrapped with a lone last word, chips under an icon were 26 px off its centre, and three-tile recaps were too thin; the user asked for each to become a rule of the skill [user].
+- What breaks if ignored: `check --json` passes all four faults, so every deck repeats them until the presenter sees them on the projector.
+- Evidence: the rules and the audit were applied on the benchmark deck first (`check` ok, the audit clean of title, gap and footer findings on every slide except a real overflow, the rebuilt slides snapshotted); the audit was fixed twice on that deck (painted elements only, then clipped boxes) before its copy here.
+
 
 ## Open questions
 

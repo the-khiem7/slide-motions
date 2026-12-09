@@ -3,8 +3,8 @@ baseline_schema: "3.1.0"
 pack: "theme-fcaj"
 document: "hallucination"
 status: "active"
-updated: "2026-12-09"
-code_ref: "uncommitted"
+updated: "2026-12-10"
+code_ref: "935d12e"
 ---
 
 # theme-fcaj - Decisions and Open Questions
@@ -21,8 +21,9 @@ code_ref: "uncommitted"
 | FCAJ-D6 | Font: Arimo shipped, not a strict brand rule | decided | - |
 | FCAJ-D7 | Page number written by the generator | decided | - |
 | FCAJ-D8 | GSAP copied into the deck as the offline backup | decided | - |
-| FCAJ-D9 | Lesson: header sizes read from a grouped PowerPoint shape | decided | - |
+| FCAJ-D9 | Lesson: header sizes read from a grouped PowerPoint shape | decided; title sizes and header positions changed by FCAJ-D11 | FCAJ-D11 |
 | FCAJ-D10 | Lesson: the logo as a repeated image trips a lint warning | decided | - |
+| FCAJ-D11 | Header, body and footer placed by variables that follow the content | decided | FCAJ-D9 |
 
 ## Closed decisions
 
@@ -94,6 +95,14 @@ code_ref: "uncommitted"
 - Why it looked right: an `<img>` is the plain way to place a logo [agent].
 - What disproved it: `check --json` on the 14-slide demo warned `duplicate_media_discovery_risk` (14 matching `img` entries with the same source, start and duration) [agent].
 - Fix: `.fcaj-logo` is a `div` with `role="img"` and a `background` of `brand/fcaj-logo.webp`; the warning is gone [agent].
+
+### FCAJ-D11: Header, body and footer placed by variables that follow the content
+
+- Decision: the header top, body top and bottom and a footer drop are CSS variables switched by `.fcaj--t1`, `.fcaj--t2`, `.fcaj--dense` and `.fcaj--foot-low`: header top 44 px (32 px dense), kicker line height 30 px, title 64 px on one line and 56 px on two with line height 1.12 and `text-wrap: balance`, body top 190 px under one title line and 240 px under two (172 and 224 px dense), body bottom 130 px or 104 px with the footer lowered 16 px. Decided by the user, 2026-12-10.
+- Why: the source positions (kicker y 65, title y 113 at 68 px, body from y 250) left an empty band under one-line titles and a two-line title touching the body, and the user asked for a header and footer that move with the content [user]; the values are the agent's [agent].
+- What breaks if ignored: content under a one-line title starts 100 px lower than it needs to, and a two-line title collides with the body.
+- Rejected: the source header positions and sizes kept as fixed (FCAJ-D9's fix) - the user asked for a header that moves [user].
+- Evidence: applied on the SLM-P12 deck (pack `vpc-connectivity` there): `check --json` ok, the layout audit clean of title and gap findings, the rebuilt slides snapshotted.
 
 ## Open questions
 
