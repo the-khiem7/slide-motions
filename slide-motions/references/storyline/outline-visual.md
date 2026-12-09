@@ -25,6 +25,7 @@ One row per slide, in the content file section "Visual outline".
 | A rule or a limit | The broken case shown, then the rule that explains it |
 | Configuration or code | Code with the lines that matter highlighted in turn |
 | A takeaway | A full-bleed statement, nothing else |
+| The points of a whole section | A keynote summary board (`references/layout/keynote-summary.md`) |
 
 Before hand-building any named visual, search the registry as `SKILL.md` says.
 

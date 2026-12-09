@@ -16,7 +16,7 @@ Arimo ships in `fonts/` (SIL OFL 1.1, licence in `fonts/OFL.txt`; subset to Lati
 Paint order: background, overlay, stripe, content, header and footer.
 
 ```html
-<div id="s3" class="fcaj" data-composition-id="s3" data-start="12" data-duration="6" data-label="Peering" data-width="1920" data-height="1080">
+<div id="s3" class="fcaj fcaj--t1" data-composition-id="s3" data-start="12" data-duration="6" data-label="Peering" data-width="1920" data-height="1080">
   <div class="fcaj-bg fcaj-bg--navy" id="s3-bg"></div>
   <div class="fcaj-stripe"></div>
   <header class="fcaj-head">
@@ -34,13 +34,14 @@ Paint order: background, overlay, stripe, content, header and footer.
 
 | Part | Class | Rule |
 |---|---|---|
-| Header | `.fcaj-head` with `.fcaj-kicker` and `.fcaj-title` | Kicker: a short orange uppercase label of the section (written in normal case; CSS uppercases it). Title: the slide's claim from the word outline. Add `.fcaj-title--long` when the title runs past about 34 characters, so it stays on one line. The cover, a section opener, the Q&A and the closing slide have no header |
-| Content | `.fcaj-body` | The box between header and footer (x 96 to 1824, y 250 to 950). Optional: a slide can place its own layout instead |
+| Header | `.fcaj-head` with `.fcaj-kicker` and `.fcaj-title` | Kicker: a short orange uppercase label of the section (written in normal case; CSS uppercases it). Title: the slide's claim from the word outline, one line (64 px, about 46 characters) or two even lines with `.fcaj-title--long` (56 px); the title has `text-wrap: balance` (`references/layout/header-title.md`). The cover, a section opener, the Q&A and the closing slide have no header |
+| Placement | `.fcaj--t1` or `.fcaj--t2` on the slide, plus `.fcaj--dense` and `.fcaj--foot-low` when needed | The header, body and footer move with the content: the variables `--fcaj-head-top` (44 px, 32 px dense), `--fcaj-body-top` (190 px under one title line, 240 px under two; 172 and 224 px dense), `--fcaj-body-bottom` (130 px, 104 px with the footer lowered) and `--fcaj-foot-drop` (0, 16 px lowered). A slide may set `--fcaj-body-top` itself. The generator writes the classes from each slide's title line count and density |
+| Content | `.fcaj-body` | The box between header and footer (x 96 to 1824, top and bottom from the placement variables). Optional: a slide can place its own layout instead |
 | Footer | `.fcaj-foot` with `.fcaj-logo`, `.fcaj-copy`, `.fcaj-page` | On every slide. The year in the copyright line is the event year. The page number is written as a literal by the generator, from the slide's place in the main line; the cover and the closing slide leave it out. The logo is a CSS background, not an `<img>`: one `<img>` repeated on every slide makes `check` warn `duplicate_media_discovery_risk` |
 | Stripe | `.fcaj-stripe` | On content slides; left out on the cover, the Q&A and the closing slide, as in the source |
 | Cover and closing | `.fcaj-cover` with `.fcaj-display` (add `.fcaj-display--white` on the closing), then `.fcaj-who` holding `.fcaj-name` and `.fcaj-role` | Orange display title on the cover, white "Thank you!" on the closing |
 
-The kicker (24 px), the copyright line (14 px) and the page number (20 px) are brand chrome, not text the audience must read: the 40 px minimum of the deck applies to the content, not to them. Sizes and positions are the source's (PowerPoint point sizes at 4/3 px per point; PowerPoint does not scale text with its group).
+The kicker (24 px), the copyright line (14 px) and the page number (20 px) are brand chrome, not text the audience must read: the 40 px minimum of the deck applies to the content, not to them. Kicker, copyright and page sizes are the source's (PowerPoint point sizes at 4/3 px per point; PowerPoint does not scale text with its group). The header positions are not: the source's kicker at y 65 and title at y 113 (68 px) left a two-line title touching the body at y 250, so the header was lifted and tightened and the body follows the title.
 
 ## Backgrounds
 

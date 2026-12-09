@@ -12,3 +12,5 @@ Read before writing any content or deck file: it decides what the person brought
 | A built deck the person wants in the README, on a homepage or online | Publish | Capture the thumbnail and set up the site, see `references/site/deck-site.md` |
 
 Do not build a deck from an outline the person has not accepted: the rebuild that follows costs more than the gate.
+
+After every build and every deck edit, run the layout and alignment check (`references/layout/alignment-check.md`) before handing the deck over: a clean `check --json` does not catch a title that wraps badly or a chip off its centre line.

@@ -43,6 +43,9 @@ Paths are inside the official skill folders found in Step 0.
 | Word outline, revision rounds, content file sections, script, verified figures | `references/storyline/outline-words.md` (this skill) |
 | Visual and motion outline, storyboard | `references/storyline/outline-visual.md` (this skill) |
 | Folder layout, generator, toolchain, `.gitignore`, README | `references/deck/repo-layout.md` (this skill) |
+| Header, body and footer placement by content density, title wrapping | `references/layout/header-title.md` (this skill) |
+| Layout and alignment check after a build, `scripts/layout-audit.mjs` | `references/layout/alignment-check.md` (this skill) |
+| Section recap or summary slide as a keynote board | `references/layout/keynote-summary.md` (this skill) |
 | FCAJ theme, only when named: backgrounds, header, footer, background motion | `theme/fcaj/THEME.md` (this skill) |
 | FCAJ closing slide with LinkedIn and GitHub QR codes | `theme/fcaj/closing-qr.md` (this skill) |
 | Cover thumbnail of a deck, homepage of all decks, GitHub Pages deploy, `slide/site.json` | `references/site/deck-site.md` and the engine files in `scripts/` (this skill) |
@@ -91,6 +94,13 @@ The official skills describe video work too (render, captions, film types). A de
 - **Every slide is on the main line.** Put every slide in the main `slides` array and never place content behind a hotspot or a call-to-action button: a presenter who forgets to click moves on and the audience never sees it. Build a side explanation as its own main-line slide next to the slide it explains. Use hotspots and `slideSequences` only when the person explicitly asks for an optional branch; then branch slides are ordinary scenes listed only in `slideSequences`, a hotspot's `target` is a sequence `id`, `region` is a percentage box (omit it for a full-slide button), and Back returns to the slide that held the hotspot.
 - **SVG `<defs>` ids are unique per slide** in a single-file deck. A `<pattern>` or gradient defined inside one slide does not paint in another slide that references the same id while the defining slide is hidden, so hatching and fills vanish. Define the defs in the slide that uses them, with the slide id in the defs id.
 - Text the audience must read is at least 40 px at 1920×1080. Before hand-building any named visual, search `npx hyperframes catalog --query "<the visual, in English>" --json`: it ranks the whole registry with nothing installed (`hyperframes-registry` `references/search.md`).
+
+## Slide layout (every deck)
+
+- **The header and the footer move with the content.** Place the header, the body and the footer by variables each slide sets from its density (title line count, dense or sparse content), never one fixed position for every slide: a header fixed for two-line titles leaves an empty band under a one-line title, and one fixed for one line collides with the second. Content starts 24 to 60 px under the title. Detail in `references/layout/header-title.md`.
+- **A title is one line or two even lines**, never a full line plus a word or two left alone: the lone word reads as an unfinished, messy title. Set `text-wrap: balance`, and when the last line stays short, reword the title keeping its claim (and update the content file) or use the free width beside it.
+- **Run the layout check after every build** (`references/layout/alignment-check.md`): `scripts/layout-audit.mjs` reports titles that wrap badly, empty or colliding header gaps, content in the footer, and elements that miss a shared centre by a few pixels. `check --json` sees none of these, and an off-centre chip under an icon is the first thing a presenter notices on the projector.
+- **A section summary is a keynote board** (`references/layout/keynote-summary.md`): 8 to 11 rounded tiles of mixed sizes with big figures and keywords on one static colour background, not a row of three tiles. Three tiles summarise three points; a section of a technical talk makes more, and the board lets the presenter close it in one glance.
 
 ## Porting an existing page
 
