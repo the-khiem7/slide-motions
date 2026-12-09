@@ -11,18 +11,32 @@ A wrapper over the official HyperFrames skills. It carries no copy of an officia
 | The improvement is | Put it in | Not in |
 |---|---|---|
 | A rule that changes how a deck is built and that the stock `slideshow` skill lacks or gets wrong (a runtime behaviour, a seek or freeze fault) | `slide-motions/SKILL.md`, section "What changes from a video project" (or "Porting an existing page", "Present and hand off") | a reference file, if every deck needs it |
-| A method with code that only some decks need (live playthrough, ambient loops, a new motion technique) | a file in `slide-motions/references/`, plus one row in the "Where to read more" table of `SKILL.md` | `SKILL.md` body |
-| How to find the official skills, a new search location, a new client | `slide-motions/references/resolve-upstream.md` | `SKILL.md`, which keeps only the stub |
-| A new install route, a changed install command, a new client's route | `slide-motions/references/install-upstream.md` | `resolve-upstream.md` |
-| A change to the deck-site engine (cover capture, homepage, site build, Pages workflow) | the files in `slide-motions/scripts/` and the guidance in `slide-motions/references/deck-site.md`; raise the `slide-motions site v<N>` header in every engine file | a copy inside one deck repository only, which leaves the others behind |
+| A method with code that only some decks need (live playthrough, ambient loops, a new motion technique) | a file in the topic folder of `slide-motions/references/` that owns it (see "Reference layout"), plus one row in the "Where to read more" table of `SKILL.md` | `SKILL.md` body |
+| How to find the official skills, a new search location, a new client | `slide-motions/references/upstream/resolve.md` | `SKILL.md`, which keeps only the stub |
+| A new install route, a changed install command, a new client's route | `slide-motions/references/upstream/install.md` | `upstream/resolve.md` |
+| A change to the deck-site engine (cover capture, homepage, site build, Pages workflow) | the files in `slide-motions/scripts/` and the guidance in `slide-motions/references/site/deck-site.md`; raise the `slide-motions site v<N>` header in every engine file | a copy inside one deck repository only, which leaves the others behind |
 | The upstream version the skill is paired with | `metadata.upstream-hyperframes-version` in the `SKILL.md` frontmatter, and the commit in "Upstream pairing" below | any other file |
 | Why something was decided, a rejected option, an open question, status | the pack `docs/baseline/slide-motions/` | `README.md`, code comments in the skill |
 | A fault that belongs to HyperFrames itself | report it to the person to raise upstream | any file here, unless it needs a workaround, then it is a rule in `SKILL.md` with the fault named |
 
 Every improvement lands in a reference file, one of two ways:
 
-1. **Add to an existing reference file** when one already owns the topic: `live-motion.md` for live motion, `resolve-upstream.md` for finding the official skills, `install-upstream.md` for install routes. Extend that file, in its own section if the point is distinct, rather than starting a parallel file on the same topic.
-2. **Create a new reference file** in `slide-motions/references/` when no existing file owns the topic. Name it for the topic (kebab-case, `.md`), start it with a one-line statement of when to read it, and write it in the same style as the existing ones. Content that only some decks need always goes here, never into the `SKILL.md` body.
+1. **Add to an existing reference file** when one already owns the topic: `build/live-motion.md` for live motion, `upstream/resolve.md` for finding the official skills, `upstream/install.md` for install routes. Extend that file, in its own section if the point is distinct, rather than starting a parallel file on the same topic.
+2. **Create a new reference file** in the topic folder of `slide-motions/references/` that owns the concern, when no existing file owns the topic. Name it for the topic (kebab-case, `.md`), start it with a one-line statement of when to read it, and write it in the same style as the existing ones. Content that only some decks need always goes here, never into the `SKILL.md` body.
+
+### Reference layout
+
+`slide-motions/references/` holds one folder per concern and the files inside it, never a file at its own root and never a folder deeper than `references/<concern>/<file>.md`. Why: one flat folder mixed the stage, the content and the repository layout in one file (`project-workflow.md`), so a change to one concern meant reading the other two; a deeper tree hides files from the reader of `SKILL.md`.
+
+| Folder | Concern |
+|---|---|
+| `upstream/` | Finding and installing the official HyperFrames skills |
+| `workflow/` | Which stage the work is at and which file runs next |
+| `storyline/` | Topic discovery, the word outline and content file, the visual and motion outline |
+| `build/` | The deck repository layout, the generator, the toolchain, live motion |
+| `site/` | Cover thumbnails, the homepage of all decks, the Pages deploy |
+
+A new concern gets a new folder and a row here in the same change.
 
 Then make `SKILL.md` reach it, because an agent never opens a file `SKILL.md` does not name:
 
@@ -42,9 +56,9 @@ Then make `SKILL.md` reach it, because an agent never opens a file `SKILL.md` do
 ## Constraints that every edit keeps
 
 - No copy of an official file in this repository: no official `SKILL.md`, reference, script or licence file. Point to the official skill by name and path inside it. One exception: the HyperFrames logo at `assets/source/brand/hyperframes-logo.svg`, kept only to draw the "powered by" attribution in the README illustrations; it never enters the skill folder `slide-motions/`, which the junction tool links into agent skill stores.
-- `slide-motions/SKILL.md` carries no `../` and no hardcoded path into another skill's folder. Search locations listed in `resolve-upstream.md` are places to look, not dependencies.
+- `slide-motions/SKILL.md` carries no `../` and no hardcoded path into another skill's folder. Search locations listed in `upstream/resolve.md` are places to look, not dependencies.
 - Plugin mode: never run `hyperframes skills update`, `skills check` or `npx skills add`. Never run `npx skills add` or `update` for `slide-motions` itself: it overwrites the junction with a copy. Install through `C:\.repos\Skills\.Junction\scripts\Junction.ps1`.
-- Installing the official skills writes outside the repository. The skill asks the person for consent and for scope (project or global) before running; do not weaken that when editing `install-upstream.md`.
+- Installing the official skills writes outside the repository. The skill asks the person for consent and for scope (project or global) before running; do not weaken that when editing `upstream/install.md`.
 - Keep the `description` in the `SKILL.md` frontmatter accurate and under 1024 characters; it is what makes the skill trigger.
 - ASCII hyphen only; no en or em dash in any file. No hard-wrapped paragraph: one paragraph is one line.
 - No `Co-Authored-By` or other AI attribution trailer in commits.
@@ -54,12 +68,12 @@ Then make `SKILL.md` reach it, because an agent never opens a file `SKILL.md` do
 Run from the repository root and report the result as observed, never as assumed:
 
 - `grep -n '\.\./' slide-motions/SKILL.md` finds nothing.
-- Every `references/<file>.md` named in `SKILL.md` exists, and every file in `slide-motions/references/` is named in `SKILL.md` (a file nothing names is never read).
+- Every `references/<concern>/<file>.md` named in `SKILL.md` exists, and every file under `slide-motions/references/`, in every subfolder, is named in `SKILL.md` (a file nothing names is never read): `find slide-motions/references -name '*.md'` against `grep -o 'references/[a-z-]*/[a-z-]*\.md' slide-motions/SKILL.md`.
 - Every official path named in the "Where to read more" table exists at the paired version: `gh api "repos/heygen-com/hyperframes/contents/<path>?ref=<tag>"`, with `<tag>` from the frontmatter.
 - No en or em dash: `LC_ALL=C grep -n $'\xe2\x80\x93\|\xe2\x80\x94'` over the changed files finds nothing.
 - Description length: `sed -n '3p' slide-motions/SKILL.md | wc -c` stays below 1024.
 - A change to how a deck behaves is tried on a real deck: `npx hyperframes check --json` clean, `snapshot --at` each affected slide, `present` opened. If it was not run, say "not run" in the pack and in the reply.
-- A change to `slide-motions/scripts/` is tried in a real deck repository: copy the files in, run `npm run thumbs` and `npm run site`, and run the checks under "Verify before handing over" in `references/deck-site.md`. The four engine files carry the same `slide-motions site v<N>` header, and the copies in that repository are byte-identical to the skill's (`cmp`).
+- A change to `slide-motions/scripts/` is tried in a real deck repository: copy the files in, run `npm run thumbs` and `npm run site`, and run the checks under "Verify before handing over" in `references/site/deck-site.md`. The four engine files carry the same `slide-motions site v<N>` header, and the copies in that repository are byte-identical to the skill's (`cmp`).
 
 ## Upstream pairing
 
@@ -70,7 +84,7 @@ Run from the repository root and report the result as observed, never as assumed
   1. Read the new tag's `skills/slideshow/SKILL.md`.
   2. For each rule under "What changes from a video project" in `SKILL.md`, check with `check --json` and a `snapshot` whether upstream now covers it; remove a rule upstream absorbed, keep the rest.
   3. Check that the paths in the "Where to read more" table exist in the new tag, and whether `skills/slideshow/references/standalone-harness.md` still uses monorepo script paths (the table gives the npm paths that replace them).
-  4. Run `npm run site` in a deck repository on the new CLI: `build-site.mjs` pins the page `present` serves by its rewrite counts and stops when they differ; adjust `rewrites`, raise the engine version and update `references/deck-site.md`.
+  4. Run `npm run site` in a deck repository on the new CLI: `build-site.mjs` pins the page `present` serves by its rewrite counts and stops when they differ; adjust `rewrites`, raise the engine version and update `references/site/deck-site.md`.
   5. Update the frontmatter version and the commit in this section.
 
 ## Recording the change in the pack

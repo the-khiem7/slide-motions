@@ -11,13 +11,13 @@ This skill is a layer on the official HyperFrames `slideshow` skill. It does not
 
 ## Step 0 - Resolve the official skills (before any other work)
 
-Read `references/resolve-upstream.md` and complete it first. It identifies your client, finds `slideshow` and `hyperframes` (skill list, plugin root, standalone stores), and installs them with the person's approval when missing (`references/install-upstream.md`). Do not start the deck until `slideshow` and `hyperframes` are readable, and read the stock `slideshow` skill in full before applying the changes below.
+Read `references/upstream/resolve.md` and complete it first. It identifies your client, finds `slideshow` and `hyperframes` (skill list, plugin root, standalone stores), and installs them with the person's approval when missing (`references/upstream/install.md`). Do not start the deck until `slideshow` and `hyperframes` are readable, and read the stock `slideshow` skill in full before applying the changes below.
 
 Carry the mode found in Step 0 through the session. In plugin mode every `npx hyperframes` below becomes `node "<PLUGIN_ROOT>/skills/hyperframes/scripts/plugin-cli.mjs"` and `hyperframes skills update`, `skills check` and `npx skills add` are never run; in standalone mode `npx hyperframes` is used.
 
 ## Step 1 - Detect the stage (before writing any file)
 
-Read `references/project-workflow.md`. It decides whether this is a brainstorm, a review of a given content file, a rebuild or a new deck, asks the intake questions (languages, talk duration, speakers, audience), and fixes where files go: content in `content/<topic>/<variant>.md`, the deck in `slide/<topic>/<variant>/`, one toolchain at the repository root, `.gitignore` and a README listing every deck. Without it a second content file on the same topic overwrites or collides with the first deck. After a deck is built, capture its cover thumbnail, and when the person wants the decks online or a homepage of them, follow `references/deck-site.md`.
+Read `references/workflow/stages.md`. It decides whether this is a brainstorm, a review of a given content file, a rebuild or a new deck, and sends the agent to the next file: the intake questions in `references/storyline/discover.md`, the content file in `references/storyline/outline-words.md`, and where files go in `references/build/repo-layout.md` (content in `content/<topic>/<variant>.md`, the deck in `slide/<topic>/<variant>/`, one toolchain at the repository root, `.gitignore` and a README listing every deck). Without it a second content file on the same topic overwrites or collides with the first deck. After a deck is built, capture its cover thumbnail, and when the person wants the decks online or a homepage of them, follow `references/site/deck-site.md`.
 
 ## Where to read more
 
@@ -33,12 +33,15 @@ Paths are inside the official skill folders found in Step 0.
 | Searching and installing a ready-made visual | `hyperframes-registry` `SKILL.md`, `references/search.md`, `references/wiring-blocks.md`, `references/wiring-components.md` |
 | Sound effects for a standalone deck | `media-use` `references/resolve.md` |
 | Inside a HyperFrames plugin | `hyperframes` `references/plugin-installation.md` |
-| Motion that plays in the presented deck | `references/live-motion.md` (this skill) |
-| Stage, intake, content file, folder layout, toolchain, `.gitignore`, README | `references/project-workflow.md` (this skill) |
-| Cover thumbnail of a deck, homepage of all decks, GitHub Pages deploy, `slide/site.json` | `references/deck-site.md` and the engine files in `scripts/` (this skill) |
+| Motion that plays in the presented deck | `references/build/live-motion.md` (this skill) |
+| Stage of the work and which file runs next | `references/workflow/stages.md` (this skill) |
+| Intake questions | `references/storyline/discover.md` (this skill) |
+| Content file sections, script, verified figures | `references/storyline/outline-words.md` (this skill) |
+| Folder layout, generator, toolchain, `.gitignore`, README | `references/build/repo-layout.md` (this skill) |
+| Cover thumbnail of a deck, homepage of all decks, GitHub Pages deploy, `slide/site.json` | `references/site/deck-site.md` and the engine files in `scripts/` (this skill) |
 | A deck opened without `present` | `slideshow` `references/standalone-harness.md`. Its script paths into the HyperFrames monorepo (`packages/player/dist/...`) do not exist for an npm user: use `node_modules/hyperframes/dist/hyperframes-player.global.js` and `node_modules/hyperframes/dist/hyperframes-slideshow.global.js`, copied from the installed package `dist` folder when the project has no `node_modules` |
-| Finding the official skills | `references/resolve-upstream.md` (this skill) |
-| Installing the official skills | `references/install-upstream.md` (this skill) |
+| Finding the official skills | `references/upstream/resolve.md` (this skill) |
+| Installing the official skills | `references/upstream/install.md` (this skill) |
 
 The official skills describe video work too (render, captions, film types). A deck uses only the contract, the CLI loop and the registry; skip the rest.
 
@@ -77,7 +80,7 @@ The official skills describe video work too (render, captions, film types). A de
 
 - `sceneId` equals a scene's `data-composition-id` (or give `startTime`/`endTime`). `notes` are presenter-only. `ttsScript`, `ttsAudioUrl` and `ttsDurationMs` are reserved and not wired yet.
 - **Fragments are absolute timeline times** (the same clock as `data-start`, not offsets inside the slide) within the slide's `[start, end]`. Navigation seeks, it never plays: each hold state must look right when the timeline is seeked straight to that time. A slide without fragments enters at a rest frame inside it (its mid-point).
-- **Seek-only navigation makes every slide appear as a finished still.** For entrances that play and ambient loops in the presented deck, while stills, checks and renders stay seek-only, follow `references/live-motion.md`.
+- **Seek-only navigation makes every slide appear as a finished still.** For entrances that play and ambient loops in the presented deck, while stills, checks and renders stay seek-only, follow `references/build/live-motion.md`.
 - **Every slide is on the main line.** Put every slide in the main `slides` array and never place content behind a hotspot or a call-to-action button: a presenter who forgets to click moves on and the audience never sees it. Build a side explanation as its own main-line slide next to the slide it explains. Use hotspots and `slideSequences` only when the person explicitly asks for an optional branch; then branch slides are ordinary scenes listed only in `slideSequences`, a hotspot's `target` is a sequence `id`, `region` is a percentage box (omit it for a full-slide button), and Back returns to the slide that held the hotspot.
 - **SVG `<defs>` ids are unique per slide** in a single-file deck. A `<pattern>` or gradient defined inside one slide does not paint in another slide that references the same id while the defining slide is hidden, so hatching and fills vanish. Define the defs in the slide that uses them, with the slide id in the defs id.
 - Text the audience must read is at least 40 px at 1920×1080. Before hand-building any named visual, search `npx hyperframes catalog --query "<the visual, in English>" --json`: it ranks the whole registry with nothing installed (`hyperframes-registry` `references/search.md`).
