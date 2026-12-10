@@ -17,7 +17,7 @@ Decide before copying anything. A homepage is for a repository of several decks;
 
 ## What ships
 
-The engine is six files in the `scripts/` folder next to this skill's `SKILL.md`, in two sets. Each starts with the header `slide-motions site v2`.
+The engine is six files in the `scripts/` folder next to this skill's `SKILL.md`, in two sets. Each starts with the header `slide-motions site v3`. `vercel.json` is an optional seventh file for Vercel; JSON takes no comment, so it carries no header (see "Vercel (optional second host)").
 
 | Set | Files |
 |---|---|
@@ -116,6 +116,33 @@ Ask first, as labelled questions: it writes a workflow into the person's reposit
 - Speaker notes are part of the page and public once deployed; state this to the person before the first deploy.
 - The workflow's rebuild step runs `slide/src/build.mjs` (or `slide/*/*/src/build.mjs`) when present and fails on `git diff --exit-code -- slide/`. A repository whose generator has another name or path (for example `scripts/assemble.mjs`) edits that one line to run its own generator, or drops the step when the generator is not deterministic on Linux; say which in the README.
 - Permissions, action pins and cost are those of the Workflow section below.
+
+## Vercel (optional second host)
+
+Read when the person wants the deck on Vercel, or will import the repository in the Vercel console. It works in both modes: Vercel runs the same `npm run site` and serves `_site/`, so the person clicks Import and Deploy and sets nothing by hand.
+
+Ask first, as labelled questions: it writes a file into the person's repository.
+
+1. Copy `scripts/vercel.json` to `vercel.json` at the repository root, unchanged.
+2. `npm pkg set engines.node="22.x"`. Why: `vercel.json` has no Node key and Vercel's default is the newest LTS (26.x on 2026-12-10), while the build is verified on 22; `engines.node` overrides the project setting.
+3. Add `.vercel/` to `.gitignore`.
+4. Run `npm run site` and check `_site/index.html` exists.
+5. README: one line, Vercel > Add New > Project > Import the repository deploys with no setting changed.
+6. Never run `vercel deploy` or `vercel link`, never create the project for the person, and never commit or push without being asked.
+
+| Key | Value | Why |
+|---|---|---|
+| `framework` | `null` | The "Other" preset: no framework is detected here, and a wrong guess adds a build step or output path of its own |
+| `installCommand` | `npm ci` | Installs exactly `package-lock.json`, so the `hyperframes` version whose page the engine pins by rewrite counts is the one built; `npm install` may rewrite the lock |
+| `buildCommand` | `npm run site` | The script both modes use; Homepage mode needs no change because covers are committed, not captured on the host |
+| `outputDirectory` | `_site` | Where both engines write |
+| `headers` | `nosniff` and `strict-origin-when-cross-origin` on every path | Static-site hardening at no cost; no frame, CSP or cache header, because the player loads the composition in a frame and an untested policy could blank the deck |
+
+- The site is served at the domain root, so the relative paths the engine writes (`hf/player.js`, `composition/...`) resolve as on Pages under `/<repo>/`. Open `https://<domain>/`, never `/index.html`, or the audience tab and the presenter tab sit on different channels.
+- Not set: `cleanUrls` and `trailingSlash` (one page at the root), `ignoreCommand` (a wrong command skips a needed deploy and the saving is small).
+- Sources, read 2026-12-10: [`outputDirectory` and the other keys](https://vercel.com/docs/project-configuration/vercel-json#outputdirectory), [Node version from `engines`](https://vercel.com/docs/functions/runtimes/node-js/node-js-versions#:~:text=Version%20overrides%20in%20package.json), [the "Other" preset is `null`](https://vercel.com/docs/project-configuration/vercel-json#:~:text=To%20select%20%22Other%22%20as%20the%20Framework%20Preset%2C%20use%20null).
+- Verified: `npm run site` wrote `_site/` and the file parses. Not run: an import and build on Vercel, so the first deploy is the test; if `present` cannot bind a local port in the Vercel build container, the build stops with `present did not start` (not observed).
+- Speaker notes are public on Vercel as on Pages; state this before the first deploy. A Vercel Hobby plan is for non-commercial use (not verified for the person's case); say so.
 
 ## Verify before handing over
 

@@ -1,4 +1,4 @@
-// slide-motions site v2
+// slide-motions site v3
 // Builds the static site in _site/ for GitHub Pages: a homepage listing every deck, and per deck the same
 // presenter page `hyperframes present` serves, so View, Present (P) and ?mode=audience work without a server.
 // Everything specific to this repository (title, language, topic names, theme, font) comes from slide/site.json;

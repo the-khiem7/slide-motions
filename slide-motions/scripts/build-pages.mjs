@@ -1,4 +1,4 @@
-// slide-motions site v2
+// slide-motions site v3
 // Builds the static site in _site/ for GitHub Pages in a repository that holds ONE deck: the deck's presenter page
 // (the page `hyperframes present` serves) is the site root, so there is no homepage, no slide/site.json and no
 // decks.mjs. View, Present (P) and ?mode=audience work from a static host without a server.

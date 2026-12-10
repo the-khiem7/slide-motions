@@ -1,4 +1,4 @@
-// slide-motions site v2
+// slide-motions site v3
 // Finds every HyperFrames deck under slide/<topic>/<variant>/ and every content file under content/<topic>/,
 // and reads from each what the thumbnails and the site need.
 import fs from "node:fs";
