@@ -1,4 +1,4 @@
-// slide-motions site v1
+// slide-motions site v2
 // Builds the static site in _site/ for GitHub Pages: a homepage listing every deck, and per deck the same
 // presenter page `hyperframes present` serves, so View, Present (P) and ?mode=audience work without a server.
 // Everything specific to this repository (title, language, topic names, theme, font) comes from slide/site.json;
@@ -69,10 +69,11 @@ function titleHtml() {
 // under /<repo>/ on Pages, so each absolute path becomes relative to slide/<topic>/<variant>/. The counts pin the
 // page of the installed hyperframes: when an upgrade changes them the build stops instead of shipping a page with
 // paths that 404.
+// The routes are written plain or as \u002f depending on the HyperFrames version; each entry lists both spellings.
 const rewrites = [
-  { from: '"/player.js"', to: '"../../hf/player.js"', count: 1 },
-  { from: '"/slideshow.js"', to: '"../../hf/slideshow.js"', count: 1 },
-  { from: '"/composition/', to: '"composition/', count: 5 },
+  { from: ['"/player.js"', '"\\u002fplayer.js"'], to: '"../../hf/player.js"', count: 1 },
+  { from: ['"/slideshow.js"', '"\\u002fslideshow.js"'], to: '"../../hf/slideshow.js"', count: 1 },
+  { from: ['"/composition/'], to: '"composition/', count: 5 },
 ];
 
 function startPresent(dir) {
@@ -100,11 +101,11 @@ async function get(url) {
 
 function relativize(page, name) {
   for (const r of rewrites) {
-    const found = page.split(r.from).length - 1;
-    if (found !== r.count) throw new Error(`${name}: expected ${r.count} x ${r.from} in the present page, found ${found}; check the hyperframes upgrade`);
-    page = page.replaceAll(r.from, r.to);
+    const found = r.from.reduce((n, f) => n + page.split(f).length - 1, 0);
+    if (found !== r.count) throw new Error(`${name}: expected ${r.count} x ${r.from[0]} in the present page, found ${found}; check the hyperframes upgrade`);
+    for (const f of r.from) page = page.replaceAll(f, r.to);
   }
-  const leftover = page.match(/["'(]\/[a-z_]/i);
+  const leftover = page.match(/["'(](\/|\\u002f)[a-z_]/i);
   if (leftover) throw new Error(`${name}: absolute path left in the present page near ${JSON.stringify(page.slice(leftover.index, leftover.index + 40))}`);
   return page;
 }
