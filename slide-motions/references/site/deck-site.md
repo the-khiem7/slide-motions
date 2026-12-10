@@ -2,9 +2,29 @@
 
 Read when a deck is built and the person wants its cover in the README, a homepage listing every deck, or the decks online on GitHub Pages. It assumes the layout of `references/deck/repo-layout.md`.
 
+## Pick the mode first
+
+Decide before copying anything. A homepage is for a repository of several decks; it is never the default for a repository of one.
+
+| Repository | Mode | Engine | Result |
+|---|---|---|---|
+| One deck, a single topic (the person says so, or `slide/` holds one deck and nothing is planned) | Single deck | `build-pages.mjs`, `pages-single.yml` | The deck's presenter page is the site root; no homepage, no `slide/site.json`, no `decks.mjs`, no thumbnail |
+| Two or more decks, or the person asks for a homepage | Homepage | `decks.mjs`, `thumbs.mjs`, `build-site.mjs`, `pages.yml` | A homepage of covers plus one presenter page per deck |
+
+- One deck and the person has not said whether more will come: ask as a labelled question, default Single deck. Why: the homepage engine needs `slide/<topic>/<variant>/` and a cover per deck, so forcing it on one deck costs a folder move, a dependency and a page nobody asked for, and the move breaks every generator path.
+- Never move an existing deck to `slide/<topic>/<variant>/` to satisfy the homepage engine. A deck at `slide/` (`slide/index.html`, `slide/src/`, `slide/assets/`) is deployed in place by Single deck mode.
+- A repository that later gains a second deck switches to Homepage mode in that change: copy the homepage engine, move the decks into the topic layout, and delete `build-pages.mjs` and its workflow.
+
 ## What ships
 
-The engine is four files in the `scripts/` folder next to this skill's `SKILL.md`. Each starts with the header `slide-motions site v1`.
+The engine is six files in the `scripts/` folder next to this skill's `SKILL.md`, in two sets. Each starts with the header `slide-motions site v2`.
+
+| Set | Files |
+|---|---|
+| Homepage | `decks.mjs`, `thumbs.mjs`, `build-site.mjs`, `pages.yml` |
+| Single deck | `build-pages.mjs`, `pages-single.yml` |
+
+The table below describes the homepage set; the single-deck files are described in "Single deck mode".
 
 | File | Becomes | Does |
 |---|---|---|
@@ -16,7 +36,7 @@ The engine is four files in the `scripts/` folder next to this skill's `SKILL.md
 - Copy the files unchanged. Everything specific to the repository goes in `slide/site.json`, so a later engine version replaces the files without losing the repository's look. When the repository already holds the files, compare the header and offer the newer version; never overwrite silently.
 - The workflow is not run from the skill folder: the CI runner has no skill.
 
-## Install into a deck repository
+## Install into a deck repository (Homepage mode)
 
 Ask first, as labelled questions: it writes a workflow and a dependency into the person's repository.
 
@@ -29,7 +49,7 @@ Ask first, as labelled questions: it writes a workflow and a dependency into the
 7. Update the README: a gallery of the covers linking to the deployed decks, the site URL, a section on `thumbs`, `site` and the workflow. The URL is `https://<owner>.github.io/<repo>/`.
 8. Tell the person to switch Settings > Pages > Source to "GitHub Actions" themselves. Never enable Pages through the API, and never commit or push without being asked.
 
-## `slide/site.json`
+## `slide/site.json` (Homepage mode only)
 
 Every field is optional. Without the file the homepage uses the repository name, English labels, the system font and a neutral dark theme.
 
@@ -53,12 +73,13 @@ Fill `theme` once, at setup, from the `:root` tokens of the deck's `src/deck.css
 ## Site build
 
 - `present` builds its page in memory and serves only `/`, `/player.js`, `/slideshow.js` and `/composition/*`, so a static host needs that page as a file. `build-site.mjs` starts `hyperframes present <deck> --no-open`, saves the page, makes its three absolute paths relative and stops the server. A page captured this way follows the installed HyperFrames.
-- The rewrite counts (1 for `/player.js`, 1 for `/slideshow.js`, 5 for `/composition/`) were read on HyperFrames 0.9.46. When another version serves a different page the build stops and names the count it found; read the page that version serves, adjust `rewrites` in `build-site.mjs`, and raise the engine version in the header of every file.
+- The rewrite counts (1 for the player route, 1 for the slideshow route, 5 for `/composition/`) were read on HyperFrames 0.9.46 and again on 0.10.17. From 0.10.x the page writes the two bundle routes as `\u002fplayer.js` and `\u002fslideshow.js`, so each rewrite lists both spellings and counts them together. When another version serves a different page the build stops and names the count it found; read the page that version serves, adjust `rewrites` in `build-site.mjs`, and raise the engine version in the header of every file.
 - The build fails on any root-absolute path left in the page, which would 404 under `/<repo>/`.
 - `_site/<topic>/<variant>/` holds the presenter page, `composition/` (the deck's `index.html` and `assets/`) and `thumbnail/`; `_site/hf/` holds the shared player, the slideshow and the homepage fonts. `src/` is never published.
 
 ## Homepage
 
+- Homepage mode only: Single deck mode builds none.
 - Each card shows the cover, title, slide count, language and exactly two buttons: "Open deck" (`<topic>/<variant>/`) and "Audience" (`<topic>/<variant>/?mode=audience`). Presenting stays with the slideshow's own Present control or the P key. Do not add a present button, an overlay or other controls to the homepage.
 - A content file without a deck appears as a card marked not built, with no button.
 - Link every deck with its trailing slash and never to `index.html`. The audience tab follows the presenter tab through a `BroadcastChannel` named after `location.pathname`, so two spellings of one deck are two channels and the audience stays on slide 1.
@@ -67,6 +88,7 @@ Fill `theme` once, at setup, from the `:root` tokens of the deck's `src/deck.css
 
 ## Workflow
 
+- Applies to both modes (`pages.yml` for Homepage, `pages-single.yml` for Single deck; the single-deck one has no `content/` trigger and uploads `_site`).
 - Runs on a push to `main` that touches `slide/`, `content/`, `scripts/`, the package files or the workflow, and on `workflow_dispatch`. Steps: `npm ci`; rebuild each deck's `src/build.mjs` and fail on `git diff --exit-code -- slide/` (a committed `index.html` that no longer matches its sources); `hyperframes lint` per deck; `npm run site`; upload and deploy. No browser runs in CI.
 - Permissions: `contents: read` for the build; `pages: write` and `id-token: write` only on the deploy job. Actions are pinned by commit SHA with the tag in a comment. To refresh a pin, resolve the tag with `gh api repos/<owner>/<action>/git/ref/tags/<tag>`; an annotated tag needs one more `git/tags/<sha>` call for the commit.
 - A repository with a deck that has no `src/build.mjs` (a hand-written deck of ten slides or fewer) is handled: the loop skips a missing generator. An unmatched glob would otherwise pass its own pattern to `node` and fail the job.
@@ -77,11 +99,30 @@ Fill `theme` once, at setup, from the `:root` tokens of the deck's `src/deck.css
 - The engine finds `hyperframes` and the font package in the root `node_modules`. After the toolchain split of `references/deck/repo-layout.md` (a `package.json` per deck) it does not find them; do not run it unchanged after a split.
 - Windows: stop every `hyperframes present` the session started before moving a deck folder, as in `references/deck/repo-layout.md`. `build-site.mjs` stops its own servers.
 
+## Single deck mode
+
+Ask first, as labelled questions: it writes a workflow into the person's repository.
+
+1. Copy `build-pages.mjs` to `scripts/build-pages.mjs` and `pages-single.yml` to `.github/workflows/pages.yml`, unchanged. No `sharp`, no `decks.mjs`, no `thumbs.mjs`, no `slide/site.json`.
+2. `npm pkg set scripts.site="node scripts/build-pages.mjs"`.
+3. Add `_site/` to `.gitignore`.
+4. Run `npm run site` and verify (below).
+5. README: the site URL `https://<owner>.github.io/<repo>/` and the `site` command. A cover image is optional and is not captured by this mode.
+6. Tell the person to switch Settings > Pages > Source to "GitHub Actions" themselves. Never enable Pages through the API, and never commit or push without being asked.
+
+- Deck folder: the script takes it as an argument, else `slide/` when `slide/index.html` carries a slideshow island, else the only `slide/<topic>/<variant>/` that does; with several decks it stops and names the count. Why: a guess between decks would publish the wrong one.
+- The site root is the presenter page: `_site/index.html`, `_site/hf/` (player and slideshow bundles) and `_site/composition/` (the deck's `index.html` and `assets/`). `src/`, `.work/` and `export/` are never published.
+- The audience tab follows the presenter tab through a `BroadcastChannel` named after `location.pathname`: open the site only at `/<repo>/`, never as `/<repo>/index.html`, or the two tabs sit on different channels.
+- Speaker notes are part of the page and public once deployed; state this to the person before the first deploy.
+- The workflow's rebuild step runs `slide/src/build.mjs` (or `slide/*/*/src/build.mjs`) when present and fails on `git diff --exit-code -- slide/`. A repository whose generator has another name or path (for example `scripts/assemble.mjs`) edits that one line to run its own generator, or drops the step when the generator is not deterministic on Linux; say which in the README.
+- Permissions, action pins and cost are those of the Workflow section below.
+
 ## Verify before handing over
 
 Serve `_site/` under `/<repo>/`, as GitHub Pages does, and drive it with `puppeteer-core` (already a dependency of `hyperframes`; the Chrome path comes from `npx hyperframes browser path`). Load with `waitUntil: "domcontentloaded"` and wait about 6 s, as in `references/deck/live-motion.md`.
 
-- The homepage lists every deck, the covers load, and a 390 px viewport has no horizontal scroll. Cover images use `loading="lazy"`: right after `load` they read `complete` false and a width of 0, so wait a second before asserting.
+- Homepage mode: the homepage lists every deck, the covers load, and a 390 px viewport has no horizontal scroll. Cover images use `loading="lazy"`: right after `load` they read `complete` false and a width of 0, so wait a second before asserting.
+- Single deck mode: the root page loads the deck under `/<repo>/` with the slide counter at `1 / N`, and ArrowRight advances it; there is no homepage to check.
 - A deck tab and a `?mode=audience` tab open in the same browser: three ArrowRight presses on the deck tab move both to the same slide.
 - P on the deck tab opens one more audience tab and turns the deck tab into the presenter view with notes.
 - No page or console error. The only 404s are the four optional `composition/sfx/*.mp3` clips that the page requests; `present` answers the same.

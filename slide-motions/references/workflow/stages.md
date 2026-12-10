@@ -9,7 +9,7 @@ Read before writing any content or deck file: it decides what the person brought
 | The same approved content, deck asked again | Rebuild | Ask where the new build goes (`references/deck/repo-layout.md`, Layout) |
 | A new content file on a topic that already has a deck | New deck | Build into a new variant folder; never touch the other decks |
 | Changes to a built deck | Deck edit | A change to a claim goes back to the word outline, a change to what a slide shows to the visual outline; then edit `src/` and the content file and rebuild |
-| A built deck the person wants in the README, on a homepage or online | Publish | Capture the thumbnail and set up the site, see `references/site/deck-site.md` |
+| A built deck the person wants in the README, on a homepage or online | Publish | Pick the site mode first: a repository of one deck deploys the deck as the site root with no homepage, several decks get a homepage with covers; see `references/site/deck-site.md` |
 
 Do not build a deck from an outline the person has not accepted: the rebuild that follows costs more than the gate.
 

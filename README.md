@@ -28,7 +28,7 @@ And it runs the project around the deck:
 - from a one-line idea: two or three story angles to pick from, a word outline titled by claims and a visual and motion outline revised in rounds until you accept them, a storyboard to review by eye, then the script and sourced figures, all before the final build
 - one folder per content file, so a second version of a topic never overwrites the first
 - one shared toolchain, a `.gitignore`, and a README that lists every deck with the command that serves it
-- a cover thumbnail of each deck for the README, and a GitHub Pages site with a homepage of all decks, each with "Open deck" and "Audience" buttons, deployed by a browser-free workflow
+- a GitHub Pages site deployed by a browser-free workflow: a repository of one deck publishes the deck itself, with no homepage; a repository of several decks gets a cover thumbnail per deck and a homepage with "Open deck" and "Audience" buttons
 - the FCAJ brand theme when you name it: the event backgrounds redrawn in CSS and SVG, header, footer, Arimo font, background motion, and a closing slide with your LinkedIn and GitHub QR codes generated on your machine
 
 ## <picture><source media="(prefers-color-scheme: dark)" srcset="assets/ic-how-dark.webp"><img src="assets/ic-how.webp" alt="" height="32" align="top"></picture> How it works
@@ -87,9 +87,9 @@ Open the URL it prints, then click Present, or press P, to open the audience tab
 | `slide-motions/references/workflow/stages.md` | Which stage the work is at and which file runs next |
 | `slide-motions/references/storyline/` | Discovery and story angles, the word outline and content file, the visual and motion outline and storyboard |
 | `slide-motions/references/deck/` | Folder layout, generator, toolchain, `.gitignore`, README; entrances that play at real speed and ambient loops in the presented deck, with code |
-| `slide-motions/references/site/deck-site.md` | Cover thumbnails, the homepage of all decks, the GitHub Pages deploy and the `slide/site.json` settings |
+| `slide-motions/references/site/deck-site.md` | The site mode (single deck or homepage), cover thumbnails, the homepage of several decks, the GitHub Pages deploy and the `slide/site.json` settings |
 | `slide-motions/theme/fcaj/` | The FCAJ theme, used only when named: `THEME.md`, `closing-qr.md` and the `assets/` folder copied into a deck (`theme.css`, logo, backgrounds, font) |
-| `slide-motions/scripts/` | The deck-site engine copied into a deck repository: `decks.mjs`, `thumbs.mjs`, `build-site.mjs` and the `pages.yml` workflow |
+| `slide-motions/scripts/` | The deck-site engine copied into a deck repository: `build-pages.mjs` and `pages-single.yml` for one deck; `decks.mjs`, `thumbs.mjs`, `build-site.mjs` and `pages.yml` for a homepage of several |
 | `AGENTS.md` | Rules for an agent that improves this skill |
 | `assets/` | README images; their HTML sources are in `assets/source/` |
 

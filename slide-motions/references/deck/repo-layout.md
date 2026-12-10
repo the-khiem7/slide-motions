@@ -9,8 +9,9 @@ Read before writing any deck file: it fixes the folder layout, the generator, th
 | `content/<topic>/<variant>.md` | The content file of one deck |
 | `slide/<topic>/<variant>/` | The deck built from it: `index.html`, `src/`, `assets/` |
 | `slide/<topic>/<variant>/thumbnail/cover.webp` | The cover of the deck, captured after each build and committed (`references/site/deck-site.md`). `present` ignores it |
-| `slide/site.json` | The homepage settings of the repository, when a site is set up |
+| `slide/site.json` | The homepage settings of the repository, only when a homepage of several decks is set up |
 
+- A repository that holds one deck and says so (single topic, no second variant planned) may keep it at `slide/` (`slide/index.html`, `slide/src/`, `slide/assets/`), with its content file anywhere under `content/`. Never move such a deck into `slide/<topic>/<variant>/` to deploy it: the move breaks every generator path and buys nothing, because the single-deck site mode deploys it in place (`references/site/deck-site.md`). The topic layout starts when a second deck arrives.
 - The variant names the content, for example `content/vllm/restaurant.md` and `slide/vllm/restaurant/`. A flat `content/<topic>.md` to `slide/<topic>/` mapping breaks as soon as one topic has a second content file.
 - A new content file always gets a new variant folder. Never write into another variant's folder.
 - A rebuild from the same content asks first. Default: build into `<variant>-r2` (then `-r3`) when the existing deck is uncommitted, because overwriting an uncommitted deck loses it.
