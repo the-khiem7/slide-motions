@@ -57,6 +57,7 @@ code_ref: "uncommitted"
 | SLM-D45 | Live playthrough skips idle time and plays fragment steps faster | decided | SLM-Q12, SLM-D42, SLM-D43 |
 | SLM-D46 | Isometric kit shipped theme-neutral, theme values through `theme()` | decided | SLM-Q14, SLM-D44 |
 | SLM-D47 | Site mode picked first: one deck deploys as the site root, a homepage only for several decks | decided | SLM-D14, SLM-D23, SLM-D31, SLM-D40 |
+| SLM-D48 | `vercel.json` shipped with the site engine so a Vercel import needs no hand configuration | decided | SLM-D23, SLM-D47 |
 | SLM-Q2 | Licence status of a skill derived from the official `slideshow` | open | SLM-D3 |
 | SLM-Q11 | Whether the GitHub `origin` is an allowed publication target under the STYL Git server rule | open | SLM-Q2, SLM-D30 |
 | SLM-Q15 | Ticker reveal for ambient loops in the live-motion reference | open | SLM-D45 |
@@ -380,6 +381,15 @@ code_ref: "uncommitted"
 - Rejected: moving the deck into `slide/<topic>/<variant>/` and building the homepage in that repository - the user chose to revert it [user].
 - Lesson: the HyperFrames 0.10.x page that `present` serves writes the bundle routes as `\u002fplayer.js` and `\u002fslideshow.js`, so the 0.9.46 rewrite counts of `build-site.mjs` found none and would have stopped the build; every rewrite now lists both spellings and counts them together (observed on 0.10.17 in the VPC Peering deck repository).
 - Evidence: `build-pages.mjs` built `_site` in that repository, was served under `/connect-the-sky/` and drove with a browser: 37 slides, ArrowRight advanced, the only 404s were the four optional `composition/sfx/*.mp3` clips and `favicon.ico`. The deck copy is byte-identical to the skill's (`cmp`). Not run: the workflow on GitHub, the `?mode=audience` tab, `build-site.mjs` after the rewrite change on a homepage repository.
+
+### SLM-D48: `vercel.json` ships with the site engine so a Vercel import needs no hand configuration
+
+- Decision: decided by the user 2026-12-10 (asked for a Vercel config so the repository is imported in the Vercel console with nothing set by hand, and for it to enter the skill). `slide-motions/scripts/vercel.json` (`framework: null`, `installCommand: npm ci`, `buildCommand: npm run site`, `outputDirectory: _site`, two security headers) is copied unchanged to the repository root with `engines.node: "22.x"` in `package.json` and `.vercel/` in `.gitignore`; `references/site/deck-site.md` gains "Vercel (optional second host)". It serves both site modes. The engine header is raised to `slide-motions site v3` in the six engine files; the JSON carries none [agent].
+- Why: the engine already writes a static `_site/` that needs only a build command and an output folder, so declaring them in the repository removes the settings the console would otherwise ask for [agent]. `engines.node` is the only place a repository can pin Node, since `vercel.json` has no key for it and the default is the newest LTS [agent].
+- What breaks if ignored: the console detects no framework and the person enters the build command and output directory by hand; an unpinned Node follows Vercel's default and can differ from the 22 the Pages workflow and the rewrite counts were checked on.
+- Rejected: `ignoreCommand` to skip docs-only builds - a wrong command skips a needed deploy and the saving is small [agent]. A CSP or `X-Frame-Options` header - the player frames the composition and the policy is untested [agent]. A Vercel-specific build script - `npm run site` already does the job [agent].
+- Evidence: in the VPC Peering deck repository `npm run site` wrote `_site/` with the file in place and the JSON parsed; keys checked against the Vercel docs pages cited in `deck-site.md`.
+- Not verified: an import and build on Vercel, and whether `present` binds a local port inside the Vercel build container.
 
 ## Open questions
 

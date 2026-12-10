@@ -28,6 +28,7 @@ code_ref: "uncommitted"
 | SLM-P13 | Click timing gates and the isometric reference | SLM-P12 | complete |
 | SLM-P14 | Idle-skip playthrough and the theme-neutral isometric kit | SLM-P13 | complete |
 | SLM-P15 | Single-deck Pages mode without a homepage | SLM-P8, SLM-P12 | complete |
+| SLM-P16 | Vercel config shipped with the site engine | SLM-P15 | complete |
 
 ## Next action
 
@@ -148,6 +149,13 @@ Phase 7 (SLM-P7, GitHub Pages deploy pilot), in `C:\.repos\Personal\S4`:
 - Status: complete 2026-12-10 for the files; uncommitted.
 - Evidence: `npm run site` with the shipped `build-pages.mjs` in the VPC Peering deck repository wrote `_site` (2.4 MB), served under a sub-path and driven in a browser as recorded in SLM-D47; `cmp` identical; no `../` in `SKILL.md`; every reference named in `SKILL.md` exists and the reverse; no en or em dash in the changed files; description 1019 characters.
 - Not verified: the Pages workflow on GitHub (the deck repository pushed its own copy, no run seen at the time), `build-site.mjs` and `thumbs.mjs` after the header change.
+
+## SLM-P16: Phase 16 - Vercel config shipped with the site engine
+
+- Deliver: SLM-D48 (`scripts/vercel.json`, "Vercel (optional second host)" in `references/site/deck-site.md`, the v3 header in the six engine files, rows in `README.md` and `AGENTS.md`).
+- Status: complete 2026-12-10 for the files; uncommitted.
+- Evidence: `vercel.json`, `engines.node` and `.gitignore` applied in the VPC Peering deck repository; `npm run site` wrote `_site/`; the JSON parses.
+- Not verified: an import and build on Vercel; `build-site.mjs` and `thumbs.mjs` after the header change.
 
 ## SLM-P14: Phase 14 - Idle-skip playthrough and the theme-neutral isometric kit
 
