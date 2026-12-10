@@ -35,6 +35,7 @@ Phases 10 to 12 (SLM-P10 storyline, SLM-P11 FCAJ theme, SLM-P12 benchmark), in t
 - Commit each phase locally with `commit-composer-max`, no ticket reference; never push.
 - SLM-P12 started 2026-12-09 at the user's request and runs in its own repository and pack (`docs/baseline/vpc-connectivity/` there, prefix VPC), whose roadmap holds the talk's next action. It decides whether the local GSAP copy (FCAJ-D8 in pack `theme-fcaj`) becomes a general build rule. Skill improvements found on the way are proposed to the user and applied only when approved.
 - SLM-P12 runs in `C:\.repos\Personal\the-khiem7\cloudmastery` with the flat layout of SLM-D39 and its own pack from `baselinedocs-init`; only what concerns the skill comes back to this pack.
+- Proposals from the benchmark awaiting the user: SLM-Q15 (ticker reveal for ambient loops) and SLM-Q16 (iframe screenshot in the live-motion verification), both for `references/deck/live-motion.md`.
 
 Phase 7 (SLM-P7, GitHub Pages deploy pilot), in `C:\.repos\Personal\S4`:
 

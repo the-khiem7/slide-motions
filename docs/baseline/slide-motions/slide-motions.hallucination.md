@@ -58,6 +58,8 @@ code_ref: "bcc1f46"
 | SLM-D46 | Isometric kit shipped theme-neutral, theme values through `theme()` | decided | SLM-Q14, SLM-D44 |
 | SLM-Q2 | Licence status of a skill derived from the official `slideshow` | open | SLM-D3 |
 | SLM-Q11 | Whether the GitHub `origin` is an allowed publication target under the STYL Git server rule | open | SLM-Q2, SLM-D30 |
+| SLM-Q15 | Ticker reveal for ambient loops in the live-motion reference | open | SLM-D45 |
+| SLM-Q16 | Iframe screenshot in the live-motion verification | open | SLM-D45 |
 
 ## Closed decisions
 
@@ -380,3 +382,13 @@ code_ref: "bcc1f46"
 
 - Question: the organization instructions require source code to be pushed to the STYL Git server at `https://git.styl.solutions` and allow any other Git server only with explicit approval from the CISO. `origin` is `https://github.com/the-khiem7/slide-motions.git`, public, and `origin/main` was updated by a push at 2026-12-09 22:42 +0700 to `f3e42ab` (the reflog says "update by push"; the agent did not push). Is this repository covered by that rule, and if so was the approval given?
 - Recommendation [agent]: the owner confirms with the CISO whether a personal skill repository under `C:\.repos\Skills` is in scope, and records the answer here; until then the agent pushes nothing. This is not a compliance conclusion.
+
+### SLM-Q15: Document the ticker reveal for ambient loops in `live-motion.md`
+
+- Question: on the benchmark deck two Sonnet workers each invented the same way to show a loop only once its line or panel is drawn, without a new timeline tween: a `gsap.ticker` callback in `NN.live.js` that copies the opacity of the element the loop rides on onto its `amb` wrapper (slides 3, 4, 5, 9, 10, 21). `references/deck/live-motion.md` only says to reveal a layer through the slide timeline, which adds a tween and can move a hold. Does the reference take the ticker pattern?
+- Recommendation [agent]: yes, as a row of the ambient-loop rules with its code line, and the cost that a later edit removing the source tween leaves the loop hidden.
+
+### SLM-Q16: Screenshot the deck iframe, not the page, in the live-motion verification
+
+- Question: on this managed Chrome a full-page puppeteer screenshot of `present` captured the organisation's sign-in interstitial instead of the deck, while frame reads and an element screenshot of the `iframe` worked. Does the Verify section of `references/deck/live-motion.md` say to screenshot the iframe element?
+- Recommendation [agent]: yes, one line in Verify; the click walk and the live probe read numbers and were not affected.
