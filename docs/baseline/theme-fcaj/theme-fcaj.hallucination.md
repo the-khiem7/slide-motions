@@ -4,7 +4,7 @@ pack: "theme-fcaj"
 document: "hallucination"
 status: "active"
 updated: "2026-12-10"
-code_ref: "uncommitted"
+code_ref: "bcc1f46"
 ---
 
 # theme-fcaj - Decisions and Open Questions
@@ -109,6 +109,7 @@ code_ref: "uncommitted"
 
 - Decision: `theme/fcaj/isometric.md` holds what FCAJ sets for an isometric scene: the `slate` background, the theme colours used by the kit (edge, packet, slab fills, halo), the scene size inside `.fcaj-body`, the 40 px minimum text, the camera centres, the edge mask and the footer band; the method stays in `references/deck/isometric.md` of the skill. Decided by the user, 2026-12-10.
 - Why: the user asked for the FCAJ-dedicated part in the theme folder and the generic part in the references [user].
+- The theme values reach the kit as one `theme()` object (`FCAJ_ISO` in `isometric.md`, SLM-D46 in pack `slide-motions`); with it the shipped kit regenerated the benchmark deck's ten scenes byte-identical.
 - Evidence: values taken from the benchmark deck's world modules and slide styles by a Sonnet worker; not verified there: whether a gradient background works under a scene, and how the edge mask relates to the stripe.
 
 ## Open questions
