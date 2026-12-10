@@ -39,7 +39,7 @@ Paths are inside the official skill folders found in Step 0.
 | Inside a HyperFrames plugin | `hyperframes` `references/plugin-installation.md` |
 | Motion that plays in the presented deck | `references/deck/live-motion.md` (this skill) |
 | What each click does, beats that set the holds, the timing audit and the click walk | `references/deck/click-timing.md` and `scripts/timing-audit.mjs`, `scripts/click-walk.mjs` (this skill) |
-| Isometric scenes and camera zoom into a part of a diagram | `references/deck/isometric.md` (this skill) |
+| Isometric scenes and camera zoom into a part of a diagram | `references/deck/isometric.md` and the kit `scripts/iso-kit.mjs` (this skill) |
 | Stage of the work and which file runs next | `references/workflow/stages.md` (this skill) |
 | Intake, research, story angles | `references/storyline/discover.md` (this skill) |
 | Word outline, revision rounds, content file sections, script, verified figures | `references/storyline/outline-words.md` (this skill) |

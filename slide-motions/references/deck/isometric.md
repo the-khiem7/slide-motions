@@ -15,10 +15,11 @@ World x runs to the lower right, y to the lower left, z is up. The viewer sees t
 
 ## Kit API
 
-The kit is a module of pure functions that return SVG markup strings, deterministic (no randomness), so a generator reruns to the same bytes. Icon sizes, text sizes and line widths are screen px and ignore the world scale `s`.
+The skill ships the kit as `scripts/iso-kit.mjs`: pure functions that return SVG markup strings, deterministic (no randomness), so a generator reruns to the same bytes. Copy it into the deck's `scripts/` unchanged and set the deck's look through `theme()`, so the copy stays byte-identical to the skill's and a kit fix reaches every deck. Icon sizes, text sizes and line widths are screen px and ignore the world scale `s`.
 
 | Function | Draws or returns |
 |---|---|
+| `theme({ face, shadow, edge, text, font, mono, iconDir, base, baseEdge, leader, flow, flowTop, sphere, blocked, blockedSphere, blockEdge })` | Sets the palette, the label fonts and the icon folder for every later call (module state: call it once at the top of a generator, before drawing). Neutral defaults for a dark slide; a theme file gives its own values (FCAJ: `theme/fcaj/isometric.md`) |
 | `view({ ox, oy, s })` | Sets the screen position of the world origin and the scale for every later call (module state: call it once at the top of a generator) |
 | `iso(x, y, z)` | World point to screen `[sx, sy]` |
 | `camTo([x,y,z], [cx,cy], scale)` | `{ x, y, scale }` that puts a world point at a viewport point (see Camera) |
@@ -36,7 +37,7 @@ The kit is a module of pure functions that return SVG markup strings, determinis
 | `svg(prefix, w, h, inner)` | Wraps the scene in the slide's `<svg>` |
 | `shade(hex, f)` / `mix(a, b, t)` | Darken a colour by a factor / blend two colours; side faces derive from the top colour this way |
 
-The kit that was proven lives in the reference deck as `scripts/iso-kit.mjs`; it is not shipped in this skill because its defaults (face colours, packet and blocked colours, the icon folder, the text halo) are one deck's palette. A deck reimplements these functions with its own defaults, or copies that file and replaces the constants.
+Keep brand values out of the generators: one `theme()` call with the theme's object, then per-object colours only where the subject needs them (the AWS group colours on boundary edges). Why: a kit with one deck's palette hardcoded was not shippable, and colours scattered through generators drift between slides.
 
 ## Generator pattern
 

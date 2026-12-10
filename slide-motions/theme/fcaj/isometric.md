@@ -21,7 +21,19 @@ The scenes were proven on `fcaj-bg--slate` (flat #161E2D), which gives every pla
 | Allowed marker | `#3ddc84` | Deck |
 | Blocked marker | `#ff5c5c` | Deck |
 
-Only the first two rows come from the theme; the group colours are the AWS ones and belong to the subject, not to FCAJ. A deck on another subject picks its own.
+Set the theme rows through the kit's `theme()` (`scripts/iso-kit.mjs`) once at the top of each generator, with this object kept in one file of the deck (for example `scripts/iso-theme.mjs`) and imported by every generator:
+
+```js
+export const FCAJ_ISO = {
+  face: "#101646", shadow: "#0a0f3a", edge: "#cbd5f5", text: "#fff",
+  font: "Arimo, Arial, sans-serif", mono: "Consolas, 'Courier New', monospace",
+  iconDir: "assets/aws-icons/", base: "#050824", baseEdge: "rgba(214,222,255,0.45)", leader: "rgba(214,222,255,0.6)",
+  flow: "#ff9900", flowTop: "#2a1d0a", sphere: ["#fff2cc", "#ffb43a", "#e07800"],
+  blocked: "#ff5c5c", blockedSphere: ["#ffd0d0", "#ff7a7a", "#c22a2a"], blockEdge: "#141b4d",
+};
+```
+
+With these values the shipped kit gives the same bytes as the benchmark deck's kit before it was made theme-neutral. Only the first two rows of the table come from the theme; the group colours are the AWS ones and belong to the subject, not to FCAJ. A deck on another subject picks its own.
 
 ## Placement
 
@@ -31,6 +43,6 @@ Only the first two rows come from the theme; the group colours are the AWS ones 
 | Text in the scene | 40 px minimum, Arimo (`font-family="Arimo, Arial, sans-serif"`; mono for addresses) | Audience text; matches the theme font |
 | Camera centre | About `[864, 430]` for a centred focus, `[520, 440]` when a card sits on the right | The centre of the 1728 px body, shifted to leave room for a card |
 | Edge mask | 50 to 90 px left and right, 60 px top and bottom | Clears the stripe on the left and the footer band at the bottom |
-| Footer | Keep the scene above the footer band (top about 983 px) at every hold | The layout audit flags a bleed; a scene at its last hold reached 27 px into the band and the bleed was left open as a decision |
+| Footer | Keep the scene above the footer band (top about 983 px) at every hold | The layout audit flags a bleed. A deck may keep one on purpose: the benchmark deck's Nitro scene reaches 27 px into the band at its last hold, and the presenter kept it |
 
 A zoomed scene is the only content that may run edge to edge; the header stays at its normal place, so keep the focus below `--fcaj-body-top`.
