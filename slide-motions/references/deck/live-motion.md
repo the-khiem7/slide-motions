@@ -25,6 +25,22 @@ Gate everything below on `live`. Turned on outside the slideshow, a still catche
 Build each slide's timeline as usual, every hold fully landed when seeked to. Outside the slideshow register it directly. In the slideshow register a stand-in clock of the slide's `data-duration` and wrap its `totalTime`. That is the only method the runtime calls on navigation; GSAP's internal render does not go through the instance method.
 
 ```js
+// Speeds of the playthrough: the entrance plays at authored speed, a fragment step faster, because a presenter
+// who presses Next has already announced the beat and waits for it to land. 1 = authored speed.
+var ENTRY_SPEED = 1, STEP_SPEED = 1.5;
+// The part of (from, t] in which something moves. Tweens spanning the whole slide (a background settle, the
+// length spacer) are ignored, so the idle stretch before a beat's first tween and after its last is skipped.
+function motionWindow(tl, from, t) {
+  var a = t, b = from;
+  tl.getChildren(false, true, true).forEach(function (c) {
+    var s = c.startTime(), d = c.totalDuration(), e = s + d;
+    if (s <= 0.001 && d >= tl.duration() * 0.9) return;
+    if (e <= from || s >= t) return;
+    a = Math.min(a, Math.max(s, from));
+    b = Math.max(b, Math.min(e, t));
+  });
+  return a < b ? [a, b] : null;
+}
 var current = null;
 function follow(id, tl, t, dur) {
   // A slide change also seeks the slide being left, to its end (forwards) or its start (back, after the entered
@@ -37,8 +53,11 @@ function follow(id, tl, t, dur) {
   gsap.killTweensOf(tl);
   var from = entering ? 0 : tl.time();
   if (back || t <= from) { tl.time(t); return; }        // backwards: land at once
-  tl.time(from);
-  gsap.to(tl, { time: t, duration: t - from, ease: "none" });  // forwards: play at real speed
+  var w = motionWindow(tl, from, t);
+  if (!w) { tl.time(t); return; }                       // nothing moves: land at once
+  tl.time(w[0]);                                        // skip the idle stretch before the motion
+  gsap.to(tl, { time: w[1], duration: (w[1] - w[0]) / (entering ? ENTRY_SPEED : STEP_SPEED), ease: "none",
+    onComplete: function () { tl.time(t); } });         // skip the idle stretch after it, land on the hold
 }
 function register(id, tl) {
   if (!live) { window.__timelines[id] = tl; return; }
@@ -57,7 +76,8 @@ function register(id, tl) {
 - Entering forwards replays the entrance from 0, so a slide visited twice still animates in.
 - Going back lands at once. Replaying every fragment on the way back is slow and reads as a glitch.
 - The edge-seek guard keeps `current` on the slide on screen. Without it, after Prev the slide just left became `current`, and the next Next inside the entered slide counted as entering it, so the slide replayed from 0. The click walk (`references/deck/click-timing.md`) found this in a real deck.
-- `ease: "none"` keeps the eases authored inside `tl`. The tween duration is the distance in timeline seconds, so motion runs at authored speed. A rest frame at the slide's mid-point simply idles after the last reveal.
+- `ease: "none"` keeps the eases authored inside `tl`. The tween covers only the motion window, so the audience never waits through a gap in which nothing moves: without it, the playthrough waited out every idle stretch between two holds at authored speed, and the presenter of the benchmark deck found the wait after each click too long. A rest frame at the slide's mid-point lands at once.
+- The entrance plays at `ENTRY_SPEED`, a fragment step at `STEP_SPEED` (1 and 1.5 by default). A deck may set them per deck (for example from a `live` key in its deck config); the holds and every still stay the same, since only the presented playthrough reads them. In the benchmark deck at 1.5x, elements moved 0.12 s after a key press and were at rest by 1.6 s.
 - A press during a playthrough kills the running tween and continues from the current position.
 - Hotspot branches and their Back button go through the same seek, so they work unchanged.
 

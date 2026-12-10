@@ -17,7 +17,7 @@ The slideshow never plays a slide. It seeks, and each seek target is a hold: the
 - The runtime floors every seek to its 30 fps frame grid, so a slide rests up to 1/30 s before its hold time. The hold pad (0.05 s after the last tween) must stay above one frame, or the rest frame falls inside the tween.
 - On a slide change the runtime also seeks the slide being left, to its end going forwards and to its start going back. The live layer must ignore those edge seeks (`references/deck/live-motion.md`), or it replays the entered slide on the next click.
 
-The live playthrough (`references/deck/live-motion.md`) plays the motion between two holds at real speed, so each click shows exactly the tweens between the previous hold and the next one.
+The live playthrough (`references/deck/live-motion.md`) plays the motion between two holds, skipping the idle stretch before and after it (entrance at authored speed, steps at 1.5x by default), so each click shows exactly the tweens between the previous hold and the next one.
 
 ## Rules every slide timeline meets
 
