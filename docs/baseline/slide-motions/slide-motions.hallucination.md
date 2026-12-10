@@ -4,7 +4,7 @@ pack: "slide-motions"
 document: "hallucination"
 status: "active"
 updated: "2026-12-10"
-code_ref: "uncommitted"
+code_ref: "bcc1f46"
 ---
 
 # slide-motions - Decisions and Open Questions
@@ -54,10 +54,10 @@ code_ref: "uncommitted"
 | SLM-D42 | Layout rules: header follows content, even title wraps, layout check, keynote summary board | decided | SLM-D32, SLM-D34 |
 | SLM-D43 | Click timing: holds measured from beats, timing audit after every build, click walk at the end of a phase | decided | SLM-D42, SLM-Q12 |
 | SLM-D44 | Isometric reference split: method in `references/deck/`, FCAJ part in `theme/fcaj/` | decided | SLM-Q13, SLM-D34, SLM-Q14 |
+| SLM-D45 | Live playthrough skips idle time and plays fragment steps faster | decided | SLM-Q12, SLM-D42, SLM-D43 |
+| SLM-D46 | Isometric kit shipped theme-neutral, theme values through `theme()` | decided | SLM-Q14, SLM-D44 |
 | SLM-Q2 | Licence status of a skill derived from the official `slideshow` | open | SLM-D3 |
 | SLM-Q11 | Whether the GitHub `origin` is an allowed publication target under the STYL Git server rule | open | SLM-Q2, SLM-D30 |
-| SLM-Q12 | Fold idle-skip and faster fragment steps into `live-motion.md` | open | SLM-D42 |
-| SLM-Q14 | Ship the isometric kit as a theme-neutral script | open | SLM-D44 |
 
 ## Closed decisions
 
@@ -354,6 +354,21 @@ code_ref: "uncommitted"
 - Why: the user asked for the generic part in the references and the FCAJ-dedicated part in the theme [user]; a theme sets identity only, so the method cannot live inside it (SLM-D34) [agent].
 - Closes SLM-Q13.
 
+### SLM-D45: Live playthrough skips idle time and plays fragment steps faster
+
+- Decision: the `follow()` of `references/deck/live-motion.md` tweens only the motion window between two holds (a `motionWindow()` that ignores tweens spanning the whole slide), jumps over the idle stretch before and after it, lands on the hold, and plays the entrance at `ENTRY_SPEED` (1) and a fragment step at `STEP_SPEED` (1.5), both parameters a deck may set; `references/deck/click-timing.md` says the same in its playthrough line. Decided by the user, 2026-12-10.
+- Why: the earlier `follow()` tweened across the whole gap between two holds at authored speed, idle stretches included, and the presenter of the benchmark deck found the wait after each click too long [user]. On that deck the new playthrough moved elements 0.12 s after a key press and had them at rest by 1.6 s (`live-probe.mjs`), and the click walk rested every press within 2.34 s [agent].
+- What breaks if ignored: each click shows a frozen slide for as long as the idle gap before the beat's first tween, and the presenter clicks again and skips the motion.
+- Closes SLM-Q12.
+
+### SLM-D46: The isometric kit ships theme-neutral, with each theme's values set through `theme()`
+
+- Decision: the skill ships `scripts/iso-kit.mjs`, the benchmark deck's kit with every colour, both label fonts and the icon folder moved into a `theme()` setter with neutral defaults for a dark slide; a deck copies the kit unchanged and sets its look in one module that every generator and world module imports first; the FCAJ object is in `theme/fcaj/isometric.md`; `references/deck/isometric.md`, `SKILL.md` and `AGENTS.md` name the kit. Decided by the user, 2026-12-10.
+- Why: the deck's copy hardcoded its navy faces, gradient stops, packet and blocked colours, the Arimo font and `assets/aws-icons/`, so it could not ship and the reference told a deck to reimplement the API [agent]. With the FCAJ object, the ten generators of the benchmark deck regenerated every scene byte-identical to their committed output [agent].
+- What breaks if ignored: a kit fix stays in one deck; generators that pass colours per call drift between slides.
+- Lesson: the theme module calls `theme()` when it is imported, and is imported before the kit is used, because ES modules run their imports in order and a world module may draw at load time, before a generator body could call `theme()`.
+- Closes SLM-Q14.
+
 ## Open questions
 
 ### SLM-Q2: Licence status of a skill derived from the official `slideshow`
@@ -365,13 +380,3 @@ code_ref: "uncommitted"
 
 - Question: the organization instructions require source code to be pushed to the STYL Git server at `https://git.styl.solutions` and allow any other Git server only with explicit approval from the CISO. `origin` is `https://github.com/the-khiem7/slide-motions.git`, public, and `origin/main` was updated by a push at 2026-12-09 22:42 +0700 to `f3e42ab` (the reflog says "update by push"; the agent did not push). Is this repository covered by that rule, and if so was the approval given?
 - Recommendation [agent]: the owner confirms with the CISO whether a personal skill repository under `C:\.repos\Skills` is in scope, and records the answer here; until then the agent pushes nothing. This is not a compliance conclusion.
-
-### SLM-Q12: Fold idle-skip and faster fragment steps into `live-motion.md`
-
-- Question: `references/deck/live-motion.md` tweens the visible timeline across the whole gap between two fragments at authored speed, idle stretches included; on the SLM-P12 deck the presenter found the wait too long. The deck now computes the window in which tweens run, jumps over the idle stretch before and after it, plays steps at 1.5x and entrances at 1x, and lands on the fragment time at the end (verified by `live-probe.mjs`: elements moving at 0.12 s, at rest by 1.6 s). Does the skill's `follow()` take this?
-- Recommendation [agent]: yes, as the default in `live-motion.md` with the speeds as parameters, since every deck with multi-step slides hits the same wait.
-
-### SLM-Q14: Ship the isometric kit as a theme-neutral script
-
-- Question: the benchmark deck's `scripts/iso-kit.mjs` holds that deck's navy face colours, gradient stops, packet and blocked colours, the Arimo label font and the `assets/aws-icons/` path, so it was not copied into the skill; `references/deck/isometric.md` tells a deck to reimplement the API or copy the benchmark's file and replace those constants. Does the skill ship a kit with those values as options?
-- Recommendation [agent]: yes, after the presenter's review of the isometric slides: move the constants into an options object with neutral defaults, keep the benchmark deck's copy byte-identical, and name it in `references/deck/isometric.md`.

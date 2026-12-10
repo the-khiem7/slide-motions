@@ -4,7 +4,7 @@ pack: "slide-motions"
 document: "roadmap"
 status: "active"
 updated: "2026-12-10"
-code_ref: "uncommitted"
+code_ref: "bcc1f46"
 ---
 
 # slide-motions - Roadmap
@@ -26,6 +26,7 @@ code_ref: "uncommitted"
 | SLM-P11 | FCAJ theme | SLM-P9 | complete |
 | SLM-P12 | Benchmark on the VPC Peering and Transit Gateway talk | SLM-P10, SLM-P11 | in progress |
 | SLM-P13 | Click timing gates and the isometric reference | SLM-P12 | complete |
+| SLM-P14 | Idle-skip playthrough and the theme-neutral isometric kit | SLM-P13 | complete |
 
 ## Next action
 
@@ -138,6 +139,13 @@ Phase 7 (SLM-P7, GitHub Pages deploy pilot), in `C:\.repos\Personal\S4`:
 - Status: complete, uncommitted.
 - Evidence, 2026-12-09: no `../` in `SKILL.md`; the reference and theme paths named in `SKILL.md` equal the files found under `references/` and `theme/`; no en or em dash in the changed files; description 1014 characters; the demo deck of FCAJ-P1 passes `check --json`.
 - Decisions: SLM-D34. SLM-D35, SLM-D36 and SLM-D37 (backgrounds, closing QR, brand assets) and SLM-Q6, SLM-Q7, SLM-Q8, SLM-Q9 and SLM-Q10 (raster size, aurora backgrounds, font, page number, GSAP copy) moved to the pack `theme-fcaj` as FCAJ-D1 to FCAJ-D8.
+
+## SLM-P14: Phase 14 - Idle-skip playthrough and the theme-neutral isometric kit
+
+- Deliver: SLM-D45 (`motionWindow()`, `ENTRY_SPEED` and `STEP_SPEED` in the `follow()` of `references/deck/live-motion.md`, the playthrough line of `references/deck/click-timing.md`); SLM-D46 (`scripts/iso-kit.mjs` with `theme()`, the kit row and the rule in `references/deck/isometric.md`, the FCAJ object and the kept-bleed footer row in `theme/fcaj/isometric.md`, the kit named in `SKILL.md` and a row in `AGENTS.md`).
+- Status: complete 2026-12-10; approved by the user (answers on the idle-skip fold and the theme-neutral kit).
+- Evidence: the benchmark deck's ten generators, run with the shipped kit and the FCAJ object, wrote every scene file byte-identical to the committed output; the deck then took the kit unchanged (`cmp` against this copy). The idle-skip `follow()` is the one the benchmark deck runs, measured there in SLM-D45.
+- Not verified: a deck on another theme with the neutral defaults; the `follow()` text here run as written (the deck's copy is the same logic inside its assembler).
 
 ## SLM-P13: Phase 13 - Click timing gates and the isometric reference
 
