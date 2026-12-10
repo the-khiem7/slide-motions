@@ -3,22 +3,22 @@ baseline_schema: "3.0"
 pack: "slide-motions"
 document: "introduction"
 status: "active"
-updated: "2026-12-09"
-code_ref: "f3e42ab"
+updated: "2026-12-10"
+code_ref: "uncommitted"
 ---
 
 # slide-motions - Introduction
 
 ## Scope
 
-One agent skill, `slide-motions`: build a HyperFrames slideshow that presents live, with motion that plays in the presented deck. It is a wrapper over the official HyperFrames skills from https://github.com/heygen-com/hyperframes (rules verified at tag `v0.9.41`): Step 0 finds the installed `slideshow`, `hyperframes`, `hyperframes-cli`, `hyperframes-registry` and `media-use` skills, installs them with the person's approval when missing, and layers the live-motion rules on top. It also runs the project around a deck: brainstormed content and script, one folder per content file, a shared toolchain, `.gitignore` and a README listing every deck, a cover thumbnail per deck, and a GitHub Pages site with a homepage of all decks. Out of scope: video rendering guidance, upstream authoring guidance, and the FireHydra deck itself.
+One agent skill, `slide-motions`: build a HyperFrames slideshow that presents live, with motion that plays in the presented deck. It is a wrapper over the official HyperFrames skills from https://github.com/heygen-com/hyperframes (rules verified at tag `v0.9.41`): Step 0 finds the installed `slideshow`, `hyperframes`, `hyperframes-cli`, `hyperframes-registry` and `media-use` skills, installs them with the person's approval when missing, and layers the live-motion rules on top. It also runs the project around a deck: brainstormed content and script, one folder per content file, a shared toolchain, `.gitignore` and a README listing every deck, a cover thumbnail per deck, and a GitHub Pages site: the deck itself for a repository of one deck, a homepage of all decks for several. Out of scope: video rendering guidance, upstream authoring guidance, and the FireHydra deck itself.
 
 ## Current truth
 
 | Claim | State |
 |---|---|
 | Repo `C:\.repos\Skills\slide-motions` on `main`, public `origin` `the-khiem7/slide-motions`; `origin/main` equals `f3e42ab` (reflog: updated by push 2026-12-09 22:42 +0700, not by the agent); working tree clean; whether `origin` is an allowed target is open, SLM-Q11 | observed 2026-12-09 |
-| `references/site/deck-site.md` and the four engine files in `slide-motions/scripts/` hold the cover capture, the homepage, the captured `present` shell and the Pages workflow (SLM-D23 to SLM-D31); `SKILL.md` Step 1 and the reading table reach them | implemented 2026-11-15, uncommitted; run in S4 and in a fresh scratch repository with defaults; no deploy to GitHub observed; a split toolchain is not supported (SLM-D40) |
+| `references/site/deck-site.md` and the engine files in `slide-motions/scripts/` hold the cover capture, the homepage, the captured `present` shell and the Pages workflow (SLM-D23 to SLM-D31); the site mode is picked first and a repository of one deck deploys as the site root with `build-pages.mjs` and `pages-single.yml`, no homepage (SLM-D47); `SKILL.md` Step 1 and the reading table reach them | implemented 2026-11-15, single-deck mode 2026-12-10, uncommitted; run in S4, in a fresh scratch repository and, single-deck, in the VPC Peering deck repository; no deploy to GitHub observed; a split toolchain is not supported (SLM-D40) |
 | `slide-motions/SKILL.md` is a wrapper: Step 0 (identify client, resolve plugin or standalone official skills) plus the layer over `slideshow` - root clock, single-file runtime include, frozen CSS transitions, mid-point rest frame, `present` serving the raw root `index.html`, run from the parent folder - and a reading table into the official skill folders | implemented, static checks 2026-11-14 |
 | `references/upstream/resolve.md` holds Step 0 in full: client, search locations, mode | implemented, static checks 2026-11-14 |
 | `references/upstream/install.md` holds the install routes per client and scope, asked before running, and the fallback when a plugin source is blocked by policy (SLM-D11) | implemented; in Claude Code 2026-11-14 the plugin route failed on an enterprise policy block and the standalone project route `npx skills add ... --agent claude-code -y` installed the four skills; other routes not run |

@@ -4,7 +4,7 @@ pack: "slide-motions"
 document: "roadmap"
 status: "active"
 updated: "2026-12-10"
-code_ref: "bcc1f46"
+code_ref: "uncommitted"
 ---
 
 # slide-motions - Roadmap
@@ -27,6 +27,7 @@ code_ref: "bcc1f46"
 | SLM-P12 | Benchmark on the VPC Peering and Transit Gateway talk | SLM-P10, SLM-P11 | in progress |
 | SLM-P13 | Click timing gates and the isometric reference | SLM-P12 | complete |
 | SLM-P14 | Idle-skip playthrough and the theme-neutral isometric kit | SLM-P13 | complete |
+| SLM-P15 | Single-deck Pages mode without a homepage | SLM-P8, SLM-P12 | complete |
 
 ## Next action
 
@@ -140,6 +141,13 @@ Phase 7 (SLM-P7, GitHub Pages deploy pilot), in `C:\.repos\Personal\S4`:
 - Status: complete, uncommitted.
 - Evidence, 2026-12-09: no `../` in `SKILL.md`; the reference and theme paths named in `SKILL.md` equal the files found under `references/` and `theme/`; no en or em dash in the changed files; description 1014 characters; the demo deck of FCAJ-P1 passes `check --json`.
 - Decisions: SLM-D34. SLM-D35, SLM-D36 and SLM-D37 (backgrounds, closing QR, brand assets) and SLM-Q6, SLM-Q7, SLM-Q8, SLM-Q9 and SLM-Q10 (raster size, aurora backgrounds, font, page number, GSAP copy) moved to the pack `theme-fcaj` as FCAJ-D1 to FCAJ-D8.
+
+## SLM-P15: Phase 15 - Single-deck Pages mode without a homepage
+
+- Deliver: SLM-D47 (`references/site/deck-site.md` "Pick the mode first" and "Single deck mode", `scripts/build-pages.mjs`, `scripts/pages-single.yml`, the `\u002f` rewrite fix and the v2 header in the four homepage engine files, a rule in `references/deck/repo-layout.md`, the Publish row of `references/workflow/stages.md`, `SKILL.md` Step 1, the reading row and the description, `README.md`, `AGENTS.md`).
+- Status: complete 2026-12-10 for the files; uncommitted.
+- Evidence: `npm run site` with the shipped `build-pages.mjs` in the VPC Peering deck repository wrote `_site` (2.4 MB), served under a sub-path and driven in a browser as recorded in SLM-D47; `cmp` identical; no `../` in `SKILL.md`; every reference named in `SKILL.md` exists and the reverse; no en or em dash in the changed files; description 1019 characters.
+- Not verified: the Pages workflow on GitHub (the deck repository pushed its own copy, no run seen at the time), `build-site.mjs` and `thumbs.mjs` after the header change.
 
 ## SLM-P14: Phase 14 - Idle-skip playthrough and the theme-neutral isometric kit
 

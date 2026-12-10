@@ -4,7 +4,7 @@ pack: "slide-motions"
 document: "hallucination"
 status: "active"
 updated: "2026-12-10"
-code_ref: "bcc1f46"
+code_ref: "uncommitted"
 ---
 
 # slide-motions - Decisions and Open Questions
@@ -56,6 +56,7 @@ code_ref: "bcc1f46"
 | SLM-D44 | Isometric reference split: method in `references/deck/`, FCAJ part in `theme/fcaj/` | decided | SLM-Q13, SLM-D34, SLM-Q14 |
 | SLM-D45 | Live playthrough skips idle time and plays fragment steps faster | decided | SLM-Q12, SLM-D42, SLM-D43 |
 | SLM-D46 | Isometric kit shipped theme-neutral, theme values through `theme()` | decided | SLM-Q14, SLM-D44 |
+| SLM-D47 | Site mode picked first: one deck deploys as the site root, a homepage only for several decks | decided | SLM-D14, SLM-D23, SLM-D31, SLM-D40 |
 | SLM-Q2 | Licence status of a skill derived from the official `slideshow` | open | SLM-D3 |
 | SLM-Q11 | Whether the GitHub `origin` is an allowed publication target under the STYL Git server rule | open | SLM-Q2, SLM-D30 |
 | SLM-Q15 | Ticker reveal for ambient loops in the live-motion reference | open | SLM-D45 |
@@ -370,6 +371,15 @@ code_ref: "bcc1f46"
 - What breaks if ignored: a kit fix stays in one deck; generators that pass colours per call drift between slides.
 - Lesson: the theme module calls `theme()` when it is imported, and is imported before the kit is used, because ES modules run their imports in order and a world module may draw at load time, before a generator body could call `theme()`.
 - Closes SLM-Q14.
+
+### SLM-D47: The site mode is picked before anything is copied: a repository of one deck deploys the deck as the site root with no homepage
+
+- Decision: decided by the user 2026-12-10. `references/site/deck-site.md` opens with "Pick the mode first". Single deck mode (`scripts/build-pages.mjs`, `scripts/pages-single.yml`) saves the presenter page of the one deck as `_site/index.html`, with no homepage, no `slide/site.json`, no `decks.mjs`, no `sharp` and no thumbnail; Homepage mode (`decks.mjs`, `thumbs.mjs`, `build-site.mjs`, `pages.yml`) is for two or more decks or when the person asks. One deck with the question open defaults to Single deck, asked as a labelled question [agent]. An existing deck at `slide/` is deployed in place and never moved to `slide/<topic>/<variant>/` for the engine's sake [agent]. The engine header is raised to `slide-motions site v2` in every engine file [agent].
+- Why: in the VPC Peering deck repository, a single-topic repository with one deck at `slide/`, the skill's only deploy route was the homepage engine, which needs `slide/<topic>/<variant>/`; the agent started moving the deck and rewriting generator paths and the user stopped it: "this is the single topic repo, no need to build the home page" [user].
+- What breaks if ignored: a one-deck repository is pushed through a folder move, a `sharp` dependency, a cover per deck and a homepage nobody asked for, and the move breaks every path in the deck's generator scripts.
+- Rejected: moving the deck into `slide/<topic>/<variant>/` and building the homepage in that repository - the user chose to revert it [user].
+- Lesson: the HyperFrames 0.10.x page that `present` serves writes the bundle routes as `\u002fplayer.js` and `\u002fslideshow.js`, so the 0.9.46 rewrite counts of `build-site.mjs` found none and would have stopped the build; every rewrite now lists both spellings and counts them together (observed on 0.10.17 in the VPC Peering deck repository).
+- Evidence: `build-pages.mjs` built `_site` in that repository, was served under `/connect-the-sky/` and drove with a browser: 37 slides, ArrowRight advanced, the only 404s were the four optional `composition/sfx/*.mp3` clips and `favicon.ico`. The deck copy is byte-identical to the skill's (`cmp`). Not run: the workflow on GitHub, the `?mode=audience` tab, `build-site.mjs` after the rewrite change on a homepage repository.
 
 ## Open questions
 
