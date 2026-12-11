@@ -3,8 +3,8 @@ baseline_schema: "3.0"
 pack: "slide-motions"
 document: "hallucination"
 status: "active"
-updated: "2026-12-10"
-code_ref: "uncommitted"
+updated: "2026-12-12"
+code_ref: "d935b60"
 ---
 
 # slide-motions - Decisions and Open Questions
@@ -58,6 +58,7 @@ code_ref: "uncommitted"
 | SLM-D46 | Isometric kit shipped theme-neutral, theme values through `theme()` | decided | SLM-Q14, SLM-D44 |
 | SLM-D47 | Site mode picked first: one deck deploys as the site root, a homepage only for several decks | decided | SLM-D14, SLM-D23, SLM-D31, SLM-D40 |
 | SLM-D48 | `vercel.json` shipped with the site engine so a Vercel import needs no hand configuration | decided | SLM-D23, SLM-D47 |
+| SLM-D49 | Audience quiz step: offered at hand-off, written from the content file, checked and exported by `scripts/quiz-check.mjs`, kept out of git | decided | SLM-D39 |
 | SLM-Q2 | Licence status of a skill derived from the official `slideshow` | open | SLM-D3 |
 | SLM-Q11 | Whether the GitHub `origin` is an allowed publication target under the STYL Git server rule | open | SLM-Q2, SLM-D30 |
 | SLM-Q15 | Ticker reveal for ambient loops in the live-motion reference | open | SLM-D45 |
@@ -390,6 +391,15 @@ code_ref: "uncommitted"
 - Rejected: `ignoreCommand` to skip docs-only builds - a wrong command skips a needed deploy and the saving is small [agent]. A CSP or `X-Frame-Options` header - the player frames the composition and the policy is untested [agent]. A Vercel-specific build script - `npm run site` already does the job [agent].
 - Evidence: in the VPC Peering deck repository `npm run site` wrote `_site/` with the file in place and the JSON parsed; keys checked against the Vercel docs pages cited in `deck-site.md`.
 - Not verified: an import and build on Vercel, and whether `present` binds a local port inside the Vercel build container.
+
+### SLM-D49: Audience quiz step: offered at hand-off, written from the content file, checked and exported by `scripts/quiz-check.mjs`, kept out of git
+
+- Decision: decided by the user 2026-12-12 (asked for the quiz step in the skill; answers: file `references/storyline/audience-quiz.md`, offered once at hand-off, a check script, the `.gitignore` entry `content/**/*.quiz.*`, a Kahoot spreadsheet export now, a commit of its own). The quiz is markdown beside the content file (`<variant>.quiz.md`), four answers with one marked, the slide that teaches it and a line to say after; `scripts/quiz-check.mjs` fails a wrong answer count, text over 120 or 75 characters, a time Kahoot does not offer, an answer key table that differs from the marks and an uneven letter spread, warns over the template's 95 and 60, and with `--xlsx` writes the Kahoot template layout (headers row 8, questions from row 9, columns A to H) with no package. A row in the stage table of `references/workflow/stages.md`, a hand-off line there, a reading row and a description phrase in `SKILL.md`, a `.gitignore` row in `references/deck/repo-layout.md`, a row in `AGENTS.md` [user].
+- Why: the presenter needed a Kahoot game for the VPC Peering benchmark talk and then reverted the commit that put it in the deck repository, because a public repository gives players the answer key [user]. Facts come only from the content file so the quiz never tests what the talk did not teach [agent].
+- What breaks if ignored: the answer key lands on the remote; a question quotes a fact no slide states; correct answers cluster on one letter and players answer by position; an import cuts text over the template limits.
+- Rejected: `.git/info/exclude` alone - the user chose the `.gitignore` entry, which reaches every clone [user]. Recording the spreadsheet export as an open question until the template was checked - the user chose to build it now [user]. A new folder `references/audience/` - the user chose `references/storyline/` [user]. Writing the quiz only on request - the user chose an offer at hand-off [user].
+- Evidence: the official template `KahootQuizTemplate-3.xlsx`, linked from the Kahoot blog post on spreadsheet import (2018), read with openpyxl: headers on row 8 (`Question - max 95 characters`, `Answer 1 - max 60 characters` to `Answer 4`, `Time limit (sec) - 5,10,20,30,60,90 or 120 secs`, `Correct answer(s) - choose at least one`), example on row 9 with the correct answers as numbers `1,2,3,4`. The Kahoot help article on spreadsheet import (403 to an automated fetch, quoted by a web search) states 120 and 75. In the VPC Peering deck repository the script passed the 20-question quiz (0 FAIL, 0 WARN, 5 correct answers per letter after one question was shortened from 97 characters), failed a copy with the marks and one time broken, and its `--xlsx` file read back with openpyxl as 28 rows in the template layout.
+- Not verified: an import of the written spreadsheet into Kahoot; whether the current importer still reads row 9 on, or accepts 120 and 75 characters.
 
 ## Open questions
 

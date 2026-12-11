@@ -3,8 +3,8 @@ baseline_schema: "3.0"
 pack: "slide-motions"
 document: "roadmap"
 status: "active"
-updated: "2026-12-10"
-code_ref: "uncommitted"
+updated: "2026-12-12"
+code_ref: "d935b60"
 ---
 
 # slide-motions - Roadmap
@@ -29,6 +29,7 @@ code_ref: "uncommitted"
 | SLM-P14 | Idle-skip playthrough and the theme-neutral isometric kit | SLM-P13 | complete |
 | SLM-P15 | Single-deck Pages mode without a homepage | SLM-P8, SLM-P12 | complete |
 | SLM-P16 | Vercel config shipped with the site engine | SLM-P15 | complete |
+| SLM-P17 | Audience quiz step | SLM-P12 | complete |
 
 ## Next action
 
@@ -156,6 +157,13 @@ Phase 7 (SLM-P7, GitHub Pages deploy pilot), in `C:\.repos\Personal\S4`:
 - Status: complete 2026-12-10 for the files; uncommitted.
 - Evidence: `vercel.json`, `engines.node` and `.gitignore` applied in the VPC Peering deck repository; `npm run site` wrote `_site/`; the JSON parses.
 - Not verified: an import and build on Vercel; `build-site.mjs` and `thumbs.mjs` after the header change.
+
+## SLM-P17: Phase 17 - Audience quiz step
+
+- Deliver: SLM-D49 (`references/storyline/audience-quiz.md`, `scripts/quiz-check.mjs`, the Quiz row and the hand-off line in `references/workflow/stages.md`, the `.gitignore` row in `references/deck/repo-layout.md`, the reading row and the description in `SKILL.md`, a row in `AGENTS.md`).
+- Status: complete 2026-12-12; approved by the user (answers on placement, trigger, check script, `.gitignore`, spreadsheet export, commit).
+- Evidence: results in SLM-D49; checks of `AGENTS.md`: no `../` in `SKILL.md`; every reference named in `SKILL.md` and every named file present; no en or em dash in the changed files; description line 1021 characters with its key.
+- Not verified: an import into Kahoot.
 
 ## SLM-P14: Phase 14 - Idle-skip playthrough and the theme-neutral isometric kit
 

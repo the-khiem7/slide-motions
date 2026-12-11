@@ -3,7 +3,7 @@ baseline_schema: "3.0"
 pack: "slide-motions"
 document: "sourcecode"
 status: "active"
-updated: "2026-12-10"
+updated: "2026-12-12"
 code_ref: "uncommitted"
 ---
 
@@ -22,6 +22,7 @@ code_ref: "uncommitted"
 | `slide-motions/references/storyline/discover.md` | Intake, research, two or three story angles and the gate to pick one |
 | `slide-motions/references/storyline/outline-words.md` | Word outline titled by claims, revision rounds, content file sections, script, verified figures |
 | `slide-motions/references/storyline/outline-visual.md` | Visual and motion outline, motion meanings, low-fidelity storyboard snapshots |
+| `slide-motions/references/storyline/audience-quiz.md` | Multiple-choice audience quiz: when to offer it, sources, format, place out of git, check and export (SLM-D49) |
 | `slide-motions/references/deck/repo-layout.md` | Folder layout, generator, toolchain, `.gitignore`, README |
 | `slide-motions/references/deck/live-motion.md` | Stand-in clock playthrough and ambient loops |
 | `slide-motions/references/deck/click-timing.md` | What each click seeks, the timeline rules, beats that measure the holds, the timing audit and the click walk (SLM-D43) |
@@ -29,7 +30,7 @@ code_ref: "uncommitted"
 | `slide-motions/references/layout/` | `header-title.md`, `alignment-check.md`, `keynote-summary.md`: header placement, title wraps, the layout check, the section summary board (SLM-D42) |
 | `slide-motions/references/site/deck-site.md` | The site mode (single deck or homepage), cover thumbnails, the homepage of several decks, the GitHub Pages deploy, `slide/site.json`, install into a deck repository, verification |
 | `slide-motions/theme/` | Brand templates, one folder per template, applied only when named (SLM-D34); the FCAJ template is described in the pack `theme-fcaj` |
-| `slide-motions/scripts/` | Own work, copied unchanged into a deck repository (SLM-D31): homepage set `decks.mjs` (finds decks), `thumbs.mjs` (`npm run thumbs`), `build-site.mjs` (`npm run site`), `pages.yml` (becomes `.github/workflows/pages.yml`); single-deck set `build-pages.mjs` (`npm run site`, deck as the site root) and `pages-single.yml` (SLM-D47); each headed `slide-motions site v2`. Standalone tools, not part of the site engine: `layout-audit.mjs` (SLM-D42), `timing-audit.mjs` and `click-walk.mjs` (SLM-D43). A module the generators import: `iso-kit.mjs`, theme-neutral, set through `theme()` (SLM-D46) |
+| `slide-motions/scripts/` | Own work, copied unchanged into a deck repository (SLM-D31): homepage set `decks.mjs` (finds decks), `thumbs.mjs` (`npm run thumbs`), `build-site.mjs` (`npm run site`), `pages.yml` (becomes `.github/workflows/pages.yml`); single-deck set `build-pages.mjs` (`npm run site`, deck as the site root) and `pages-single.yml` (SLM-D47); each headed `slide-motions site v2`. Standalone tools, not part of the site engine: `layout-audit.mjs` (SLM-D42), `timing-audit.mjs` and `click-walk.mjs` (SLM-D43). Run from the skill folder, never copied: `quiz-check.mjs`, the audience quiz check and Kahoot spreadsheet export (SLM-D49). A module the generators import: `iso-kit.mjs`, theme-neutral, set through `theme()` (SLM-D46) |
 | `AGENTS.md` | Rules for an agent improving the skill: where a change goes, constraints, checks, upstream pairing and update procedure, pack records, approval |
 | `README.md`, `LICENSE` | Repo front page, Apache-2.0 text for own work |
 | `assets/` | README images: WebP and GIF pairs (light, dark), `banner-social.png` for the GitHub social preview |
