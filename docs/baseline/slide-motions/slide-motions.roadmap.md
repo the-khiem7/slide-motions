@@ -4,7 +4,7 @@ pack: "slide-motions"
 document: "roadmap"
 status: "active"
 updated: "2026-12-12"
-code_ref: "d935b60"
+code_ref: "uncommitted"
 ---
 
 # slide-motions - Roadmap
@@ -30,15 +30,22 @@ code_ref: "d935b60"
 | SLM-P15 | Single-deck Pages mode without a homepage | SLM-P8, SLM-P12 | complete |
 | SLM-P16 | Vercel config shipped with the site engine | SLM-P15 | complete |
 | SLM-P17 | Audience quiz step | SLM-P12 | complete |
+| SLM-P18 | Audience quiz folder | SLM-P17 | complete |
+| SLM-P19 | Lighter capture engine evaluation | SLM-P12, SLM-P13 | in progress |
+| SLM-P20 | Deck repository grouped by role | SLM-P12, SLM-P15 | in progress |
 
 ## Next action
+
+Phase 20 (SLM-P20, deck repository grouped by role): the skill side is done; migrate `cloudmastery` to the layout of SLM-D52 when the user asks, with the two deck-side fixes recorded there, then the gates.
+
+Phase 19 (SLM-P19, lighter capture engine): run step 19.1 then 19.2 to 19.4 in the three `cloudmastery` worktrees, then 19.5; nothing in the skill changes before the user rules on the comparison.
 
 Phases 10 to 12 (SLM-P10 storyline, SLM-P11 FCAJ theme, SLM-P12 benchmark), in that order, approved by the user 2026-12-09:
 
 - Commit each phase locally with `commit-composer-max`, no ticket reference; never push.
 - SLM-P12 started 2026-12-09 at the user's request and runs in its own repository and pack (`docs/baseline/vpc-connectivity/` there, prefix VPC), whose roadmap holds the talk's next action. It decides whether the local GSAP copy (FCAJ-D8 in pack `theme-fcaj`) becomes a general build rule. Skill improvements found on the way are proposed to the user and applied only when approved.
 - SLM-P12 runs in `C:\.repos\Personal\the-khiem7\cloudmastery` with the flat layout of SLM-D39 and its own pack from `baselinedocs-init`; only what concerns the skill comes back to this pack.
-- Proposals from the benchmark awaiting the user: SLM-Q15 (ticker reveal for ambient loops) and SLM-Q16 (iframe screenshot in the live-motion verification), both for `references/deck/live-motion.md`.
+- Proposals from the benchmark awaiting the user: SLM-Q15 (ticker reveal for ambient loops) and SLM-Q16 (iframe screenshot in the live-motion verification), both for `references/deck/live-motion.md`; SLM-Q17 (beat order pitfall) and SLM-Q18 (click walk failures under load) for `references/deck/click-timing.md`; SLM-Q19 (generators write beside themselves) for `references/deck/isometric.md`; SLM-Q20 (title length threshold) for `references/layout/`; SLM-Q21 (running-story openers) for `references/storyline/`; SLM-Q22 (renumber helper).
 
 Phase 7 (SLM-P7, GitHub Pages deploy pilot), in `C:\.repos\Personal\S4`:
 
@@ -158,6 +165,46 @@ Phase 7 (SLM-P7, GitHub Pages deploy pilot), in `C:\.repos\Personal\S4`:
 - Evidence: `vercel.json`, `engines.node` and `.gitignore` applied in the VPC Peering deck repository; `npm run site` wrote `_site/`; the JSON parses.
 - Not verified: an import and build on Vercel; `build-site.mjs` and `thumbs.mjs` after the header change.
 
+## SLM-P20: Phase 20 - Deck repository grouped by role
+
+- Deliver: SLM-D52 (the Layout, Generator and `.gitignore` sections of `references/deck/repo-layout.md`; `engine/skill/` paths in `references/site/deck-site.md`, `references/deck/click-timing.md`, `references/deck/isometric.md`, `theme/fcaj/isometric.md`; the speaker script path for several decks in `references/storyline/outline-words.md`; the root search and the v4 header in the six engine files, `engine/**` in both workflows, usage lines in the audit scripts and the kit; `AGENTS.md` and `README.md`).
+- Status: skill side complete 2026-12-12, uncommitted; the `cloudmastery` migration comes after, on the user's order (skill first).
+- Evidence: results in SLM-D52, run on a clone; checks of `AGENTS.md`: no `../` in `SKILL.md`; every reference and theme file named in `SKILL.md` and every named file present; no en or em dash in the changed files; description line 1021 characters; `node --check` on the four engine scripts.
+- Not verified: the homepage set in a repository of several decks; the workflows on GitHub. SLM-P19 compares capture engines on `cloudmastery` worktrees cut before this layout: its scripts sit in `scripts/`, not `engine/skill/`.
+
+## SLM-P19: Phase 19 - Lighter capture engine evaluation
+
+- Goal: find a browser engine lighter in RAM than full Chrome that still captures pixels, so `hyperframes snapshot`, `npm run thumbs` and the audits (`layout-audit.mjs`, `timing-audit.mjs`, `click-walk.mjs`) keep working; asked by the user 2026-12-12 after the workstation ran low on memory. Lightpanda is out: it has no rendering pipeline, so it cannot screenshot.
+- Current engine, observed 2026-12-12 in `cloudmastery` (HyperFrames CLI 0.10.17): HyperFrames drives Chrome through `puppeteer-core`; it takes the browser from `HYPERFRAMES_BROWSER_PATH`, `PRODUCER_HEADLESS_SHELL_PATH` or `PUPPETEER_EXECUTABLE_PATH`, then its own managed `chrome-headless-shell`, then the system Chrome; `npx hyperframes browser path` prints the system `chrome.exe`. The skill's audit scripts launch `puppeteer-core` with `headless: "new"` on `--chrome`, `CHROME_PATH`, Chrome, then Edge.
+- Consequence: `chrome-headless-shell` can replace Chrome for HyperFrames and for the skill scripts through one environment variable. Obscura and Servo cannot replace it for HyperFrames, which launches the executable with Chrome arguments; they could serve only the skill's own scripts, so a deck would run both engines [agent].
+- Worktrees (Orca, `--no-parent`, from `cloudmastery` `main` at `7893a59`), one per engine, each needing its own `npm ci`:
+
+| Engine | Worktree | Branch |
+|---|---|---|
+| chrome-headless-shell, plus the Chrome baseline | `C:/Users/STYLVN/orca/workspaces/cloudmastery/engine-headless-shell` | `the-khiem7/engine-headless-shell` |
+| Obscura | `C:/Users/STYLVN/orca/workspaces/cloudmastery/engine-obscura` | `the-khiem7/engine-obscura` |
+| Servo | `C:/Users/STYLVN/orca/workspaces/cloudmastery/engine-servo` | `the-khiem7/engine-servo` |
+
+- Steps, each measured on the same holds of the benchmark deck (peak RAM of every browser process, wall time, one PNG per hold, the audit output):
+
+| Step | Work | Status |
+|---|---|---|
+| 19.1 | Baseline: full Chrome as used today, in `engine-headless-shell` | complete 2026-12-12: Chrome 158, 124 holds captured, peak 808 MB, 98 s; `check` ok (4 warnings), layout audit 87 align findings, timing audit none, click walk 0 failures (`--budget 5`) |
+| 19.2 | `chrome-headless-shell`, installed per user (`npx @puppeteer/browsers install chrome-headless-shell@stable`), set through `HYPERFRAMES_BROWSER_PATH` and `--chrome`; HyperFrames `snapshot` and the three audits | complete 2026-12-12: 159.0.8154.59 under `%LOCALAPPDATA%\chrome-headless-shell`, `headless: "new"` works on it; capture peak 556 MB (-31%), 108 s; layout audit 631 against 879 MB and 23 against 52 s; `check`, timing audit, click walk and `snapshot` within 5-7% of Chrome; same findings in every audit; PNGs not byte-equal (anti-aliasing and gradient dither: median 0.09% of pixels above delta 16, worst hold s22-h02 1.87%), `snapshot` frames 5 of 5 identical. Results in the worktree's `engine-eval/RESULTS.md` |
+| 19.3 | Obscura: build or install on Windows, CDP bound to `127.0.0.1` only (its CDP server has no authentication), `puppeteer.connect`; screenshots and the audits | not started |
+| 19.4 | Servo: headless `--screenshot` and WebDriver; screenshots, and whether the audits can be ported off CDP | not started |
+| 19.5 | Compare: RAM, time, pixel difference to the baseline per hold, audit findings equal or not; a recommendation asked as an open question | not started |
+
+- Acceptance: every engine has a row in the 19.5 table, or a recorded reason it could not run on this machine.
+- Not changed: no skill file; a change to `slide-motions/scripts/` waits for the user's decision after 19.5.
+
+## SLM-P18: Phase 18 - Audience quiz folder
+
+- Deliver: SLM-D51 (Where it lives and the command in `references/storyline/audience-quiz.md`, the Layout row and the `.gitignore` row in `references/deck/repo-layout.md`).
+- Status: complete 2026-12-12 for the files; uncommitted.
+- Evidence: results in SLM-D51; no en or em dash in the changed files.
+- Not verified: a deck of the topic layout with `content/<topic>/quiz/`.
+
 ## SLM-P17: Phase 17 - Audience quiz step
 
 - Deliver: SLM-D49 (`references/storyline/audience-quiz.md`, `scripts/quiz-check.mjs`, the Quiz row and the hand-off line in `references/workflow/stages.md`, the `.gitignore` row in `references/deck/repo-layout.md`, the reading row and the description in `SKILL.md`, a row in `AGENTS.md`).
@@ -188,4 +235,6 @@ Phase 7 (SLM-P7, GitHub Pages deploy pilot), in `C:\.repos\Personal\S4`:
 - Observations so far, for the skill: Step 0 of `SKILL.md` was skipped at first because `workflow/stages.md` sent the agent straight to discover; no official HyperFrames skill was installed on this machine, and the user chose a project-scoped install, which also wrote `skills-lock.json` at the repository root; the installed official skills are for CLI 0.10.17, newer than the paired v0.9.41, and their header says every `npx hyperframes` runs through `plugin-cli.mjs` even in a standalone install, unlike `SKILL.md`; `storyline/discover.md` asks nothing about visual register, so the first angles carried one everyday metaphor through a technical talk and the user redirected them to AWS architecture diagrams with official icons, an isometric hardware illustration and Apple-keynote-style recap tiles; `outline-words.md` has no exemption for the cover, recaps and closing from the claim-title rule; the permission settings deny reading `references/build/repo-layout.md`. None of these is applied to the skill yet.
 - Presenter review, 2026-12-10: the user reviewed the built deck; the deck got live playthrough with faster fragment steps, isometric scenes with a camera zoom-in, keynote recap boards and the header and title rules (pack `vpc-connectivity` there, phase 6). Applied to the skill on the user's request: SLM-D42 (layout rules, `references/layout/`, `scripts/layout-audit.mjs`) and the FCAJ header placement (FCAJ-D11 in pack `theme-fcaj`).
 - Observations from the presenter review, 2026-12-10, for the skill (not applied, proposed): `references/deck/live-motion.md` plays a whole fragment gap at authored speed, idle stretches included, which the presenter found too slow; the deck now skips the idle stretch and plays steps at 1.5x. Isometric scenes with a camera zoom-in proved the strongest technical visual, built with a shared projection kit (`scripts/iso-kit.mjs` there) whose `bridge()` was axis-aligned only. GSAP rescales an unchanged `x` when only `scale` changes under `svgOrigin: "0 0"`, shifting a scene.
+- Storyline round 4, 2026-12-10: the presenter replaced the analogies with one running bank story and the deck was rebuilt to 37 slides by five Sonnet workers in parallel previews, then gated on the full deck (status and evidence in pack `vpc-connectivity` there, phase 9). Proposals for the skill from this round: SLM-Q17 to SLM-Q22 (not applied).
+- Senior banker review, 2026-12-11: a banker's review of the deck was checked against AWS documentation and applied on the presenter's answers - two new slides after slide 31 (one account per edge of the bank, one inspection VPC with a Gateway Load Balancer and third-party firewall VMs), attachment icons on the hub opener, a fifth decision row and a thank-you closing; slides 32 to 37 renumbered 34 to 39, 39 slides, gated on the full deck (status and evidence in pack `vpc-connectivity` there, phase 10). For the skill: a second renumber of the same deck, recorded in SLM-Q22.
 - Acceptance: rounds of outline revision counted; every slide titled by an assertion; motion explains the mechanism (peering mesh against the transit hub); theme matches the sample decks in snapshots; `check --json` clean; `present` played live.

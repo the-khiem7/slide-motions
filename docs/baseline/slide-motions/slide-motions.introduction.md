@@ -3,7 +3,7 @@ baseline_schema: "3.0"
 pack: "slide-motions"
 document: "introduction"
 status: "active"
-updated: "2026-12-10"
+updated: "2026-12-12"
 code_ref: "uncommitted"
 ---
 
@@ -19,6 +19,7 @@ One agent skill, `slide-motions`: build a HyperFrames slideshow that presents li
 |---|---|
 | Repo `C:\.repos\Skills\slide-motions` on `main`, public `origin` `the-khiem7/slide-motions`; `origin/main` equals `f3e42ab` (reflog: updated by push 2026-12-09 22:42 +0700, not by the agent); working tree clean; whether `origin` is an allowed target is open, SLM-Q11 | observed 2026-12-09 |
 | `references/site/deck-site.md` and the engine files in `slide-motions/scripts/` hold the cover capture, the homepage, the captured `present` shell and the Pages workflow (SLM-D23 to SLM-D31); the site mode is picked first and a repository of one deck deploys as the site root with `build-pages.mjs` and `pages-single.yml`, no homepage (SLM-D47); `SKILL.md` Step 1 and the reading table reach them | implemented 2026-11-15, single-deck mode 2026-12-10, uncommitted; run in S4, in a fresh scratch repository and, single-deck, in the VPC Peering deck repository; no deploy to GitHub observed; a split toolchain is not supported (SLM-D40) |
+| A deck repository groups its files by role into `content/`, `slide/`, `engine/` (`skill/` copies, `deck/` own scripts), `docs/` and `.work/`, one `src/NN/` folder per slide, the site engine at `slide-motions site v4` finding the root from `package.json` (SLM-D52); `cloudmastery` itself is not migrated yet | implemented 2026-12-12, uncommitted; run on a clone of `cloudmastery`, the homepage set not run |
 | `slide-motions/SKILL.md` is a wrapper: Step 0 (identify client, resolve plugin or standalone official skills) plus the layer over `slideshow` - root clock, single-file runtime include, frozen CSS transitions, mid-point rest frame, `present` serving the raw root `index.html`, run from the parent folder - and a reading table into the official skill folders | implemented, static checks 2026-11-14 |
 | `references/upstream/resolve.md` holds Step 0 in full: client, search locations, mode | implemented, static checks 2026-11-14 |
 | `references/upstream/install.md` holds the install routes per client and scope, asked before running, and the fallback when a plugin source is blocked by policy (SLM-D11) | implemented; in Claude Code 2026-11-14 the plugin route failed on an enterprise policy block and the standalone project route `npx skills add ... --agent claude-code -y` installed the four skills; other routes not run |

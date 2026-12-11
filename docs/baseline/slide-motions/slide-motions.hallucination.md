@@ -4,7 +4,7 @@ pack: "slide-motions"
 document: "hallucination"
 status: "active"
 updated: "2026-12-12"
-code_ref: "d935b60"
+code_ref: "uncommitted"
 ---
 
 # slide-motions - Decisions and Open Questions
@@ -58,12 +58,20 @@ code_ref: "d935b60"
 | SLM-D46 | Isometric kit shipped theme-neutral, theme values through `theme()` | decided | SLM-Q14, SLM-D44 |
 | SLM-D47 | Site mode picked first: one deck deploys as the site root, a homepage only for several decks | decided | SLM-D14, SLM-D23, SLM-D31, SLM-D40 |
 | SLM-D48 | `vercel.json` shipped with the site engine so a Vercel import needs no hand configuration | decided | SLM-D23, SLM-D47 |
-| SLM-D49 | Audience quiz step: offered at hand-off, written from the content file, checked and exported by `scripts/quiz-check.mjs`, kept out of git | decided | SLM-D39 |
+| SLM-D49 | Audience quiz step: offered at hand-off, written from the content file, checked and exported by `scripts/quiz-check.mjs`, kept out of git | decided; quiz location and `.gitignore` entry reversed by SLM-D51 | SLM-D39, SLM-D51 |
 | SLM-D50 | The speaker script lives in its own file and is never committed without its own approval | decided | SLM-D49 |
+| SLM-D51 | Audience quiz in a `quiz/` folder of its own under `content/`, ignored as a folder | decided | SLM-D49, SLM-D50 |
+| SLM-D52 | Deck repository grouped by role into root folders: `content/`, `slide/`, `engine/`, `docs/`, `.work/`; one folder per slide | decided | SLM-D14, SLM-D31, SLM-D39, SLM-D41, SLM-D47, SLM-D50, SLM-D51, SLM-Q19, SLM-Q22 |
 | SLM-Q2 | Licence status of a skill derived from the official `slideshow` | open | SLM-D3 |
 | SLM-Q11 | Whether the GitHub `origin` is an allowed publication target under the STYL Git server rule | open | SLM-Q2, SLM-D30 |
 | SLM-Q15 | Ticker reveal for ambient loops in the live-motion reference | open | SLM-D45 |
 | SLM-Q16 | Iframe screenshot in the live-motion verification | open | SLM-D45 |
+| SLM-Q17 | Beat order pitfall of `beat()` in the click-timing reference | open | SLM-D43 |
+| SLM-Q18 | Click walk failures that move between runs under machine load | open | SLM-D43 |
+| SLM-Q19 | Generators write their output beside themselves | open | SLM-D44, SLM-D46 |
+| SLM-Q20 | Title length threshold and `titleLines` rule of the layout audit | open | SLM-D42 |
+| SLM-Q21 | Part openers as frames of one running story in the storyline references | open | - |
+| SLM-Q22 | Renumber helper for a deck repository of numbered slide fragments | open | - |
 
 ## Closed decisions
 
@@ -409,6 +417,23 @@ code_ref: "d935b60"
 - What breaks if ignored: an auto-commit run puts the presenter's script into a public repository.
 - Not verified: the rule has not been tried on a second deck.
 
+### SLM-D51: Audience quiz in a `quiz/` folder of its own under `content/`, ignored as a folder
+
+- Decision: decided by the user 2026-12-12 (asked to move the quiz into `content/quiz` and to update the skill rule). The quiz and its spreadsheet live in `content/<topic>/quiz/<variant>.quiz.md` and `.quiz.xlsx`, or `content/quiz/<name>.quiz.md` for a single deck; `.gitignore` ignores the folder with `content/**/quiz/`. Rules in `references/storyline/audience-quiz.md` (Where it lives, Check and export) and `references/deck/repo-layout.md` (Layout, `.gitignore`).
+- Why: the user chose a folder of its own [user]; it sits apart from the content file like `content/speaker/` (SLM-D50), and a folder rule also covers a file not named `*.quiz.*` [agent].
+- Rejected: the quiz beside the content file with the entry `content/**/*.quiz.*` (SLM-D49) - the user chose a folder of its own [user].
+- Evidence: in the VPC Peering deck repository both files moved to `content/quiz/`, `git check-ignore -v` matched them on `content/**/quiz/`, and `quiz-check.mjs` on the new path printed 0 FAIL, 0 WARN, 5 per letter.
+
+### SLM-D52: Deck repository grouped by role into root folders, one folder per slide
+
+- Decision: decided by the user 2026-12-12, from a comparison of the `cloudmastery` benchmark repository with `references/deck/repo-layout.md`. A deck repository keeps every file under the root folder of its role: `content/` (words), `slide/` (decks), `engine/` (tooling: `engine/skill/` holds the files copied from the skill, byte-identical; `engine/deck/` the repository's own scripts in a repository of one deck), `docs/` (records), `.work/` (local scratch, ignored); files a tool reads from the root stay there (`package.json`, `node_modules/`, `vercel.json`, `.github/`, `_site/`, `README.md`, `.gitignore`, the client's skill folder), and folders a tool names stay where it writes them (`.hyperframes/`, `slide/.work/`, `.playwright-mcp/`) [user]. Each slide's sources live in `src/NN/`, named by role inside the folder [user]. `slide/export/` stays in the deck [user]. The rule applies to both layouts: in a repository of several decks the deck's own scripts stay in the deck's `src/`, `thumbnail/` and `export/` both stay, and the speaker script is `content/<topic>/speaker/<variant>.<lang>.md` [user]. The site engine finds the repository root as the nearest folder above it holding `package.json` and is raised to `slide-motions site v4` [user approved the evaluation]. Rules in `references/deck/repo-layout.md` (Layout, Generator, `.gitignore`), `references/site/deck-site.md`, `references/deck/click-timing.md`, `references/deck/isometric.md`, `references/storyline/outline-words.md`, `theme/fcaj/isometric.md`, `AGENTS.md`, `README.md`.
+- Why: the user wants a deck repository tidy by category of root folder instead of tooling files spread at the root [user]. One folder per slide makes a slide insert rename one folder per later slide instead of six files each, the cost recorded twice in SLM-Q22 [agent]. Deck scripts stay in the deck folder of a repository of several decks so a deck moves as one folder [agent]. A root found from `package.json` lets the engine run at any depth without a path argument; `dirname/..` would resolve to `engine/` [agent].
+- What breaks if ignored: tooling, captures and scratch copies accumulate at the root and the next agent places files by guess; an `engine/skill/` file edited for one repository is lost at the next engine update.
+- Rejected: moving `slide/` into `engine/` - the user chose to keep tooling only in `engine/` [user]. Moving `package.json` into `engine/` - `npx`, `npm ci` and Vercel read the root [agent]; the user chose tooling only [user]. Moving tool-named folders (`.playwright-mcp/`, `.hyperframes/`) into `.work/` - the user chose to leave them where the tool writes, to avoid tool errors [user]. Moving `export/` to `docs/export/` or ignoring it - the user kept `slide/export/` [user]. Deck scripts of a repository of several decks in `engine/deck/<topic>-<variant>/` or one shared `engine/deck/` - the user chose the deck's `src/` [user]. A `--root` flag on the engine scripts - the root search needs no argument [agent].
+- Evidence: in a clone of `cloudmastery` (`7893a59`) in the scratchpad, migrated to the layout (21 skill and deck scripts into `engine/skill/` and `engine/deck/`, 233 slide files into 39 `src/NN/` folders, the generators, world modules, assembler and holds derive repointed), every generator rerun wrote output equal to the committed files ignoring line endings (slide 12 reads slide 13, so it is rerun after the others), `assemble` rewrote `slide/index.html` equal to the committed one, `derive-holds` measured 39 slides with 0 changed, `check --json` ok, the timing audit clean on 39 slides, the click walk at `--budget 5` rested 125 next and 39 prev presses with 0 failures, `npm run site` with the v4 `build-pages.mjs` from `engine/skill/` wrote `_site/`, and the five `engine/skill/` copies equal the skill's (`cmp`).
+- Lesson: two deck-side paths broke in the clone and are not in any skill file: the theme module imported the kit as `./iso-kit.mjs` (now `../skill/iso-kit.mjs`), and `derive-holds.mjs` spawns the assembler at `root/scripts/assemble.mjs`. The migration of `cloudmastery` repoints both.
+- Not run: the homepage set (`decks.mjs`, `thumbs.mjs`, `build-site.mjs`) from `engine/skill/` in a repository of several decks (none on this machine); the workflows on GitHub. `repo-layout.md` now says a generator writes beside itself, the rule SLM-Q19 asked for in `references/deck/isometric.md`; SLM-Q19 stays open for that file. Per-slide folders lower the renumber cost of SLM-Q22 but do not remove the `sNN` rewrite; SLM-Q22 stays open.
+
 ## Open questions
 
 ### SLM-Q2: Licence status of a skill derived from the official `slideshow`
@@ -430,3 +455,34 @@ code_ref: "d935b60"
 
 - Question: on this managed Chrome a full-page puppeteer screenshot of `present` captured the organisation's sign-in interstitial instead of the deck, while frame reads and an element screenshot of the `iframe` worked. Does the Verify section of `references/deck/live-motion.md` say to screenshot the iframe element?
 - Recommendation [agent]: yes, one line in Verify; the click walk and the live probe read numbers and were not affected.
+
+### SLM-Q17: Document the beat order pitfall of `beat()` in `references/deck/click-timing.md`
+
+- Question: in the benchmark round 4 rebuild (2026-12-10) a worker found that `beat()` reads the timeline children sorted by start time, so a beat whose tweens are written at position 0 after earlier beats attaches them to the wrong hold; titles and table rows appeared at the wrong click on slides 32, 34 and 35 until each beat was placed after the one before it. The reference does not say this. Add it?
+- Recommendation [agent]: yes, one rule with its cause in the beat method section.
+
+### SLM-Q18: Tell the agent how to read click walk failures that move between runs
+
+- Question: on the 37-slide benchmark deck `click-walk.mjs` at the default 3 s budget failed on different slides in each of three runs (14 to 17 failures) while other processes loaded the machine, each slow rest cascading into "replays from" failures for the rest of that slide; at `--budget 5` every hold was reached on both tabs with one slow rest each. Should `references/deck/click-timing.md` say that failures which move between runs are load, to be rerun with a larger `--budget` before any slide is changed?
+- Recommendation [agent]: yes, as a line under the click walk.
+
+### SLM-Q19: Require generators to write beside themselves in `references/deck/isometric.md`
+
+- Question: two benchmark generators (`03.gen.mjs`, `05.gen.mjs`) wrote `fs.writeFileSync("03.html", ...)`, so a run from the repository root dropped six stray files there and left `slide/src` unchanged, which hid them from a regeneration check. Should the reference require `path.join(path.dirname(fileURLToPath(import.meta.url)), ...)` as the other generators do?
+- Recommendation [agent]: yes, one line in the generator section.
+
+### SLM-Q20: State the title length threshold and the `titleLines` rule of the layout audit
+
+- Question: three benchmark workers had to shorten ten titles because `scripts/layout-audit.mjs` passed only one-line titles of about 51 characters or fewer and reported a longer title as "1 line" or "2 lines" depending on the `titleLines` value in the slide JSON. `references/layout/` names neither the threshold nor when to set `titleLines`. Document both, or change the audit?
+- Recommendation [agent]: document the measured threshold and set `titleLines` from it first; change the audit only if a reproduction shows it misreads a title that fits.
+
+### SLM-Q21: Allow part openers as frames of one running story in the storyline references
+
+- Question: on the benchmark the presenter replaced one everyday analogy per part opener with one running story, a bank whose teams each own an AWS account, carried through the openers of every part (VPC-D24 in pack `vpc-connectivity` there). The storyline references only describe an opener as its own image. Should `references/storyline/` say that part openers may be frames of one running story?
+- Recommendation [agent]: yes, as an option beside the single-image opener, with the benchmark as its evidence.
+
+### SLM-Q22: Ship a renumber helper for a deck repository of numbered slide fragments
+
+- Question: moving the benchmark from 29 to 37 slides meant renaming every `slide/src/NN.*` file and rewriting the `sNN` ids, selectors, generated file names, world-module imports and comments, done with a one-off script and checked by regenerating every scene against a mechanical renumber of the committed files (0 files differed). Should the skill ship that helper?
+- Second occurrence, 2026-12-11: inserting two slides after slide 31 of the same deck renamed slides 32 to 37 to 34 to 39 with another one-off script (rename with `git mv`, rewrite `sNN` tokens and `NN.<extension>` names), checked by rerunning the two generators and the full gates; committing the renumber apart from same-tree content edits needed index entries built with `git hash-object` and `git update-index`.
+- Recommendation [agent]: ship it now as a `scripts/` helper with a `--dry-run`, since two inserts in two days on one deck show every slide insert in the middle pays this cost; record the procedure in the deck reference beside it. The earlier recommendation was not yet, until a second deck needs it.
