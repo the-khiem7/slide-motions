@@ -46,8 +46,15 @@ One file per deck, `content/<topic>/<variant>.md`, written in the script languag
 | Metaphor table | One metaphor carried through the talk, concept to image | Visual outline |
 | Visual outline | The table in `references/storyline/outline-visual.md` | Visual outline |
 | Build guideline | Style or named theme, colours with a meaning, figures reused across slides | Visual outline |
-| Script | One `### Slide <N> - <title>` section per slide; the build reads these into the island `notes` | After the storyboard is approved |
+| Script | Not a section of this file: it lives in its own file, see "Speaker script" below | After the storyboard is approved |
 | Verified figures | Each number, its result, and a source link with a text fragment that lands on the passage | Discover, completed before the build |
+
+## Speaker script
+
+The script a presenter speaks from lives in its own file, `content/speaker/script.<lang>.md`, one `## Slide <N> - <title>` section per slide, never inside the content file that holds the agenda: the presenter reads it apart from the outline, and one file per language keeps a translation from touching the other. The build copies the script text of the language of the deck into the island `notes`.
+
+- Never stage or commit a speaker script on the agent's own initiative, and never add it to a commit that the person approved for other files. Ask the person for approval of that file specifically, every time, even when the run commits without asking: commit everything else and leave the script out. Why: a script is written for the presenter, and once in git history it reaches every clone and remote, where it cannot be taken back.
+- When the person wants a script out of git, add its own line to `.gitignore` (for example `/content/speaker/script.vi.md`) and run `git check-ignore -v` on it. A rule that ignores the folder name alone matches every folder of that name anywhere, so anchor it.
 
 - Verify every number before the build and cite its source small at the slide foot. A figure the content marks unverified is built as a visibly labelled placeholder, never an invented value.
 - A content file the person brings (Review stage) is checked against these sections; a missing word outline or visual outline is run as its phase, with its gate, before the build.

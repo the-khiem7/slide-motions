@@ -59,6 +59,7 @@ code_ref: "d935b60"
 | SLM-D47 | Site mode picked first: one deck deploys as the site root, a homepage only for several decks | decided | SLM-D14, SLM-D23, SLM-D31, SLM-D40 |
 | SLM-D48 | `vercel.json` shipped with the site engine so a Vercel import needs no hand configuration | decided | SLM-D23, SLM-D47 |
 | SLM-D49 | Audience quiz step: offered at hand-off, written from the content file, checked and exported by `scripts/quiz-check.mjs`, kept out of git | decided | SLM-D39 |
+| SLM-D50 | The speaker script lives in its own file and is never committed without its own approval | decided | SLM-D49 |
 | SLM-Q2 | Licence status of a skill derived from the official `slideshow` | open | SLM-D3 |
 | SLM-Q11 | Whether the GitHub `origin` is an allowed publication target under the STYL Git server rule | open | SLM-Q2, SLM-D30 |
 | SLM-Q15 | Ticker reveal for ambient loops in the live-motion reference | open | SLM-D45 |
@@ -400,6 +401,13 @@ code_ref: "d935b60"
 - Rejected: `.git/info/exclude` alone - the user chose the `.gitignore` entry, which reaches every clone [user]. Recording the spreadsheet export as an open question until the template was checked - the user chose to build it now [user]. A new folder `references/audience/` - the user chose `references/storyline/` [user]. Writing the quiz only on request - the user chose an offer at hand-off [user].
 - Evidence: the official template `KahootQuizTemplate-3.xlsx`, linked from the Kahoot blog post on spreadsheet import (2018), read with openpyxl: headers on row 8 (`Question - max 95 characters`, `Answer 1 - max 60 characters` to `Answer 4`, `Time limit (sec) - 5,10,20,30,60,90 or 120 secs`, `Correct answer(s) - choose at least one`), example on row 9 with the correct answers as numbers `1,2,3,4`. The Kahoot help article on spreadsheet import (403 to an automated fetch, quoted by a web search) states 120 and 75. In the VPC Peering deck repository the script passed the 20-question quiz (0 FAIL, 0 WARN, 5 correct answers per letter after one question was shortened from 97 characters), failed a copy with the marks and one time broken, and its `--xlsx` file read back with openpyxl as 28 rows in the template layout.
 - Not verified: an import of the written spreadsheet into Kahoot; whether the current importer still reads row 9 on, or accepts 120 and 75 characters.
+
+### SLM-D50: The speaker script lives in its own file and is never committed without its own approval
+
+- Decision: decided by the user 2026-12-12. A deck keeps its speaker script in `content/speaker/script.<lang>.md`, not in a section of the content file; the agent never stages or commits it on its own and asks for approval of that file specifically, also when the run commits without asking, in which case everything else is committed and the script left out. The rule is in `references/storyline/outline-words.md`, section Speaker script.
+- Why: the user asked that the script sit apart from the agenda file [user] and that git never receive it without a separate approval [user]; a script in history reaches every remote [agent].
+- What breaks if ignored: an auto-commit run puts the presenter's script into a public repository.
+- Not verified: the rule has not been tried on a second deck.
 
 ## Open questions
 
