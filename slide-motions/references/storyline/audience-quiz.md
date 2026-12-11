@@ -47,13 +47,13 @@ Time: 20 s. Slide: 3. Say after: <one line the presenter says while the answer i
 
 ## Where it lives
 
-- `content/<topic>/<variant>.quiz.md` beside the content file, or beside the single deck's content file (`content/<name>.quiz.md`), and its spreadsheet `<variant>.quiz.xlsx` beside it.
-- Both stay out of git: the `.gitignore` entry `content/**/*.quiz.*` (`references/deck/repo-layout.md`). Why: a deck repository is often public, and players who find the answer key before the game make the game worthless. Never commit the quiz, even where the repository's other work is committed after every step.
+- A `quiz/` folder of its own: `content/<topic>/quiz/<variant>.quiz.md` for a deck of the topic layout, `content/quiz/<name>.quiz.md` for a single deck whose content file is `content/<name>.md`, and its spreadsheet `<variant>.quiz.xlsx` beside it in the same folder. Why: the quiz is not part of the content file, like the speaker script in `content/speaker/`; a folder of its own keeps it apart from the outline the presenter edits, and one folder rule in `.gitignore` covers every file put there, a renamed one included.
+- Everything in it stays out of git: the `.gitignore` entry `content/**/quiz/` (`references/deck/repo-layout.md`); confirm with `git check-ignore -v` on both files. Why: a deck repository is often public, and players who find the answer key before the game make the game worthless. Never commit the quiz, even where the repository's other work is committed after every step.
 
 ## Check and export
 
 ```bash
-node <skill>/scripts/quiz-check.mjs content/<topic>/<variant>.quiz.md --xlsx content/<topic>/<variant>.quiz.xlsx
+node <skill>/scripts/quiz-check.mjs content/<topic>/quiz/<variant>.quiz.md --xlsx content/<topic>/quiz/<variant>.quiz.xlsx
 ```
 
 - Run it from the skill folder, not a copy in the deck repository: the quiz is not part of the deck.
