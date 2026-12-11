@@ -1,6 +1,6 @@
 ---
 name: slide-motions
-description: Build a HyperFrames slideshow to present live - slides, fragment reveals, presenter mode with speaker notes, and motion that plays in the presented deck (entrances at real speed, ambient loops) - served by `hyperframes present`, or turn an existing page into one. Also runs the deck project from a one-line idea or a content file - story angles to pick from, a word outline and a visual and motion outline revised in rounds until approved, a storyboard, then the script, one folder per deck, shared toolchain, .gitignore and a README listing every deck, plus each deck's cover thumbnail and a GitHub Pages site (homepage only for several decks), and the FCAJ theme when named. Use when the person wants a deck or presentation rather than a rendered video, or asks for a HyperFrames slideshow with animation. A wrapper over the official HyperFrames skills: it resolves them first, installs them with the person's approval when missing, then layers the live-motion rules on top of the stock slideshow skill.
+description: Build a HyperFrames slideshow to present live - slides, fragment reveals, presenter mode with speaker notes, and motion that plays in the presented deck (entrances at real speed, ambient loops) - served by `hyperframes present`, or turn an existing page into one. Also runs the deck project from a one-line idea or a content file - story angles to pick from, a word outline and a visual and motion outline revised in rounds until approved, a storyboard, then the script and a Kahoot quiz, one folder per deck, shared toolchain, .gitignore and a README listing every deck, plus each deck's cover thumbnail and a GitHub Pages site (homepage only for several decks), and the FCAJ theme when named. Use when the person wants a deck or presentation rather than a rendered video, or asks for a HyperFrames slideshow with animation. A wrapper over the official HyperFrames skills: resolves them, installs them with the person's approval when missing, then layers the live-motion rules on the stock slideshow skill.
 metadata:
   upstream-hyperframes-version: "v0.9.41"
 ---
@@ -44,6 +44,7 @@ Paths are inside the official skill folders found in Step 0.
 | Intake, research, story angles | `references/storyline/discover.md` (this skill) |
 | Word outline, revision rounds, content file sections, script, verified figures | `references/storyline/outline-words.md` (this skill) |
 | Visual and motion outline, storyboard | `references/storyline/outline-visual.md` (this skill) |
+| Multiple-choice audience quiz (Kahoot) for a built deck, its check and spreadsheet export | `references/storyline/audience-quiz.md` and `scripts/quiz-check.mjs` (this skill) |
 | Folder layout, generator, toolchain, `.gitignore`, README | `references/deck/repo-layout.md` (this skill) |
 | Header, body and footer placement by content density, title wrapping | `references/layout/header-title.md` (this skill) |
 | Layout and alignment check after a build, `scripts/layout-audit.mjs` | `references/layout/alignment-check.md` (this skill) |

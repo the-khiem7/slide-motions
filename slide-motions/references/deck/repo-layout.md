@@ -48,6 +48,7 @@ Create or extend the root `.gitignore`:
 | `.hyperframes/` | `check`, `snapshot` and `present` artifacts |
 | `skills-lock.json` | The local install record that `npx skills add` writes |
 | `_site/` | The built deck site, when one is set up; the workflow rebuilds it |
+| `content/**/*.quiz.*` | The audience quiz and its spreadsheet hold the answer key; a public repository would give it to the players before the game (`references/storyline/audience-quiz.md`) |
 
 - Ask about the client's skill folder (`.claude/`, `.agents/`) at the time, as a labelled question. Default: commit `.claude/skills/`, so a clone builds decks at once, and ignore `.claude/settings.local.json`, which is personal.
 - Commit the generated `index.html`, `assets/vendor/` and `assets/fonts/`: `present` reads `index.html` as it is, and the deck must run offline. Commit `thumbnail/cover.webp` too: a README shows only committed images.
