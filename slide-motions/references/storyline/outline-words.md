@@ -51,7 +51,7 @@ One file per deck, `content/<topic>/<variant>.md`, written in the script languag
 
 ## Speaker script
 
-The script a presenter speaks from lives in its own file, `content/speaker/script.<lang>.md`, one `## Slide <N> - <title>` section per slide, never inside the content file that holds the agenda: the presenter reads it apart from the outline, and one file per language keeps a translation from touching the other. The build copies the script text of the language of the deck into the island `notes`.
+The script a presenter speaks from lives in its own file, `content/speaker/script.<lang>.md` in a repository of one deck or `content/<topic>/speaker/<variant>.<lang>.md` in a repository of several, one `## Slide <N> - <title>` section per slide, never inside the content file that holds the agenda: the presenter reads it apart from the outline, and one file per language keeps a translation from touching the other. The build copies the script text of the language of the deck into the island `notes`.
 
 - Never stage or commit a speaker script on the agent's own initiative, and never add it to a commit that the person approved for other files. Ask the person for approval of that file specifically, every time, even when the run commits without asking: commit everything else and leave the script out. Why: a script is written for the presenter, and once in git history it reaches every clone and remote, where it cannot be taken back.
 - When the person wants a script out of git, add its own line to `.gitignore` (for example `/content/speaker/script.vi.md`) and run `git check-ignore -v` on it. A rule that ignores the folder name alone matches every folder of that name anywhere, so anchor it.

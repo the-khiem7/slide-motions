@@ -15,7 +15,7 @@ World x runs to the lower right, y to the lower left, z is up. The viewer sees t
 
 ## Kit API
 
-The skill ships the kit as `scripts/iso-kit.mjs`: pure functions that return SVG markup strings, deterministic (no randomness), so a generator reruns to the same bytes. Copy it into the deck's `scripts/` unchanged and set the deck's look through `theme()`, so the copy stays byte-identical to the skill's and a kit fix reaches every deck. Icon sizes, text sizes and line widths are screen px and ignore the world scale `s`.
+The skill ships the kit as `scripts/iso-kit.mjs`: pure functions that return SVG markup strings, deterministic (no randomness), so a generator reruns to the same bytes. Copy it into the repository's `engine/skill/` unchanged and set the deck's look through `theme()`, so the copy stays byte-identical to the skill's and a kit fix reaches every deck. Icon sizes, text sizes and line widths are screen px and ignore the world scale `s`.
 
 | Function | Draws or returns |
 |---|---|
@@ -41,7 +41,7 @@ Keep brand values out of the generators: one `theme()` call with the theme's obj
 
 ## Generator pattern
 
-Each isometric slide is made by `NN.gen.mjs`, which writes `NN.html` (the scene markup) and `NN.js` (the timeline body); the generated files carry a header saying to edit the generator. Geometry that two slides share goes in a world module (`NN.world.mjs`) that both generators import: the platforms, the view, the camera framings. Why: when the next slide starts from the previous slide's final camera and draws the same objects at the same world coordinates, the figure keeps its place across the cut, so the camera appears to carry on. Edit the numbers in the world module, rerun the generators, never edit the generated files.
+Each isometric slide is made by a generator in its slide folder (`src/NN/`), which writes the scene markup and the timeline body beside itself; the generated files carry a header saying to edit the generator. Geometry that two slides share goes in a world module (in `src/`, outside the slide folders) that both generators import: the platforms, the view, the camera framings. Why: when the next slide starts from the previous slide's final camera and draws the same objects at the same world coordinates, the figure keeps its place across the cut, so the camera appears to carry on. Edit the numbers in the world module, rerun the generators, never edit the generated files.
 
 A world module can also hold helpers the kit lacks: a `fit()` that sets `view` so a list of world points fills a box, a bridge at any angle (built from `prism` over an oriented rectangle), a ring of points, a round platform, a screen offset `off(a, b)` between two world points for a packet tween.
 
@@ -69,7 +69,7 @@ When the scene overflows the viewport during a zoom, mask the `<svg>` with two c
 
 ## Ambient loops
 
-Motion that carries meaning while a slide is held (a packet that keeps crossing a link, a ping ring around a hub) goes in `NN.live.js`, with the rules of `references/deck/live-motion.md`. Specifics for isometric scenes: put the looping copies in a group with class `amb` (hidden in stills), leave the timeline's own packet untouched, and move the loop copy by the same screen offset `off(a, b)` as the timeline packet. A ping ring on a ground plane is an ellipse with `ry = 0.58 * rx` (tan 30), animated through `attr: { rx, ry }`.
+Motion that carries meaning while a slide is held (a packet that keeps crossing a link, a ping ring around a hub) goes in the slide's live file, with the rules of `references/deck/live-motion.md`. Specifics for isometric scenes: put the looping copies in a group with class `amb` (hidden in stills), leave the timeline's own packet untouched, and move the loop copy by the same screen offset `off(a, b)` as the timeline packet. A ping ring on a ground plane is an ellipse with `ry = 0.58 * rx` (tan 30), animated through `attr: { rx, ry }`.
 
 ## Camera moves and beats
 

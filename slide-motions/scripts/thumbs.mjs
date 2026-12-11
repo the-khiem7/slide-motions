@@ -1,4 +1,4 @@
-// slide-motions site v3
+// slide-motions site v4
 // Captures slide 1 of each deck, fully revealed, as slide/<topic>/<variant>/thumbnail/cover.webp
 // for the README and the site homepage. Usage: npm run thumbs [-- <topic>/<variant>]
 // Runs locally after a deck build: the snapshot needs the Chrome that hyperframes manages, which CI never installs.

@@ -22,7 +22,7 @@
 // camTo(worldPoint, viewportCentre, scale) to get the { x, y, scale } that puts a world point at a viewport point.
 //
 // EXAMPLE
-//   import * as K from "../../scripts/iso-kit.mjs";
+//   import * as K from "../../../engine/skill/iso-kit.mjs";
 //   K.theme({ font: "Inter, Arial, sans-serif", iconDir: "assets/icons/" });
 //   K.view({ ox: 864, oy: 150 });
 //   const a = { x: 0, y: 0, w: 560, d: 560, z: 0, h: 16 };

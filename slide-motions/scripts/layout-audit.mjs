@@ -10,8 +10,8 @@
 // The alignment checks are heuristics: every finding is a place to look at in the snapshot, not a verdict.
 //
 // Usage (the deck must be served, e.g. npm run present on port 3104):
-//   node scripts/layout-audit.mjs [--only 03,04] [--url http://localhost:3104/composition/index.html] [--json out.json]
-//   node scripts/layout-audit.mjs --deck slide/.work/b1      (a preview deck folder, opened from disk)
+//   node engine/skill/layout-audit.mjs [--only 03,04] [--url http://localhost:3104/composition/index.html] [--json out.json]
+//   node engine/skill/layout-audit.mjs --deck slide/.work/b1      (a preview deck folder, opened from disk)
 //   --chrome <path> or CHROME_PATH when no local Chrome or Edge is found at the usual places.
 // Needs puppeteer-core, which the installed hyperframes package brings along.
 import fs from "node:fs";

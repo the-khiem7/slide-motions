@@ -89,7 +89,7 @@ Open the URL it prints, then click Present, or press P, to open the audience tab
 | `slide-motions/references/deck/` | Folder layout, generator, toolchain, `.gitignore`, README; entrances that play at real speed and ambient loops in the presented deck, with code |
 | `slide-motions/references/site/deck-site.md` | The site mode (single deck or homepage), cover thumbnails, the homepage of several decks, the GitHub Pages deploy and the `slide/site.json` settings |
 | `slide-motions/theme/fcaj/` | The FCAJ theme, used only when named: `THEME.md`, `closing-qr.md` and the `assets/` folder copied into a deck (`theme.css`, logo, backgrounds, font) |
-| `slide-motions/scripts/` | The deck-site engine copied into a deck repository: `build-pages.mjs` and `pages-single.yml` for one deck; `decks.mjs`, `thumbs.mjs`, `build-site.mjs` and `pages.yml` for a homepage of several; `vercel.json` so the repository imports into Vercel with no setting changed |
+| `slide-motions/scripts/` | The deck-site engine copied into a deck repository's `engine/skill/`: `build-pages.mjs` and `pages-single.yml` for one deck; `decks.mjs`, `thumbs.mjs`, `build-site.mjs` and `pages.yml` for a homepage of several; `vercel.json` so the repository imports into Vercel with no setting changed |
 | `AGENTS.md` | Rules for an agent that improves this skill |
 | `assets/` | README images; their HTML sources are in `assets/source/` |
 

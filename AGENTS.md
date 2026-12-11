@@ -97,7 +97,7 @@ Run from the repository root and report the result as observed, never as assumed
 - No en or em dash: `LC_ALL=C grep -n $'\xe2\x80\x93\|\xe2\x80\x94'` over the changed files finds nothing.
 - Description length: `sed -n '3p' slide-motions/SKILL.md | wc -c` stays below 1024.
 - A change to how a deck behaves is tried on a real deck: `npx hyperframes check --json` clean, `snapshot --at` each affected slide, `present` opened. If it was not run, say "not run" in the pack and in the reply.
-- A change to `slide-motions/scripts/` is tried in a real deck repository: copy the files in, run `npm run thumbs` and `npm run site`, and run the checks under "Verify before handing over" in `references/site/deck-site.md`. Try the set that applies: `build-pages.mjs` and `pages-single.yml` in a repository of one deck, the four homepage files in a repository of several. Every engine file carries the same `slide-motions site v<N>` header, and the copies in that repository are byte-identical to the skill's (`cmp`).
+- A change to `slide-motions/scripts/` is tried in a real deck repository: copy the files into the repository's `engine/skill/` (workflows into `.github/workflows/`), run `npm run thumbs` and `npm run site`, and run the checks under "Verify before handing over" in `references/site/deck-site.md`. Try the set that applies: `build-pages.mjs` and `pages-single.yml` in a repository of one deck, the four homepage files in a repository of several. Every engine file carries the same `slide-motions site v<N>` header, and the copies in that repository are byte-identical to the skill's (`cmp`).
 
 ## Upstream pairing
 

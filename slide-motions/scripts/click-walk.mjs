@@ -5,7 +5,7 @@
 // Fails when a press lands on the wrong slide, never comes to rest, or takes longer than the budget to rest.
 // With --audience it opens the audience tab (P) and checks that tab, the one the audience sees, instead.
 //
-// Usage: node scripts/click-walk.mjs [--deck slide] [--url http://localhost:3104/] [--budget 3] [--audience]
+// Usage: node engine/skill/click-walk.mjs [--deck slide] [--url http://localhost:3104/] [--budget 3] [--audience]
 //   --chrome <path> or CHROME_PATH when no local Chrome or Edge is found at the usual places.
 // Needs the deck built by derive-holds.mjs (window.__live exists only in the presented deck).
 import fs from "node:fs";

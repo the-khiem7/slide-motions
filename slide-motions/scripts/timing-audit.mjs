@@ -13,7 +13,7 @@
 //             mark under 48 x 48 px such as a packet may vanish at its destination)
 //   bundle  - one click's window holds several beats separated by idle gaps: they play back to back
 //   long    - one click's window moves for longer than the budget: the presenter waits on the motion
-// Usage: node scripts/timing-audit.mjs [--deck slide] [--only 03,04] [--json out.json] [--gap 0.5] [--budget 2.4]
+// Usage: node engine/skill/timing-audit.mjs [--deck slide] [--only 03,04] [--json out.json] [--gap 0.5] [--budget 2.4]
 //   --chrome <path> or CHROME_PATH when no local Chrome or Edge is found at the usual places.
 // Exit code 1 when any midair, cut, empty, stale or fade finding exists.
 import fs from "node:fs";

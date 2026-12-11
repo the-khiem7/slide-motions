@@ -1,4 +1,4 @@
-# slide-motions site v3
+# slide-motions site v4
 # Single-deck repository: builds _site/ with the deck as the site root (no homepage) and publishes it to GitHub Pages.
 # This workflow never needs a browser.
 name: pages
@@ -8,7 +8,7 @@ on:
     branches: [main]
     paths:
       - "slide/**"
-      - "scripts/**"
+      - "engine/**"
       - "package.json"
       - "package-lock.json"
       - ".github/workflows/pages.yml"

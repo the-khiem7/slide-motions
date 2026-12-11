@@ -77,18 +77,18 @@ function beats(id, tl) {
 }
 ```
 
-- The island is read statically by `present`, so the holds must be written into the HTML. A derive step builds the deck, loads it in headless Chrome and reads `window.__holds`. It writes one generated file per slide (for example `src/NN.holds.json`, holding the holds in local seconds and the length), then builds again until nothing changes; two passes settle.
+- The island is read statically by `present`, so the holds must be written into the HTML. A derive step builds the deck, loads it in headless Chrome and reads `window.__holds`. It writes one generated file per slide (for example `src/NN/holds.json`, holding the holds in local seconds and the length), then builds again until nothing changes; two passes settle.
 - The generator reads the fragments and `data-duration` from those files. A slide without one is reported as a build problem, never given a typed grid. The generated files are committed with the deck and never edited by hand.
-- Statement order decides the beat, not the position argument, so a slide script is written in beat order. A generator slide (`NN.gen.mjs`) emits the `beat(N)` calls itself.
+- Statement order decides the beat, not the position argument, so a slide script is written in beat order. A generator slide emits the `beat(N)` calls itself.
 - In the presented deck, keep each slide's real timeline in `window.__live.tl[id]` and the active slide in `window.__live.current()`, inside `register`. The click walk reads them.
 
 ## Gates
 
 | When | Run | Fails on |
 |---|---|---|
-| After every build and every slide edit, by whoever edited (a worker includes the output in its report) | `node scripts/timing-audit.mjs --deck <deck> [--only NN,..]` | `midair` (a tween across a hold), `cut` (a tween after the last hold), `empty` (an arrival under a quarter of the last hold's content), `stale` (the deck built with other holds than the beats measure), `fade` (content that appeared during a click is gone at its hold) |
+| After every build and every slide edit, by whoever edited (a worker includes the output in its report) | `node engine/skill/timing-audit.mjs --deck <deck> [--only NN,..]` | `midair` (a tween across a hold), `cut` (a tween after the last hold), `empty` (an arrival under a quarter of the last hold's content), `stale` (the deck built with other holds than the beats measure), `fade` (content that appeared during a click is gone at its hold) |
 | Same run, reviewed but not failing | the same | `bundle` (several beats inside one click), `long` (one click moving over the budget at the live speeds) |
-| End of a phase, before the deck goes to the presenter | `node scripts/click-walk.mjs --deck <deck> [--audience]` | A Next that lands on the wrong slide, never comes to rest on its hold, or rests later than the budget (3 s). A Prev that does not land at once |
+| End of a phase, before the deck goes to the presenter | `node engine/skill/click-walk.mjs --deck <deck> [--audience]` | A Next that lands on the wrong slide, never comes to rest on its hold, or rests later than the budget (3 s). A Prev that does not land at once |
 
 - `timing-audit.mjs` reads the holds with the runtime's own rule, and every tween of each registered timeline. It walks nested timelines and skips the background settle, the length spacer and long loops. Content is counted as painted leaf elements outside the background and the theme chrome, so name the chrome selectors of a new theme in its `skip` list.
 - `click-walk.mjs` serves the deck with `present` through the local `node_modules/hyperframes` CLI and presses Next through every hold, then Prev back to the first slide, then Next twice inside a slide after a Prev, all in headless Chrome. In plugin mode, start `present` yourself and pass `--url`. It reads the live timelines, which is the only check that sees the presented deck instead of seeks. With `--audience` it opens the audience tab and checks that tab, because the presenter tab then becomes a console whose player is a still preview.

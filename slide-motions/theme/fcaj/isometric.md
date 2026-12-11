@@ -21,7 +21,7 @@ The scenes were proven on `fcaj-bg--slate` (flat #161E2D), which gives every pla
 | Allowed marker | `#3ddc84` | Deck |
 | Blocked marker | `#ff5c5c` | Deck |
 
-Set the theme rows through the kit's `theme()` (`scripts/iso-kit.mjs`) once at the top of each generator, with this object kept in one file of the deck (for example `scripts/iso-theme.mjs`) and imported by every generator:
+Set the theme rows through the kit's `theme()` (`scripts/iso-kit.mjs`) once at the top of each generator, with this object kept in one file of the deck (for example `engine/deck/iso-theme.mjs`) and imported by every generator:
 
 ```js
 export const FCAJ_ISO = {

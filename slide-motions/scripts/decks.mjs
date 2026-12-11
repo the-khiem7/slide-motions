@@ -1,11 +1,19 @@
-// slide-motions site v3
+// slide-motions site v4
 // Finds every HyperFrames deck under slide/<topic>/<variant>/ and every content file under content/<topic>/,
 // and reads from each what the thumbnails and the site need.
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-export const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+// The repository root is the nearest folder above this file that holds package.json, so the engine runs from
+// engine/skill/ or any other depth without a path argument.
+function findRoot(dir) {
+  for (let d = dir; ; d = path.dirname(d)) {
+    if (fs.existsSync(path.join(d, "package.json"))) return d;
+    if (path.dirname(d) === d) throw new Error("no package.json above " + dir);
+  }
+}
+export const root = findRoot(path.dirname(fileURLToPath(import.meta.url)));
 export const hyperframesBin = path.join(root, "node_modules/hyperframes/bin/hyperframes.mjs");
 
 const islandRe = /<script type="application\/hyperframes-slideshow\+json">([\s\S]*?)<\/script>/i;

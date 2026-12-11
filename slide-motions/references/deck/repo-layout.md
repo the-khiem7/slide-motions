@@ -4,13 +4,34 @@ Read before writing any deck file: it fixes the folder layout, the generator, th
 
 ## Layout
 
-| Path | Holds |
-|---|---|
-| `content/<topic>/<variant>.md` | The content file of one deck |
-| `slide/<topic>/<variant>/` | The deck built from it: `index.html`, `src/`, `assets/` |
-| `slide/<topic>/<variant>/thumbnail/cover.webp` | The cover of the deck, captured after each build and committed (`references/site/deck-site.md`). `present` ignores it |
-| `slide/site.json` | The homepage settings of the repository, only when a homepage of several decks is set up |
+Every file of a deck repository sits under the root folder of its role, so the root holds only the role folders and the files a tool reads from the root. Why: a root that collects scripts, captures and scratch copies hides which files are the talk, which are the deck and which are tooling, and a later agent places the next file by guess.
 
+| Root folder | Role | Holds |
+|---|---|---|
+| `content/` | The words | Content files, `research/`, `speaker/` (the speaker script, out of git unless approved), `quiz/` (the audience quiz, out of git) |
+| `slide/` | The deck | Each deck's `index.html`, `src/`, `assets/`, `export/`, and `thumbnail/` in Homepage mode; `slide/site.json` |
+| `engine/` | The tooling | `engine/skill/`: the files copied from this skill (site engine, audits, click walk, isometric kit), byte-identical to the skill's. `engine/deck/`: the repository's own scripts, in a repository of one deck |
+| `docs/` | Records | Documentation and decision packs |
+| `.work/` | Local scratch, ignored | Snapshots, contact sheets, QR captures, drafts; anything that is not committed and that no tool names |
+
+- Stay at the root, because a tool reads them there: `README.md`, `.gitignore`, `package.json`, `package-lock.json`, `node_modules/`, `vercel.json`, `.github/`, `_site/`, `skills-lock.json`, the client's skill folder (`.claude/`, `.agents/`). A folder a tool creates under a fixed name (`.hyperframes/`, `slide/.work/`, `.playwright-mcp/`) stays where the tool writes it.
+- Never name a folder `build`: a managed policy can deny reads of any `*/build` path, and the files inside become unreadable to the agent.
+- `engine/skill/` is replaced whole at an engine update and compared with `cmp`; a script edited for one repository goes to `engine/deck/` (one deck) or the deck folder (several decks), never into `engine/skill/`.
+
+| Path | One deck | Several decks |
+|---|---|---|
+| Content file | `content/<name>.md` (for example `content/outline.md`) | `content/<topic>/<variant>.md` |
+| Speaker script | `content/speaker/script.<lang>.md` | `content/<topic>/speaker/<variant>.<lang>.md` |
+| Audience quiz | `content/quiz/` | `content/<topic>/quiz/` |
+| Deck | `slide/` | `slide/<topic>/<variant>/` |
+| One slide's sources | `slide/src/NN/` | `slide/<topic>/<variant>/src/NN/` |
+| Deck-wide sources | `slide/src/deck.json`, shared world modules | the same under the deck's `src/` |
+| The deck's own scripts (assembler, holds derive, seeding) | `engine/deck/` | the deck's `src/`, so the deck moves as one folder |
+| Exported slide images | `slide/export/slide-NN.webp` | `slide/<topic>/<variant>/export/` |
+| Cover | none | `slide/<topic>/<variant>/thumbnail/cover.webp`, captured after each build and committed (`references/site/deck-site.md`); `present` ignores it |
+| Homepage settings | none | `slide/site.json` |
+
+- One folder per slide under `src/`: `NN/` holds that slide's markup, style, timeline, live loops, metadata, measured holds and its generator, named by role inside the folder. Why: inserting a slide renames one folder per later slide instead of every file of every later slide. A generator writes beside itself (`path.dirname(fileURLToPath(import.meta.url))`), never into the working folder.
 - A repository that holds one deck and says so (single topic, no second variant planned) may keep it at `slide/` (`slide/index.html`, `slide/src/`, `slide/assets/`), with its content file anywhere under `content/`. Never move such a deck into `slide/<topic>/<variant>/` to deploy it: the move breaks every generator path and buys nothing, because the single-deck site mode deploys it in place (`references/site/deck-site.md`). The topic layout starts when a second deck arrives.
 - The variant names the content, for example `content/vllm/restaurant.md` and `slide/vllm/restaurant/`. A flat `content/<topic>.md` to `slide/<topic>/` mapping breaks as soon as one topic has a second content file.
 - A new content file always gets a new variant folder. Never write into another variant's folder.
@@ -19,7 +40,7 @@ Read before writing any deck file: it fixes the folder layout, the generator, th
 
 ## Generator
 
-For more than about ten slides, generate `index.html` from `slide/<topic>/<variant>/src/build.mjs` and its stylesheet instead of editing the composition by hand.
+For more than about ten slides, generate `index.html` from a generator script (`slide/<topic>/<variant>/src/build.mjs` in a repository of several decks, `engine/deck/` in a repository of one, as in the layout table) and its stylesheet instead of editing the composition by hand.
 
 - The script holds the slide list (id, script key, HTML, timeline code written as beats), computes each `data-start` and the absolute fragment times, writes the island, and reads each slide's notes from the content file's `### Slide <N> - ` section.
 - Each slide's holds and length are measured from its beats by a derive step and kept in a generated file per slide, never typed (`references/deck/click-timing.md`). Why: typed fragment times drift from the tweens, and a hold inside a tween freezes the motion until the next click.
@@ -48,10 +69,12 @@ Create or extend the root `.gitignore`:
 | `.hyperframes/` | `check`, `snapshot` and `present` artifacts |
 | `skills-lock.json` | The local install record that `npx skills add` writes |
 | `_site/` | The built deck site, when one is set up; the workflow rebuilds it |
-| `content/**/*.quiz.*` | The audience quiz and its spreadsheet hold the answer key; a public repository would give it to the players before the game (`references/storyline/audience-quiz.md`) |
+| `.work/` | Local scratch: snapshots, contact sheets, drafts |
+| `.vercel/` | Vercel link data, when Vercel is set up |
+| `content/**/quiz/` | The audience quiz folder: the quiz and its spreadsheet hold the answer key; a public repository would give it to the players before the game (`references/storyline/audience-quiz.md`) |
 
 - Ask about the client's skill folder (`.claude/`, `.agents/`) at the time, as a labelled question. Default: commit `.claude/skills/`, so a clone builds decks at once, and ignore `.claude/settings.local.json`, which is personal.
-- Commit the generated `index.html`, `assets/vendor/` and `assets/fonts/`: `present` reads `index.html` as it is, and the deck must run offline. Commit `thumbnail/cover.webp` too: a README shows only committed images.
+- Commit the generated `index.html`, `assets/vendor/` and `assets/fonts/`: `present` reads `index.html` as it is, and the deck must run offline. Commit `thumbnail/cover.webp` and `export/` too: a README shows only committed images.
 
 ## README
 

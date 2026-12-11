@@ -1,8 +1,8 @@
-// slide-motions site v3
+// slide-motions site v4
 // Builds the static site in _site/ for GitHub Pages in a repository that holds ONE deck: the deck's presenter page
 // (the page `hyperframes present` serves) is the site root, so there is no homepage, no slide/site.json and no
 // decks.mjs. View, Present (P) and ?mode=audience work from a static host without a server.
-// Usage: npm run site   (or: node scripts/build-pages.mjs [deck-folder])
+// Usage: npm run site   (or: node engine/skill/build-pages.mjs [deck-folder])
 // The deck is the argument, else slide/ when slide/index.html carries a slideshow island, else the only
 // slide/<topic>/<variant>/ that does. More than one deck is an error: use build-site.mjs for a repository of decks.
 import { spawn } from "node:child_process";
@@ -10,7 +10,15 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+// The repository root is the nearest folder above this file that holds package.json, so the engine runs from
+// engine/skill/ or any other depth without a path argument.
+function findRoot(dir) {
+  for (let d = dir; ; d = path.dirname(d)) {
+    if (fs.existsSync(path.join(d, "package.json"))) return d;
+    if (path.dirname(d) === d) throw new Error("no package.json above " + dir);
+  }
+}
+const root = findRoot(path.dirname(fileURLToPath(import.meta.url)));
 const out = path.join(root, "_site");
 const bin = path.join(root, "node_modules/hyperframes/bin/hyperframes.mjs");
 const island = /<script type="application\/hyperframes-slideshow\+json">/i;

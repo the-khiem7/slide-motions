@@ -17,7 +17,7 @@ Decide before copying anything. A homepage is for a repository of several decks;
 
 ## What ships
 
-The engine is six files in the `scripts/` folder next to this skill's `SKILL.md`, in two sets. Each starts with the header `slide-motions site v3`. `vercel.json` is an optional seventh file for Vercel; JSON takes no comment, so it carries no header (see "Vercel (optional second host)").
+The engine is six files in the `scripts/` folder next to this skill's `SKILL.md`, in two sets. Each starts with the header `slide-motions site v4`. In a deck repository they live in `engine/skill/` (`references/deck/repo-layout.md`); the scripts find the repository root as the nearest folder above them that holds `package.json`. `vercel.json` is an optional seventh file for Vercel; JSON takes no comment, so it carries no header (see "Vercel (optional second host)").
 
 | Set | Files |
 |---|---|
@@ -28,9 +28,9 @@ The table below describes the homepage set; the single-deck files are described 
 
 | File | Becomes | Does |
 |---|---|---|
-| `decks.mjs` | `scripts/decks.mjs` | Finds every deck (a `slide/<topic>/<variant>/index.html` with a slideshow island) and every content file with no deck yet |
-| `thumbs.mjs` | `scripts/thumbs.mjs` | `npm run thumbs`: captures slide 1 into `slide/<topic>/<variant>/thumbnail/cover.webp` |
-| `build-site.mjs` | `scripts/build-site.mjs` | `npm run site`: writes `_site/`, the homepage plus one presenter page per deck |
+| `decks.mjs` | `engine/skill/decks.mjs` | Finds every deck (a `slide/<topic>/<variant>/index.html` with a slideshow island) and every content file with no deck yet |
+| `thumbs.mjs` | `engine/skill/thumbs.mjs` | `npm run thumbs`: captures slide 1 into `slide/<topic>/<variant>/thumbnail/cover.webp` |
+| `build-site.mjs` | `engine/skill/build-site.mjs` | `npm run site`: writes `_site/`, the homepage plus one presenter page per deck |
 | `pages.yml` | `.github/workflows/pages.yml` | Builds `_site/` and deploys it to GitHub Pages |
 
 - Copy the files unchanged. Everything specific to the repository goes in `slide/site.json`, so a later engine version replaces the files without losing the repository's look. When the repository already holds the files, compare the header and offer the newer version; never overwrite silently.
@@ -41,7 +41,7 @@ The table below describes the homepage set; the single-deck files are described 
 Ask first, as labelled questions: it writes a workflow and a dependency into the person's repository.
 
 1. Copy the four files as in the table.
-2. `npm pkg set scripts.thumbs="node scripts/thumbs.mjs" scripts.site="node scripts/build-site.mjs"`.
+2. `npm pkg set scripts.thumbs="node engine/skill/thumbs.mjs" scripts.site="node engine/skill/build-site.mjs"`.
 3. `npm install -D sharp@<range>`, taking the range from `npm ls sharp`: `hyperframes` already depends on `sharp`, and declaring the same range keeps one copy in the tree.
 4. Add `_site/` to `.gitignore`.
 5. Write `slide/site.json` (below).
@@ -89,7 +89,7 @@ Fill `theme` once, at setup, from the `:root` tokens of the deck's `src/deck.css
 ## Workflow
 
 - Applies to both modes (`pages.yml` for Homepage, `pages-single.yml` for Single deck; the single-deck one has no `content/` trigger and uploads `_site`).
-- Runs on a push to `main` that touches `slide/`, `content/`, `scripts/`, the package files or the workflow, and on `workflow_dispatch`. Steps: `npm ci`; rebuild each deck's `src/build.mjs` and fail on `git diff --exit-code -- slide/` (a committed `index.html` that no longer matches its sources); `hyperframes lint` per deck; `npm run site`; upload and deploy. No browser runs in CI.
+- Runs on a push to `main` that touches `slide/`, `content/`, `engine/`, the package files or the workflow, and on `workflow_dispatch`. Steps: `npm ci`; rebuild each deck's `src/build.mjs` and fail on `git diff --exit-code -- slide/` (a committed `index.html` that no longer matches its sources); `hyperframes lint` per deck; `npm run site`; upload and deploy. No browser runs in CI.
 - Permissions: `contents: read` for the build; `pages: write` and `id-token: write` only on the deploy job. Actions are pinned by commit SHA with the tag in a comment. To refresh a pin, resolve the tag with `gh api repos/<owner>/<action>/git/ref/tags/<tag>`; an annotated tag needs one more `git/tags/<sha>` call for the commit.
 - A repository with a deck that has no `src/build.mjs` (a hand-written deck of ten slides or fewer) is handled: the loop skips a missing generator. An unmatched glob would otherwise pass its own pattern to `node` and fail the job.
 - Cost, checked 2026-11-15: standard runners are free in public repositories; the 10 builds per hour Pages limit does not apply to a custom workflow; a site is at most 1 GB with a soft bandwidth limit of 100 GB per month. Sources: [free in public repositories](https://docs.github.com/en/billing/concepts/product-billing/github-actions#:~:text=Standard%20GitHub%2Dhosted%20runners%20in%20public%20repositories), [no build limit for a custom workflow](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits#:~:text=This%20limit%20does%20not%20apply%20if%20you%20build%20and%20publish%20your%20site%20with%20a%20custom%20GitHub%20Actions%20workflow). A private repository draws on the plan's included amount and is blocked, not charged, when that runs out and no payment method is on file.
@@ -103,18 +103,18 @@ Fill `theme` once, at setup, from the `:root` tokens of the deck's `src/deck.css
 
 Ask first, as labelled questions: it writes a workflow into the person's repository.
 
-1. Copy `build-pages.mjs` to `scripts/build-pages.mjs` and `pages-single.yml` to `.github/workflows/pages.yml`, unchanged. No `sharp`, no `decks.mjs`, no `thumbs.mjs`, no `slide/site.json`.
-2. `npm pkg set scripts.site="node scripts/build-pages.mjs"`.
+1. Copy `build-pages.mjs` to `engine/skill/build-pages.mjs` and `pages-single.yml` to `.github/workflows/pages.yml`, unchanged. No `sharp`, no `decks.mjs`, no `thumbs.mjs`, no `slide/site.json`.
+2. `npm pkg set scripts.site="node engine/skill/build-pages.mjs"`.
 3. Add `_site/` to `.gitignore`.
 4. Run `npm run site` and verify (below).
 5. README: the site URL `https://<owner>.github.io/<repo>/` and the `site` command. A cover image is optional and is not captured by this mode.
 6. Tell the person to switch Settings > Pages > Source to "GitHub Actions" themselves. Never enable Pages through the API, and never commit or push without being asked.
 
 - Deck folder: the script takes it as an argument, else `slide/` when `slide/index.html` carries a slideshow island, else the only `slide/<topic>/<variant>/` that does; with several decks it stops and names the count. Why: a guess between decks would publish the wrong one.
-- The site root is the presenter page: `_site/index.html`, `_site/hf/` (player and slideshow bundles) and `_site/composition/` (the deck's `index.html` and `assets/`). `src/`, `.work/` and `export/` are never published.
+- The site root is the presenter page: `_site/index.html`, `_site/hf/` (player and slideshow bundles) and `_site/composition/` (the deck's `index.html` and `assets/`). `src/`, `.work/` and `export/` are never published. A deck at `v3` or older keeps the engine in `scripts/`: move the files to `engine/skill/`, raise them to the new version and point the `package.json` scripts there.
 - The audience tab follows the presenter tab through a `BroadcastChannel` named after `location.pathname`: open the site only at `/<repo>/`, never as `/<repo>/index.html`, or the two tabs sit on different channels.
 - Speaker notes are part of the page and public once deployed; state this to the person before the first deploy.
-- The workflow's rebuild step runs `slide/src/build.mjs` (or `slide/*/*/src/build.mjs`) when present and fails on `git diff --exit-code -- slide/`. A repository whose generator has another name or path (for example `scripts/assemble.mjs`) edits that one line to run its own generator, or drops the step when the generator is not deterministic on Linux; say which in the README.
+- The workflow's rebuild step runs `slide/src/build.mjs` (or `slide/*/*/src/build.mjs`) when present and fails on `git diff --exit-code -- slide/`. A repository whose generator has another name or path (for example `engine/deck/assemble.mjs`) edits that one line to run its own generator, or drops the step when the generator is not deterministic on Linux; say which in the README.
 - Permissions, action pins and cost are those of the Workflow section below.
 
 ## Vercel (optional second host)
