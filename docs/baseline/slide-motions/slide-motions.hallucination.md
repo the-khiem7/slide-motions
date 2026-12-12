@@ -62,6 +62,7 @@ code_ref: "uncommitted"
 | SLM-D50 | The speaker script lives in its own file and is never committed without its own approval | decided | SLM-D49 |
 | SLM-D51 | Audience quiz in a `quiz/` folder of its own under `content/`, ignored as a folder | decided | SLM-D49, SLM-D50 |
 | SLM-D52 | Deck repository grouped by role into root folders: `content/`, `slide/`, `engine/`, `docs/`, `.work/`; one folder per slide | decided | SLM-D14, SLM-D31, SLM-D39, SLM-D41, SLM-D47, SLM-D50, SLM-D51, SLM-Q19, SLM-Q22 |
+| SLM-D53 | Capture engine of the skill: `chrome-headless-shell` first, Chrome and Edge as fallback | decided | SLM-D19, SLM-D26, SLM-Q23 |
 | SLM-Q2 | Licence status of a skill derived from the official `slideshow` | open | SLM-D3 |
 | SLM-Q11 | Whether the GitHub `origin` is an allowed publication target under the STYL Git server rule | open | SLM-Q2, SLM-D30 |
 | SLM-Q15 | Ticker reveal for ambient loops in the live-motion reference | open | SLM-D45 |
@@ -433,6 +434,15 @@ code_ref: "uncommitted"
 - Evidence: in a clone of `cloudmastery` (`7893a59`) in the scratchpad, migrated to the layout (21 skill and deck scripts into `engine/skill/` and `engine/deck/`, 233 slide files into 39 `src/NN/` folders, the generators, world modules, assembler and holds derive repointed), every generator rerun wrote output equal to the committed files ignoring line endings (slide 12 reads slide 13, so it is rerun after the others), `assemble` rewrote `slide/index.html` equal to the committed one, `derive-holds` measured 39 slides with 0 changed, `check --json` ok, the timing audit clean on 39 slides, the click walk at `--budget 5` rested 125 next and 39 prev presses with 0 failures, `npm run site` with the v4 `build-pages.mjs` from `engine/skill/` wrote `_site/`, and the five `engine/skill/` copies equal the skill's (`cmp`).
 - Lesson: two deck-side paths broke in the clone and are not in any skill file: the theme module imported the kit as `./iso-kit.mjs` (now `../skill/iso-kit.mjs`), and `derive-holds.mjs` spawns the assembler at `root/scripts/assemble.mjs`. The migration of `cloudmastery` repoints both.
 - Not run: the homepage set (`decks.mjs`, `thumbs.mjs`, `build-site.mjs`) from `engine/skill/` in a repository of several decks (none on this machine); the workflows on GitHub. `repo-layout.md` now says a generator writes beside itself, the rule SLM-Q19 asked for in `references/deck/isometric.md`; SLM-Q19 stays open for that file. Per-slide folders lower the renumber cost of SLM-Q22 but do not remove the `sNN` rewrite; SLM-Q22 stays open.
+
+### SLM-D53: `chrome-headless-shell` is the capture engine of the skill, Chrome and Edge stay as fallback
+
+- Decision: decided by the user 2026-12-12 after the SLM-P19 comparison. `layout-audit.mjs`, `timing-audit.mjs` and `click-walk.mjs` take the browser from `--chrome`, `CHROME_PATH`, `HYPERFRAMES_BROWSER_PATH`, then the newest `chrome-headless-shell` under `%LOCALAPPDATA%/chrome-headless-shell` or `~/.cache/puppeteer`, then Chrome or Edge; `chrome-headless-shell` is installed per user and `HYPERFRAMES_BROWSER_PATH` points HyperFrames (`snapshot`, `thumbs`) at it. Closes SLM-Q23.
+- Why: the workstation ran out of memory with full Chrome [user]; `chrome-headless-shell` gave the same findings in every audit at 31% less peak capture RAM (556 against 808 MB) and the layout audit at 631 against 879 MB, 23 against 52 s [agent]. One variable serves HyperFrames and the scripts, so a deck runs one engine [agent].
+- What breaks if ignored: every audit and snapshot launches full Chrome, the heaviest of the measured engines that pass, and the scripts fall back to Edge on a machine without Chrome, the mixed-browser behaviour the user reported.
+- Rejected: keeping full Chrome - the user chose the shell [user]. Obscura 0.2.9 - 123 of 124 holds blank, layout audit 0 against 87 findings, cannot be launched by HyperFrames [agent]. Servo 0.9.0 - 6 of 124 holds captured, wrong animation state, no CDP for the audits, and its WebDriver binds `0.0.0.0` with no authentication, which raised a firewall admin prompt [agent].
+- Evidence: the patched scripts copied into the `engine-headless-shell` worktree, run with no `--chrome`, `CHROME_PATH` or `HYPERFRAMES_BROWSER_PATH`: only `chrome-headless-shell` processes started; layout audit 87 align findings (Chrome 87), timing audit `39 slides, {}` (Chrome the same). `HYPERFRAMES_BROWSER_PATH` set at user scope to the 159.0.8154.59 shell; `npx hyperframes browser path` prints it.
+- Not run: `click-walk.mjs` with the new candidate list (it ran on the shell in step 19.2 through `--chrome`); `npm run thumbs` through the variable; macOS and Linux paths of `findShell`.
 
 ## Open questions
 

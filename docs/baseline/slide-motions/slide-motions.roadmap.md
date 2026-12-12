@@ -31,14 +31,12 @@ code_ref: "uncommitted"
 | SLM-P16 | Vercel config shipped with the site engine | SLM-P15 | complete |
 | SLM-P17 | Audience quiz step | SLM-P12 | complete |
 | SLM-P18 | Audience quiz folder | SLM-P17 | complete |
-| SLM-P19 | Lighter capture engine evaluation | SLM-P12, SLM-P13 | in progress |
+| SLM-P19 | Lighter capture engine evaluation | SLM-P12, SLM-P13 | complete |
 | SLM-P20 | Deck repository grouped by role | SLM-P12, SLM-P15 | in progress |
 
 ## Next action
 
 Phase 20 (SLM-P20, deck repository grouped by role): the skill side is done; migrate `cloudmastery` to the layout of SLM-D52 when the user asks, with the two deck-side fixes recorded there, then the gates.
-
-Phase 19 (SLM-P19, lighter capture engine): run step 19.1 then 19.2 to 19.4 in the three `cloudmastery` worktrees, then 19.5; nothing in the skill changes before the user rules on the comparison.
 
 Phases 10 to 12 (SLM-P10 storyline, SLM-P11 FCAJ theme, SLM-P12 benchmark), in that order, approved by the user 2026-12-09:
 
@@ -191,12 +189,20 @@ Phase 7 (SLM-P7, GitHub Pages deploy pilot), in `C:\.repos\Personal\S4`:
 |---|---|---|
 | 19.1 | Baseline: full Chrome as used today, in `engine-headless-shell` | complete 2026-12-12: Chrome 158, 124 holds captured, peak 808 MB, 98 s; `check` ok (4 warnings), layout audit 87 align findings, timing audit none, click walk 0 failures (`--budget 5`) |
 | 19.2 | `chrome-headless-shell`, installed per user (`npx @puppeteer/browsers install chrome-headless-shell@stable`), set through `HYPERFRAMES_BROWSER_PATH` and `--chrome`; HyperFrames `snapshot` and the three audits | complete 2026-12-12: 159.0.8154.59 under `%LOCALAPPDATA%\chrome-headless-shell`, `headless: "new"` works on it; capture peak 556 MB (-31%), 108 s; layout audit 631 against 879 MB and 23 against 52 s; `check`, timing audit, click walk and `snapshot` within 5-7% of Chrome; same findings in every audit; PNGs not byte-equal (anti-aliasing and gradient dither: median 0.09% of pixels above delta 16, worst hold s22-h02 1.87%), `snapshot` frames 5 of 5 identical. Results in the worktree's `engine-eval/RESULTS.md` |
-| 19.3 | Obscura: build or install on Windows, CDP bound to `127.0.0.1` only (its CDP server has no authentication), `puppeteer.connect`; screenshots and the audits | not started |
-| 19.4 | Servo: headless `--screenshot` and WebDriver; screenshots, and whether the audits can be ported off CDP | not started |
-| 19.5 | Compare: RAM, time, pixel difference to the baseline per hold, audit findings equal or not; a recommendation asked as an open question | not started |
+| 19.3 | Obscura: build or install on Windows, CDP bound to `127.0.0.1` only (its CDP server has no authentication), `puppeteer.connect`; screenshots and the audits | complete 2026-12-12, fails the need: prebuilt Windows v0.2.9 (SHA256 checked, 217 MB, no build); capture peak 138 MB, 106.9 s, 0 errors, but 123 of 124 PNGs blank white and the first shows text with no background or SVG (mean pixel difference 97%, none identical); through a `puppeteer.connect` wrapper the layout audit finds 0 align findings against 87 and the timing audit crashes reading `getChildren`; the scripts cannot launch it as `--chrome` (unexpected argument `--allow-pre-commit-input`); root cause of the blank render not investigated |
+| 19.4 | Servo: headless `--screenshot` and WebDriver; screenshots, and whether the audits can be ported off CDP | complete 2026-12-12, fails the need: prebuilt Windows `servoshell` 0.9.0 (SHA256 checked, 104 MB zip, 277 MB unpacked); WebDriver dropped because `--webdriver=<port>` binds `0.0.0.0` with no authentication and takes no address, and its first start raised a Windows Firewall admin prompt the user declined (never run again); `--headless -o` one process per hold from a `127.0.0.1` server: 6 of 124 holds captured, every seek from 9.0 s hangs past 60 s, peak 608 MB for one hold, 16-35 s per hold on a busy host; the 6 PNGs differ from Chrome by 35-58% of pixels (wrong GSAP state, regular instead of bold title font); the layout audit callback injected in-page returns 0 findings on s02 against Chrome 3, 40-100 s per slide; timing audit and click walk not tried (need CDP); hang cause not isolated |
+| 19.5 | Compare: RAM, time, pixel difference to the baseline per hold, audit findings equal or not; a recommendation asked as an open question | complete 2026-12-12: table below; the user adopted `chrome-headless-shell` (SLM-D53) |
+| 19.6 | Adopt: `chrome-headless-shell` first in the three audit scripts, `HYPERFRAMES_BROWSER_PATH` at user scope, the order in `references/layout/alignment-check.md`; the three engine worktrees removed | complete 2026-12-12: evidence in SLM-D53; worktrees and their branches removed, the measurements live only in this phase |
 
-- Acceptance: every engine has a row in the 19.5 table, or a recorded reason it could not run on this machine.
-- Not changed: no skill file; a change to `slide-motions/scripts/` waits for the user's decision after 19.5.
+| Engine | Peak RAM | Capture time (124 holds) | Valid PNGs | Pixel difference to Chrome | Audits | Replaces Chrome for HyperFrames |
+|---|---|---|---|---|---|---|
+| Chrome 158 (baseline) | 808 MB | 98 s | 124 | - | layout 87, timing none, click walk 0 failures | - |
+| `chrome-headless-shell` 159 | 556 MB (-31%) | 108 s | 124 | median 0.09% above delta 16, worst 1.87% | same findings; layout audit 631 against 879 MB | yes, one environment variable |
+| Obscura 0.2.9 | 138 MB | 107 s | 1 (123 blank) | mean 97% | layout 0 against 87; timing audit crashes | no |
+| Servo 0.9.0 | 608 MB (one hold) | not completed, 16-35 s per hold | 6 | 35-58% | layout 0 against 3 on s02; timing and click walk not portable off CDP | no |
+
+- Acceptance: every engine has a row in the 19.5 table, or a recorded reason it could not run on this machine. Met 2026-12-12.
+- Changed after the decision: `layout-audit.mjs`, `timing-audit.mjs`, `click-walk.mjs`, `references/layout/alignment-check.md`.
 
 ## SLM-P18: Phase 18 - Audience quiz folder
 
