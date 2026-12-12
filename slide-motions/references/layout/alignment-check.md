@@ -15,7 +15,7 @@ An element that misses a shared centre by 10 to 30 px passes every lint, looks f
    node <skill>/scripts/layout-audit.mjs --url <composition url> --only 03,04
    ```
 
-   It needs `puppeteer-core` (shipped among the installed `hyperframes` package's dependencies) and a local Chrome or Edge (`--chrome <path>`, or the `CHROME_PATH` variable, when it is not found).
+   It needs `puppeteer-core` (shipped among the installed `hyperframes` package's dependencies) and a browser: `--chrome <path>` or `CHROME_PATH` when given, else `HYPERFRAMES_BROWSER_PATH`, else the newest `chrome-headless-shell` under `%LOCALAPPDATA%/chrome-headless-shell` or `~/.cache/puppeteer`, else a local Chrome or Edge. Prefer `chrome-headless-shell`: on a 39-slide deck it gave the same findings as Chrome at 631 against 879 MB and 23 against 52 s. Install it per user with `npx @puppeteer/browsers install chrome-headless-shell@stable --path "%LOCALAPPDATA%/chrome-headless-shell"` and point `HYPERFRAMES_BROWSER_PATH` at its executable, so `snapshot` and `thumbs` use it too. `timing-audit.mjs` and `click-walk.mjs` pick the browser the same way.
 2. It seeks each slide to its last hold (the last fragment, or the mid-point of a slide without fragments) and prints one line per finding:
 
    | Kind | Means | Do |

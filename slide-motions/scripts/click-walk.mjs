@@ -6,9 +6,11 @@
 // With --audience it opens the audience tab (P) and checks that tab, the one the audience sees, instead.
 //
 // Usage: node engine/skill/click-walk.mjs [--deck slide] [--url http://localhost:3104/] [--budget 3] [--audience]
-//   --chrome <path> or CHROME_PATH when no local Chrome or Edge is found at the usual places.
+//   --chrome <path> or CHROME_PATH picks the browser; otherwise HYPERFRAMES_BROWSER_PATH, then the newest chrome-headless-shell
+//   under %LOCALAPPDATA%/chrome-headless-shell or ~/.cache/puppeteer, then a local Chrome or Edge.
 // Needs the deck built by derive-holds.mjs (window.__live exists only in the presented deck).
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import { spawn, execFileSync } from "node:child_process";
 import puppeteer from "puppeteer-core";
@@ -20,15 +22,28 @@ const BUDGET = Number(val("--budget") ?? 3);
 const BACK_BUDGET = 0.5;
 const audience = args.includes("--audience");
 
+// chrome-headless-shell comes first: it renders like Chrome and gives the same audit findings at about a third less memory.
+const shellRoots = [process.env.LOCALAPPDATA && path.join(process.env.LOCALAPPDATA, "chrome-headless-shell"), path.join(os.homedir(), ".cache", "puppeteer")];
+const findShell = () => {
+  for (const root of shellRoots) {
+    const dir = root && path.join(root, "chrome-headless-shell");
+    if (!dir || !fs.existsSync(dir)) continue;
+    const versions = fs.readdirSync(dir).sort((a, b) => b.localeCompare(a, undefined, { numeric: true }));
+    for (const v of versions) for (const sub of fs.readdirSync(path.join(dir, v))) for (const exe of ["chrome-headless-shell.exe", "chrome-headless-shell"]) {
+      const p = path.join(dir, v, sub, exe);
+      if (fs.existsSync(p)) return p;
+    }
+  }
+};
 const chromeCandidates = [
-  val("--chrome"), process.env.CHROME_PATH,
+  val("--chrome"), process.env.CHROME_PATH, process.env.HYPERFRAMES_BROWSER_PATH, findShell(),
   "C:/Program Files/Google/Chrome/Application/chrome.exe",
   "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
   "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
   "/usr/bin/google-chrome", "/usr/bin/chromium", "/usr/bin/chromium-browser",
 ];
 const executablePath = chromeCandidates.find((p) => p && fs.existsSync(p));
-if (!executablePath) throw new Error("no Chrome or Edge found: pass --chrome <path> or set CHROME_PATH");
+if (!executablePath) throw new Error("no browser found: install chrome-headless-shell, pass --chrome <path> or set CHROME_PATH");
 
 // Serve the deck unless a URL is given; the server prints the port it actually took.
 let server = null;

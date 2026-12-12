@@ -14,9 +14,11 @@
 //   bundle  - one click's window holds several beats separated by idle gaps: they play back to back
 //   long    - one click's window moves for longer than the budget: the presenter waits on the motion
 // Usage: node engine/skill/timing-audit.mjs [--deck slide] [--only 03,04] [--json out.json] [--gap 0.5] [--budget 2.4]
-//   --chrome <path> or CHROME_PATH when no local Chrome or Edge is found at the usual places.
+//   --chrome <path> or CHROME_PATH picks the browser; otherwise HYPERFRAMES_BROWSER_PATH, then the newest chrome-headless-shell
+//   under %LOCALAPPDATA%/chrome-headless-shell or ~/.cache/puppeteer, then a local Chrome or Edge.
 // Exit code 1 when any midair, cut, empty, stale or fade finding exists.
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import puppeteer from "puppeteer-core";
@@ -35,15 +37,28 @@ for (const d of [path.resolve(deckDir, "src"), path.resolve("slide", "src")]) {
   try { speeds = { ...speeds, ...JSON.parse(fs.readFileSync(path.join(d, "deck.json"), "utf8")).live }; break; } catch {}
 }
 
+// chrome-headless-shell comes first: it renders like Chrome and gives the same audit findings at about a third less memory.
+const shellRoots = [process.env.LOCALAPPDATA && path.join(process.env.LOCALAPPDATA, "chrome-headless-shell"), path.join(os.homedir(), ".cache", "puppeteer")];
+const findShell = () => {
+  for (const root of shellRoots) {
+    const dir = root && path.join(root, "chrome-headless-shell");
+    if (!dir || !fs.existsSync(dir)) continue;
+    const versions = fs.readdirSync(dir).sort((a, b) => b.localeCompare(a, undefined, { numeric: true }));
+    for (const v of versions) for (const sub of fs.readdirSync(path.join(dir, v))) for (const exe of ["chrome-headless-shell.exe", "chrome-headless-shell"]) {
+      const p = path.join(dir, v, sub, exe);
+      if (fs.existsSync(p)) return p;
+    }
+  }
+};
 const chromeCandidates = [
-  val("--chrome"), process.env.CHROME_PATH,
+  val("--chrome"), process.env.CHROME_PATH, process.env.HYPERFRAMES_BROWSER_PATH, findShell(),
   "C:/Program Files/Google/Chrome/Application/chrome.exe",
   "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
   "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
   "/usr/bin/google-chrome", "/usr/bin/chromium", "/usr/bin/chromium-browser",
 ];
 const executablePath = chromeCandidates.find((p) => p && fs.existsSync(p));
-if (!executablePath) throw new Error("no Chrome or Edge found: pass --chrome <path> or set CHROME_PATH");
+if (!executablePath) throw new Error("no browser found: install chrome-headless-shell, pass --chrome <path> or set CHROME_PATH");
 const browser = await puppeteer.launch({ executablePath, headless: "new", args: ["--allow-file-access-from-files"] });
 const page = await browser.newPage();
 await page.setViewport({ width: 1920, height: 1080 });
