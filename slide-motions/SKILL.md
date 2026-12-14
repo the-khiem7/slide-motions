@@ -52,7 +52,7 @@ Paths are inside the official skill folders found in Step 0.
 | FCAJ theme, only when named: backgrounds, header, footer, background motion | `theme/fcaj/THEME.md` (this skill) |
 | FCAJ closing slide with LinkedIn and GitHub QR codes | `theme/fcaj/closing-qr.md` (this skill) |
 | FCAJ colours, shading and label sizes of an isometric scene | `theme/fcaj/isometric.md` (this skill) |
-| GitHub Pages deploy of a single deck (no homepage), cover thumbnail, homepage of several decks, `slide/site.json` | `references/site/deck-site.md` and the engine files in `scripts/` (this skill) |
+| GitHub Pages deploy of a single deck (no homepage), cover thumbnail, homepage of several decks, `slide/site.json`, the whole deck exported as one self-contained HTML file | `references/site/deck-site.md` and the engine files in `scripts/` (this skill) |
 | A deck opened without `present` | `slideshow` `references/standalone-harness.md`. Its script paths into the HyperFrames monorepo (`packages/player/dist/...`) do not exist for an npm user: use `node_modules/hyperframes/dist/hyperframes-player.global.js` and `node_modules/hyperframes/dist/hyperframes-slideshow.global.js`, copied from the installed package `dist` folder when the project has no `node_modules` |
 | Finding the official skills | `references/upstream/resolve.md` (this skill) |
 | Installing the official skills | `references/upstream/install.md` (this skill) |

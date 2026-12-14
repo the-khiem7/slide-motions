@@ -17,12 +17,13 @@ Decide before copying anything. A homepage is for a repository of several decks;
 
 ## What ships
 
-The engine is six files in the `scripts/` folder next to this skill's `SKILL.md`, in two sets. Each starts with the header `slide-motions site v4`. In a deck repository they live in `engine/skill/` (`references/deck/repo-layout.md`); the scripts find the repository root as the nearest folder above them that holds `package.json`. `vercel.json` is an optional seventh file for Vercel; JSON takes no comment, so it carries no header (see "Vercel (optional second host)").
+The engine is seven files in the `scripts/` folder next to this skill's `SKILL.md`, in two sets and one add-on (`build-single.mjs`). Each starts with the header `slide-motions site v4`. In a deck repository they live in `engine/skill/` (`references/deck/repo-layout.md`); the scripts find the repository root as the nearest folder above them that holds `package.json`. `vercel.json` is an optional seventh file for Vercel; JSON takes no comment, so it carries no header (see "Vercel (optional second host)").
 
 | Set | Files |
 |---|---|
 | Homepage | `decks.mjs`, `thumbs.mjs`, `build-site.mjs`, `pages.yml` |
 | Single deck | `build-pages.mjs`, `pages-single.yml` |
+| One-file export (either mode, see "Single HTML file export") | `build-single.mjs`, which needs `build-pages.mjs` beside it |
 
 The table below describes the homepage set; the single-deck files are described in "Single deck mode".
 
@@ -116,6 +117,33 @@ Ask first, as labelled questions: it writes a workflow into the person's reposit
 - Speaker notes are part of the page and public once deployed; state this to the person before the first deploy.
 - The workflow's rebuild step runs `slide/src/build.mjs` (or `slide/*/*/src/build.mjs`) when present and fails on `git diff --exit-code -- slide/`. A repository whose generator has another name or path (for example `engine/deck/assemble.mjs`) edits that one line to run its own generator, or drops the step when the generator is not deterministic on Linux; say which in the README.
 - Permissions, action pins and cost are those of the Workflow section below.
+
+## Single HTML file export
+
+Read when the person wants the whole deck as one file to send, attach, archive or open offline, with no host and no folder beside it. Tried in a repository of one deck; in one of several, pass the deck folder to it (not run).
+
+Ask first, as labelled questions: it writes a script into the person's repository.
+
+1. Copy `build-single.mjs` to `engine/skill/build-single.mjs` next to `build-pages.mjs`, unchanged. It runs `build-pages.mjs` itself, so the single-deck set must be there too.
+2. `npm pkg set scripts.single="node engine/skill/build-single.mjs"`.
+3. Add `/dist/` to `.gitignore`. Why: the file is a build product of 3 to 5 MB that changes with every slide edit; committed, it bloats history and goes stale.
+4. Run `npm run single` and verify (below). `--out <path>` names the file; the default is `dist/<repository folder>.html`.
+
+- What it does: `build-pages.mjs` writes `_site/`; the script then inlines `_site/composition/index.html` (every `<link>` and `<script src>`, every `href` and `src` under `assets/`, every `url(assets/...)`, and the `url()` inside the stylesheets, as data URIs) and puts the result into the player's `srcdoc` attribute; `hf/player.js` and `hf/slideshow.js` become inline scripts in the order they loaded. The result is the presenter page of the site: View, Present (P) and `?mode=audience` work.
+- Why `srcdoc` and not a blob or a second file: the player (`<hyperframes-player>`) accepts `srcdoc` as an alternative to `src` (read in the 0.10.17 bundle), so no script has to build the composition at run time and nothing is fetched.
+- Why the composition is read from `_site/composition/`: that folder is exactly what the site ships, so the single file and the site cannot differ.
+- Fonts and icons must resolve to a file the script knows: an extension missing from its `MIME` table stops the build and names the file. Add the extension there instead of skipping the asset.
+- The script stops, and writes nothing, when the present page no longer matches its two anchors (the loader script and the player tag) or when a relative `assets/` path survives. Why: an upgrade of HyperFrames that changes the page would otherwise produce a file that loads a blank player.
+- Use a function as the replacement of every `String.replace` that inserts inlined code. A replacement string reads `$&` and `$'` inside the JavaScript as patterns and corrupts it silently: the first build came out 1.4 MB too small and still opened.
+- Not covered: a deck that fetches a remote font, image or script at run time is not offline, and the file does not change that. Sound effects: the page asks for `composition/sfx/*.mp3`; a deck without an `sfx/` folder has none, in the site and in the file, and the slides stay silent.
+- Speaker notes sit in the page, so anyone who receives the file reads them. State this to the person before they send it.
+
+Verify before handing over:
+
+- Serve only the `dist/` folder (`node -e` with `http.createServer` answering one file) and open it: every browser tool that blocks `file:` needs this, and it proves no second file is requested. The network list shows only the `sfx/*.mp3` calls above.
+- Console shows no error (the two sandbox warnings about `allow-scripts` and `allow-same-origin` come from the player's own frames).
+- Slide 1 shows the theme font, background and logo; ArrowRight moves the counter to `2 / <slide count>`.
+- Open it once from the file system in the person's own browser if the tool could not.
 
 ## Vercel (optional second host)
 
