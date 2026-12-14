@@ -3,7 +3,7 @@ baseline_schema: "3.0"
 pack: "slide-motions"
 document: "roadmap"
 status: "active"
-updated: "2026-12-12"
+updated: "2026-12-14"
 code_ref: "uncommitted"
 ---
 
@@ -33,6 +33,7 @@ code_ref: "uncommitted"
 | SLM-P18 | Audience quiz folder | SLM-P17 | complete |
 | SLM-P19 | Lighter capture engine evaluation | SLM-P12, SLM-P13 | complete |
 | SLM-P20 | Deck repository grouped by role | SLM-P12, SLM-P15 | in progress |
+| SLM-P21 | Single HTML file export | SLM-P7 | complete |
 
 ## Next action
 
@@ -162,6 +163,13 @@ Phase 7 (SLM-P7, GitHub Pages deploy pilot), in `C:\.repos\Personal\S4`:
 - Status: complete 2026-12-10 for the files; uncommitted.
 - Evidence: `vercel.json`, `engines.node` and `.gitignore` applied in the VPC Peering deck repository; `npm run site` wrote `_site/`; the JSON parses.
 - Not verified: an import and build on Vercel; `build-site.mjs` and `thumbs.mjs` after the header change.
+
+## SLM-P21: Phase 21 - Single HTML file export
+
+- Deliver: SLM-D54 (`scripts/build-single.mjs`, section "Single HTML file export" in `references/site/deck-site.md`, the router row in `SKILL.md`, the engine row and a check in `AGENTS.md`).
+- Status: complete 2026-12-14, uncommitted.
+- Evidence: in SLM-D54. Checks of `AGENTS.md`: no `../` in `SKILL.md`; no new reference file, so the reference and theme naming checks are unchanged.
+- Not verified: see "Not run" in SLM-D54.
 
 ## SLM-P20: Phase 20 - Deck repository grouped by role
 

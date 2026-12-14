@@ -3,7 +3,7 @@ baseline_schema: "3.0"
 pack: "slide-motions"
 document: "hallucination"
 status: "active"
-updated: "2026-12-12"
+updated: "2026-12-14"
 code_ref: "uncommitted"
 ---
 
@@ -63,6 +63,7 @@ code_ref: "uncommitted"
 | SLM-D51 | Audience quiz in a `quiz/` folder of its own under `content/`, ignored as a folder | decided | SLM-D49, SLM-D50 |
 | SLM-D52 | Deck repository grouped by role into root folders: `content/`, `slide/`, `engine/`, `docs/`, `.work/`; one folder per slide | decided | SLM-D14, SLM-D31, SLM-D39, SLM-D41, SLM-D47, SLM-D50, SLM-D51, SLM-Q19, SLM-Q22 |
 | SLM-D53 | Capture engine of the skill: `chrome-headless-shell` first, Chrome and Edge as fallback | decided | SLM-D19, SLM-D26, SLM-Q23 |
+| SLM-D54 | Whole deck exported as one HTML file by `build-single.mjs`, composition in the player's `srcdoc` | decided | SLM-D31, SLM-D47, SLM-D52 |
 | SLM-Q2 | Licence status of a skill derived from the official `slideshow` | open | SLM-D3 |
 | SLM-Q11 | Whether the GitHub `origin` is an allowed publication target under the STYL Git server rule | open | SLM-Q2, SLM-D30 |
 | SLM-Q15 | Ticker reveal for ambient loops in the live-motion reference | open | SLM-D45 |
@@ -443,6 +444,16 @@ code_ref: "uncommitted"
 - Rejected: keeping full Chrome - the user chose the shell [user]. Obscura 0.2.9 - 123 of 124 holds blank, layout audit 0 against 87 findings, cannot be launched by HyperFrames [agent]. Servo 0.9.0 - 6 of 124 holds captured, wrong animation state, no CDP for the audits, and its WebDriver binds `0.0.0.0` with no authentication, which raised a firewall admin prompt [agent].
 - Evidence: the patched scripts copied into the `engine-headless-shell` worktree, run with no `--chrome`, `CHROME_PATH` or `HYPERFRAMES_BROWSER_PATH`: only `chrome-headless-shell` processes started; layout audit 87 align findings (Chrome 87), timing audit `39 slides, {}` (Chrome the same). `HYPERFRAMES_BROWSER_PATH` set at user scope to the 159.0.8154.59 shell; `npx hyperframes browser path` prints it.
 - Not run: `click-walk.mjs` with the new candidate list (it ran on the shell in step 19.2 through `--chrome`); `npm run thumbs` through the variable; macOS and Linux paths of `findShell`.
+
+### SLM-D54: The whole deck exports as one self-contained HTML file through `build-single.mjs`, with the composition inlined into the player's `srcdoc`
+
+- Decision: decided by the user 2026-12-14, who asked for the export workflow in the skill. `slide-motions/scripts/build-single.mjs` (add-on to the single-deck set, header `slide-motions site v4`, no engine version raised) runs `build-pages.mjs` beside it, then inlines `_site/composition/index.html` (CSS, scripts, icons, fonts and images as data URIs) and hands it to `<hyperframes-player>` through `srcdoc`; `hf/player.js` and `hf/slideshow.js` become inline scripts. Output `dist/<repository folder>.html`, `/dist/` in `.gitignore`. Workflow in "Single HTML file export" of `references/site/deck-site.md`.
+- Why: HyperFrames 0.10.17 has no export of one file (`present` only serves, `share` is for rendered video; the upstream `slideshow` skill and its `standalone-harness.md` at v0.10.17 do not mention it) [agent]. The player reads `srcdoc` in its own bundle, so no run-time loader is needed [agent]. Reading the composition from `_site/composition/` makes the file match what the site ships [agent].
+- What breaks if ignored: a person who needs the deck in an e-mail or offline copies `_site/` with its three folders, or opens `slide/index.html` alone, which has no presenter page and loads its CSS, scripts and icons by relative path.
+- Lesson: the first build used string replacements for the inlined code and came out 3.67 MB instead of 5.03 MB while still opening; `String.replace` reads `$&` and `$'` in the replacement as patterns. Function replacers fixed it and are a rule in the workflow.
+- Evidence: run on `cloudmastery` (HyperFrames 0.10.17, 49 slides): 3,852,573 bytes; served alone over http, slide 1 and slide 2 rendered with theme font, background, logo and icons, counter `2 / 49`, 0 console errors; the skill copy (`engine/skill/`, `--out`) produced the same byte count as the project copy.
+- Not run: opened from `file://` (the browser tool blocks it); a repository of several decks (deck folder passed through); every slide viewed; Firefox and Safari; macOS and Linux.
+- Open: the `composition/sfx/*.mp3` requests of the present page have no file in this deck, in the site or in the export; whether to inline sound effects when a deck has them is untried.
 
 ## Open questions
 
