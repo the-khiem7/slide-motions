@@ -18,11 +18,11 @@ code_ref: "uncommitted"
 | `slide-motions/references/` | Own work, one folder per concern, never deeper (SLM-D32) |
 | `slide-motions/references/upstream/resolve.md` | Step 0 in full (client, search locations, mode) |
 | `slide-motions/references/upstream/install.md` | Install routes per client and scope, asked before running |
-| `slide-motions/references/workflow/stages.md` | Step 1: the stage table and which file runs next |
-| `slide-motions/references/storyline/discover.md` | Intake, research, two or three story angles and the gate to pick one |
-| `slide-motions/references/storyline/outline-words.md` | Word outline titled by claims, revision rounds, content file sections, script, verified figures |
-| `slide-motions/references/storyline/outline-visual.md` | Visual and motion outline, motion meanings, low-fidelity storyboard snapshots |
-| `slide-motions/references/storyline/audience-quiz.md` | Multiple-choice audience quiz: when to offer it, sources, format, place out of git, check and export (SLM-D49) |
+| `slide-motions/references/workflow/stages.md` | The stage table as a menu and which file helps next; agreement before a heavy build as a principle; audits as available tools (SLM-D55, SLM-D56) |
+| `slide-motions/references/storyline/discover.md` | Intake as things worth knowing, research, story angles with suggested fields, agreeing the direction as a principle |
+| `slide-motions/references/storyline/outline-words.md` | Word outline with suggested columns and claim titles as a heuristic, revision rounds, a suggested content file shape (a brought file is accepted as it is), the speaker script path, numbers and sources |
+| `slide-motions/references/storyline/outline-visual.md` | Optional design principles, visual and motion outline with suggested columns, motion meanings as one grammar, a skippable low-fidelity storyboard |
+| `slide-motions/references/storyline/audience-quiz.md` | Multiple-choice audience quiz: offered once, source principles, format fixed only by the Kahoot import limits, suggested place kept out of git, check and export (SLM-D49) |
 | `slide-motions/references/deck/repo-layout.md` | Folder layout, generator, toolchain, `.gitignore`, README |
 | `slide-motions/references/deck/live-motion.md` | Stand-in clock playthrough and ambient loops |
 | `slide-motions/references/deck/click-timing.md` | Runtime facts (what each click seeks, the timeline facts), beats that measure the holds, the timing audit and the click walk as available tools (SLM-D43, SLM-D56) |

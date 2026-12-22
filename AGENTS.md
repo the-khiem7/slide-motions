@@ -98,6 +98,7 @@ Run from the repository root and report the result as observed, never as assumed
 - `grep -n '\.\./' slide-motions/SKILL.md` finds nothing.
 - Every `references/<concern>/<file>.md` named in `SKILL.md` exists, and every file under `slide-motions/references/`, in every subfolder, is named in `SKILL.md` (a file nothing names is never read): `find slide-motions/references -name '*.md'` against `grep -o 'references/[a-z-]*/[a-z-]*\.md' slide-motions/SKILL.md`.
 - Every `theme/<name>/*.md` is named in `SKILL.md` and every theme file `SKILL.md` names exists: `find slide-motions/theme -name '*.md'` against `grep -o 'theme/[a-z-]*/[a-zA-Z-]*\.md' slide-motions/SKILL.md`.
+- Every relative path a theme file names (`references/layout/header-title.md`, `references/deck/live-motion.md`, `references/deck/isometric.md`, `references/storyline/outline-visual.md`, and any other found with `git grep -n 'references/' -- slide-motions/theme`) still exists, so a restructure of the general files never breaks a theme link.
 - A change to a theme is tried on a demo deck: copy its `assets/` in, `check --json` clean, `snapshot --at` each slide next to the source slide, `present` opened with no 404 for a theme asset.
 - Every official path named in the "Where to read more" table exists at the paired version: `gh api "repos/heygen-com/hyperframes/contents/<path>?ref=<tag>"`, with `<tag>` from the frontmatter.
 - No en or em dash: `LC_ALL=C grep -n $'\xe2\x80\x93\|\xe2\x80\x94'` over the changed files finds nothing.

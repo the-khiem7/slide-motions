@@ -1,6 +1,6 @@
 # Visual and motion outline, storyboard
 
-Read after the person accepted the word outline (`references/storyline/outline-words.md`): it decides what each slide shows and how it moves, then has the person review a low-fidelity storyboard before the script and the build.
+Read when the person needs a visual and motion outline or a storyboard, usually after the word outline (`references/storyline/outline-words.md`) is agreed: it works out what each slide shows and how it moves, and can have the person review a low-fidelity storyboard before the script and the build. Skip what the person already brought.
 
 ## Design principles (optional)
 
@@ -15,7 +15,7 @@ These are principles, not rules: each stands alone, and the agent decides which 
 
 ## The visual outline
 
-One row per slide, in the content file section "Visual outline".
+One row per slide, in the content file section "Visual outline". The columns are suggested; use the ones that help.
 
 | Column | Holds |
 |---|---|
@@ -35,12 +35,16 @@ One row per slide, in the content file section "Visual outline".
 | Change over time or scale | One figure that morphs from the before state to the after state |
 | A rule or a limit | The broken case shown, then the rule that explains it |
 | Configuration or code | Code with the lines that matter highlighted in turn |
-| A takeaway | A full-bleed statement, nothing else |
+| A takeaway | A full-bleed statement, kept uncluttered |
 | The points of a whole section | A dense summary board is one option (`references/principles/layout.md`) |
+
+The visual types are starting points: pick another when the claim calls for it.
 
 Before hand-building any named visual, search the registry as `SKILL.md` says.
 
 ## Motion carries meaning
+
+Motion is one useful grammar, not a requirement: when motion is used, keeping one meaning per kind of motion lets the audience read it without being told.
 
 | Motion | Means |
 |---|---|
@@ -50,18 +54,17 @@ Before hand-building any named visual, search the registry as `SKILL.md` says.
 | An element is highlighted, others dim | Focus: this is the part being discussed |
 | An element exits | It no longer matters for what follows |
 
-- One idea per fragment. A fragment that reveals two things the presenter names at different moments becomes two fragments.
-- A figure reused on the next slide keeps its colour, size and place, and morphs there instead of entering again, so the audience sees it is the same thing.
-- Ambient motion only where it means something (packets in a flow, a sync turning) and only on slides held long enough to watch it. Text-heavy slides stay still so the audience can read.
+- One idea per fragment keeps the reveal in step with the speech; a fragment that reveals two things the presenter names at different moments can become two fragments.
+- Tip: a figure reused on the next slide can keep its colour, size and place and morph there instead of entering again, so the audience sees it is the same thing.
+- Principle: ambient motion helps where it means something (packets in a flow, a sync turning) and on slides held long enough to watch it; a text-heavy slide that stays still lets the audience read. Skip it where it would only decorate.
 - Entrances and ambient loops that play in the presented deck follow `references/deck/live-motion.md`; a background that moves follows the theme's own guidance.
-- Every slide planned for more than about two minutes of speaking has at least one beat or one ambient motion (`outline-words.md`, speaking time).
-- Gate: the person accepts the visual outline before the storyboard.
+- Principle: the person's agreement on the visual outline before the storyboard avoids building visuals they would change. Follow their say where they have already approved or told you to go on.
 
 ## Storyboard
 
-A low-fidelity build that the person reviews by eye instead of reading the table.
+One way to preview the deck: a low-fidelity build that the person reviews by eye instead of reading the table. Skippable when the person trusts the outline or wants to see the real build.
 
 - Build the deck skeleton in the deck folder (`references/deck/repo-layout.md`) with the generator: every slide with its real background (or the theme's), its title, and grey boxes labelled with the visual they stand for; each fragment as a numbered marker on the box it reveals. No motion, no final visuals.
 - `npx hyperframes snapshot <deck> --at <t>` at each slide's rest frame and each fragment time; give the person the image paths, or one contact sheet when `sharp` is installed.
-- Revise in rounds as for the word outline; a change that alters a claim goes back to the word outline.
-- Gate: the person accepts the storyboard. Then write the script (`### Slide <N> - <title>` sections of the content file), and build the final deck from the same generator, so the storyboard is the first version of the deck, not a throwaway.
+- Revise in rounds as for the word outline; a change that alters a claim can go back to the word outline so the files stay consistent.
+- Principle: agreement on the storyboard before the final build avoids rebuilding finished slides. Then write the script (`## Slide <N> - <title>` sections, see `references/storyline/outline-words.md`, "Speaker script") when the person wants one, and build the final deck from the same generator, so the storyboard is the first version of the deck, not a throwaway.
