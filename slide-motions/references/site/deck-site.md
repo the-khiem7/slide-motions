@@ -81,7 +81,7 @@ Fill `theme` once, at setup, from the `:root` tokens of the deck's `src/deck.css
 ## Homepage
 
 - Homepage mode only: Single deck mode builds none.
-- Each card shows the cover, title, slide count, language and exactly two buttons: "Open deck" (`<topic>/<variant>/`) and "Audience" (`<topic>/<variant>/?mode=audience`). Presenting stays with the slideshow's own Present control or the P key. Do not add a present button, an overlay or other controls to the homepage.
+- Each card shows the cover, title, slide count, language and two buttons by default: "Open deck" (`<topic>/<variant>/`) and "Audience" (`<topic>/<variant>/?mode=audience`). Presenting stays with the slideshow's own Present control or the P key. The engine ships these two buttons; to add more, change `site.json` or the engine copy.
 - A content file without a deck appears as a card marked not built, with no button.
 - Link every deck with its trailing slash and never to `index.html`. The audience tab follows the presenter tab through a `BroadcastChannel` named after `location.pathname`, so two spellings of one deck are two channels and the audience stays on slide 1.
 - The audience follows only inside one browser on one machine. Say so on the page and in the README; another device does not follow.
@@ -138,7 +138,7 @@ Ask first, as labelled questions: it writes a script into the person's repositor
 - Not covered: a deck that fetches a remote font, image or script at run time is not offline, and the file does not change that. Sound effects: the page asks for `composition/sfx/*.mp3`; a deck without an `sfx/` folder has none, in the site and in the file, and the slides stay silent.
 - Speaker notes sit in the page, so anyone who receives the file reads them. State this to the person before they send it.
 
-Verify before handing over:
+Ways to verify before handing over:
 
 - Serve only the `dist/` folder (`node -e` with `http.createServer` answering one file) and open it: every browser tool that blocks `file:` needs this, and it proves no second file is requested. The network list shows only the `sfx/*.mp3` calls above.
 - Console shows no error (the two sandbox warnings about `allow-scripts` and `allow-same-origin` come from the player's own frames).
@@ -172,7 +172,7 @@ Ask first, as labelled questions: it writes a file into the person's repository.
 - Verified: `npm run site` wrote `_site/` and the file parses. Not run: an import and build on Vercel, so the first deploy is the test; if `present` cannot bind a local port in the Vercel build container, the build stops with `present did not start` (not observed).
 - Speaker notes are public on Vercel as on Pages; state this before the first deploy. A Vercel Hobby plan is for non-commercial use (not verified for the person's case); say so.
 
-## Verify before handing over
+## Ways to verify before handing over
 
 Serve `_site/` under `/<repo>/`, as GitHub Pages does, and drive it with `puppeteer-core` (already a dependency of `hyperframes`; the Chrome path comes from `npx hyperframes browser path`). Load with `waitUntil: "domcontentloaded"` and wait about 6 s, as in `references/deck/live-motion.md`.
 

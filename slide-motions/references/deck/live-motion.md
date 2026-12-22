@@ -100,10 +100,10 @@ if (live) setTimeout(function () {
 | Animate only properties no slide timeline touches. Wrap an SVG element that carries a `transform` attribute in a `<g>` and move the `<g>` | Two writers on one property fight | A hold flickers or lands on the wrong value |
 | Use a finite `repeat` such as 9999 | The loops never reach seeking or export, but lint flags `repeat: -1` | `check` reports `gsap_infinite_repeat` |
 | Do not gate the loops on `prefers-reduced-motion` | Windows reports reduced motion whenever "Animation effects" is off, and headless Chrome always reports it | The presenter's deck goes still with no visible cause, and a headless test sees no motion at all |
-| Keep layers that exist only for motion (flow dashes, ping rings, orbiting dots) hidden outside the slideshow: `.amb { display: none } .live .amb { display: inline }` | Stills and contrast checks then see the plain slide | Static dashes and rings clutter snapshots |
+| By convention, keep layers that exist only for motion (flow dashes, ping rings, orbiting dots) hidden outside the slideshow: `.amb { display: none } .live .amb { display: inline }` | Stills and contrast checks then see the plain slide | Static dashes and rings clutter snapshots |
 | Reveal an ambient layer through the slide timeline (fade it in after the line it rides on is drawn), or put it inside a group the timeline already fades | The layer then appears with its slide content, not before it | Dots flow along a line that has not been drawn yet |
 
-Good candidates are motion that carries meaning: packets flowing in the direction of a data flow, a sync loop turning, a radar sweep on a "live demo" slide, a ping on the element that changed. Keep text-heavy slides still so the audience can read.
+Good candidates are motion that carries meaning: packets flowing in the direction of a data flow, a sync loop turning, a radar sweep on a "live demo" slide, a ping on the element that changed. Text-heavy slides are usually better left still so the audience can read; skip this where the motion is the point.
 
 ## Verify
 

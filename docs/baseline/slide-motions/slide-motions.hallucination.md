@@ -468,7 +468,7 @@ code_ref: "uncommitted"
 - Principle or rule? Rule: the runtime facts of `SKILL.md`, which have a technical cause. Principle: the storyline phases, layout and style hints, pacing numbers, repository layout defaults.
 - Rejected: keeping the five mandatory approval gates and the gated storyline of SLM-D33 as the only route - the user chose the optional menu [user].
 - Supersedes: the gating of SLM-D33 (phases and gates mandatory, "do not build from an unaccepted outline"); the files and the discover, word-outline and visual-outline content of SLM-D33 stay. The style and process parts of SLM-D42 and SLM-D43 are superseded by SLM-D56.
-- Not yet done: `SKILL.md`, the references and the scripts still carry the earlier wording; steps 2 to 6 of SLM-P22 change them.
+- Done: steps 2 to 6 of SLM-P22 changed `SKILL.md`, the references and the scripts (2026-12-22, evidence in the roadmap).
 
 ### SLM-D56: Layout and timing style parts become principles; audits advisory except the failing set; `keynote-summary.md` removed
 
@@ -478,7 +478,7 @@ code_ref: "uncommitted"
 - Principle or rule? Rule: the failing set above. Principle: everything else named in this entry.
 - Rejected: keeping every audit failing and the keynote board as a fixed template (8 to 11 tiles) - the user chose advisory audits and one optional paragraph [user].
 - Supersedes: the style and process parts of SLM-D42 (the four layout rules as every-deck rules, the keynote board) and SLM-D43 (the audit cadence, the click walk at every phase end, the orchestrator re-run).
-- Not yet done: the files, scripts and `SKILL.md` lines still read as before; steps 2 to 6 of SLM-P22 change them.
+- Done: steps 2 to 6 of SLM-P22 changed the files, scripts and `SKILL.md` lines (2026-12-22, evidence in the roadmap).
 
 ### SLM-D57: A chosen theme keeps its own rules; FCAJ slate, QR placement and isometric placement stay FCAJ rules
 
