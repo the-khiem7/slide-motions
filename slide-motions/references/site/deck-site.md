@@ -1,6 +1,6 @@
 # Deck site and thumbnails
 
-Read when a deck is built and the person wants its cover in the README, a homepage listing every deck, or the decks online on GitHub Pages. It assumes the layout of `references/deck/repo-layout.md`.
+Read when a deck is built and the person wants its cover in the README, a homepage listing every deck, or the decks online on GitHub Pages. It assumes the layout of `references/deck/repo-layout.md`. For a public repository whose README shows the slides as WebP screenshots, an optional extra, see `references/site/public-repo-readme.md`.
 
 ## Pick the mode first
 

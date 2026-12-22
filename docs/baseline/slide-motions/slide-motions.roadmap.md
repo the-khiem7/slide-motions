@@ -189,6 +189,11 @@ Phase 7 (SLM-P7, GitHub Pages deploy pilot), in `C:\.repos\Personal\S4`:
 - Evidence: results in SLM-D52, run on a clone; checks of `AGENTS.md`: no `../` in `SKILL.md`; every reference and theme file named in `SKILL.md` and every named file present; no en or em dash in the changed files; description line 1021 characters; `node --check` on the four engine scripts.
 - Not verified: the homepage set in a repository of several decks; the workflows on GitHub. SLM-P19 compares capture engines on `cloudmastery` worktrees cut before this layout: its scripts sit in `scripts/`, not `engine/skill/`.
 
+## SLM-P23: Phase 23 - README with screenshots for a public deck repository
+
+- Scope: SLM-D58. Added eferences/site/public-repo-readme.md, one row in the SKILL.md reading table, a pointer in deck-site.md and in the Publish row of stages.md.
+- Evidence: recipe tried on a temp copy of a 52-slide deck (52 PNG 8.3 MB in about 86 s, 52 WebP 2.5 MB in about 9 s, hyperframes 0.10.58), copy deleted; the deck repository was not changed. Not run: extra holds, the README preview, a Vercel deploy.
+
 ## SLM-P19: Phase 19 - Lighter capture engine evaluation
 
 - Goal: find a browser engine lighter in RAM than full Chrome that still captures pixels, so `hyperframes snapshot`, `npm run thumbs` and the audits (`layout-audit.mjs`, `timing-audit.mjs`, `click-walk.mjs`) keep working; asked by the user 2026-12-12 after the workstation ran low on memory. Lightpanda is out: it has no rendering pipeline, so it cannot screenshot.

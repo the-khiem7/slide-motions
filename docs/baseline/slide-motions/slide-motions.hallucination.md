@@ -67,6 +67,7 @@ code_ref: "uncommitted"
 | SLM-D55 | Deck guidance is independent optional principles; only technical invariants are hard; storyline phases become a menu | decided | SLM-D33, SLM-D56, SLM-D57 |
 | SLM-D56 | Layout and timing style parts become principles; audits advisory except timing `midair`, `cut`, `stale` and the Kahoot import limits; `keynote-summary.md` removed | decided | SLM-D42, SLM-D43, SLM-D55 |
 | SLM-D57 | A chosen theme keeps its own rules: FCAJ slate, QR placement and isometric placement stay FCAJ rules | decided | SLM-D34, SLM-D55, SLM-D56 |
+| SLM-D58 | Public deck repository README with WebP screenshots as an optional principle set in eferences/site/public-repo-readme.md | decided | SLM-D55, SLM-D31, SLM-D47 |
 | SLM-Q2 | Licence status of a skill derived from the official `slideshow` | open | SLM-D3 |
 | SLM-Q11 | Whether the GitHub `origin` is an allowed publication target under the STYL Git server rule | open | SLM-Q2, SLM-D30 |
 | SLM-Q15 | Ticker reveal for ambient loops in the live-motion reference | open | SLM-D45 |
@@ -487,6 +488,15 @@ code_ref: "uncommitted"
 - What breaks if ignored: a general principle rewrites a brand template the person chose, or the theme's rules leak into decks that did not ask for it.
 - Principle or rule? Rule within the chosen theme; optional everywhere else.
 - Rejected: softening the FCAJ `slate`, QR and isometric placement numbers to "worked on the benchmark deck" - the user chose to keep them as FCAJ rules [user].
+
+### SLM-D58: Public deck repository README with WebP screenshots as an optional principle
+
+- Decision: `references/site/public-repo-readme.md` holds an optional principle set and recipe for a README of a public deck repository that shows the slides as WebP screenshots in `docs/screens/` (the last hold of each slide, extra holds only when a hold changes the whole screen), a short grid or `<details>`, no speaker script, quiz, `.work/` or personal path in README or image names, and a pointer to the Vercel section of `deck-site.md` instead of a copy. It is reached by one row of the `SKILL.md` reading table and one pointer each from `deck-site.md` and `stages.md`. Decided by the user (Kai), 2026-12-22 (request 5 of the restructure run).
+- Why: a visitor to a public repository judges a deck from images before installing anything, and a deck already did this by hand (`docs/screens/sNN.webp`, 52 files, 2.5 MB) [user]; the site concern owns publishing, so the file sits in `references/site/` [agent].
+- What breaks if ignored: nothing; it is optional, a repository with a plain README is fine.
+- Principle or rule? Principle: optional, applied selectively; numbers appear only as "worked on one deck".
+- Tried: snapshot-and-convert recipe on a copy of a 52-slide deck in the OS temp folder, the deck repository untouched: `npx hyperframes snapshot <copy> --at <52 last holds> --no-end --out <dir>` gave 52 PNG (8.3 MB) in about 86 s on hyperframes 0.10.58; Pillow via `uvx --with pillow python` gave 52 WebP at 1280 px, quality 80 (2.5 MB, 72 KB at most) in about 9 s; extra holds, the README preview and a Vercel deploy were not run. The temp copy was deleted.
+- Rejected: a script in `scripts/` that shoots and converts - the recipe uses existing tools and a README grid is the person's to write; a rule that every public deck repository carries screenshots - the user asked for an optional step [user].
 
 ### SLM-Q2: Licence status of a skill derived from the official `slideshow`
 
