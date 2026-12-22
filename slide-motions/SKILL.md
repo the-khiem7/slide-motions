@@ -86,7 +86,7 @@ Paths are inside the official skill folders found in Step 0.
 | Sound effects for a standalone deck | `media-use` `references/resolve.md` |
 | Inside a HyperFrames plugin | `hyperframes` `references/plugin-installation.md` |
 | Motion that plays in the presented deck | `references/deck/live-motion.md` (this skill) |
-| What each click does, beats that set the holds, the timing audit and the click walk | `references/deck/click-timing.md` and `scripts/timing-audit.mjs`, `scripts/click-walk.mjs` (this skill) |
+| What each click does, the timeline facts, beats that set the holds, the timing audit and the click walk | `references/deck/click-timing.md` and `scripts/timing-audit.mjs`, `scripts/click-walk.mjs` (this skill) |
 | Isometric scenes and camera zoom into a part of a diagram | `references/deck/isometric.md` and the kit `scripts/iso-kit.mjs` (this skill) |
 | Stage of the work and which file runs next | `references/workflow/stages.md` (this skill) |
 | Intake, research, story angles | `references/storyline/discover.md` (this skill) |
@@ -96,7 +96,8 @@ Paths are inside the official skill folders found in Step 0.
 | Folder layout, generator, toolchain, `.gitignore`, README | `references/deck/repo-layout.md` (this skill) |
 | Optional: header, body and footer placement by content density, title wrapping | `references/layout/header-title.md` (this skill) |
 | Optional: layout and alignment check, `scripts/layout-audit.mjs`, an advisory tool | `references/layout/alignment-check.md` (this skill) |
-| Optional: a section recap or summary slide as a keynote board | `references/layout/keynote-summary.md` (this skill) |
+| Optional principles: layout (position follows content, titles, a recap board, the audit) | `references/principles/layout.md` (this skill) |
+| Optional principles: click pacing (click length, first hold, exits) | `references/principles/pacing.md` (this skill) |
 | Neutral look principles, optional | `theme/neutral/THEME.md` (this skill) |
 | FCAJ theme, only when named: backgrounds, header, footer, background motion | `theme/fcaj/THEME.md` (this skill) |
 | FCAJ closing slide with LinkedIn and GitHub QR codes | `theme/fcaj/closing-qr.md` (this skill) |
@@ -108,7 +109,7 @@ Paths are inside the official skill folders found in Step 0.
 
 The official skills describe video work too (render, captions, film types). A deck uses only the contract, the CLI loop and the registry; skip the rest.
 
-Layout help is optional and each row is independent: the three rows marked optional above (header and title placement, the alignment check, the section summary board) are options to weigh, not steps every deck takes.
+Layout and pacing help is optional and each row is independent: the rows marked optional above (header and title placement, the alignment check, the principle sets) are options to weigh, not steps every deck takes.
 
 ## Porting an existing page
 

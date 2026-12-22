@@ -1,6 +1,6 @@
 # Isometric scenes with a camera zoom
 
-Read this when a slide shows a system as a 3D-looking scene (platforms, bridges, upright icons) that the camera zooms into, one focus per beat. The method comes from a deck of technical diagrams where one isometric world per part let the camera carry the hand-off from slide to slide; flat diagrams beside one isometric slide read as two styles.
+Read this when a slide shows a system as a 3D-looking scene (platforms, bridges, upright icons) that the camera zooms into, one focus per beat. The method comes from a deck of technical diagrams where one isometric world per part let the camera carry the hand-off from slide to slide. In that deck flat diagrams beside one isometric slide read as two styles, so it kept to isometric throughout; a deck may mix them.
 
 ## Projection
 
@@ -37,11 +37,11 @@ The skill ships the kit as `scripts/iso-kit.mjs`: pure functions that return SVG
 | `svg(prefix, w, h, inner)` | Wraps the scene in the slide's `<svg>` |
 | `shade(hex, f)` / `mix(a, b, t)` | Darken a colour by a factor / blend two colours; side faces derive from the top colour this way |
 
-Keep brand values out of the generators: one `theme()` call with the theme's object, then per-object colours only where the subject needs them (the AWS group colours on boundary edges). Why: a kit with one deck's palette hardcoded was not shippable, and colours scattered through generators drift between slides.
+It helps to keep brand values out of the generators: one `theme()` call with the theme's object, then per-object colours only where the subject needs them (the AWS group colours on boundary edges). Why: a kit with one deck's palette hardcoded was not shippable, and colours scattered through generators drift between slides.
 
 ## Generator pattern
 
-Each isometric slide is made by a generator in its slide folder (`src/NN/`), which writes the scene markup and the timeline body beside itself; the generated files carry a header saying to edit the generator. Geometry that two slides share goes in a world module (in `src/`, outside the slide folders) that both generators import: the platforms, the view, the camera framings. Why: when the next slide starts from the previous slide's final camera and draws the same objects at the same world coordinates, the figure keeps its place across the cut, so the camera appears to carry on. Edit the numbers in the world module, rerun the generators, never edit the generated files.
+Each isometric slide is made by a generator in its slide folder (`src/NN/`), which writes the scene markup and the timeline body beside itself; the generated files carry a header saying to edit the generator. Geometry that two slides share goes in a world module (in `src/`, outside the slide folders) that both generators import: the platforms, the view, the camera framings. Why: when the next slide starts from the previous slide's final camera and draws the same objects at the same world coordinates, the figure keeps its place across the cut, so the camera appears to carry on. Change the numbers in the world module and rerun the generators; an edit made to a generated file is lost at the next run.
 
 A world module can also hold helpers the kit lacks: a `fit()` that sets `view` so a list of world points fills a box, a bridge at any angle (built from `prism` over an oriented rectangle), a ring of points, a round platform, a screen offset `off(a, b)` between two world points for a packet tween.
 
@@ -77,8 +77,8 @@ Motion that carries meaning while a slide is held (a packet that keeps crossing 
 |---|---|---|
 | The move to a new focus is the first motion of the next beat, not the tail of the previous one | A hold is where a beat's last tween ends; a move at the tail of beat N would land after hold N and show the audience a half-moved camera | The hold shows the scene mid-zoom |
 | Each hold shows its focus complete: everything the beat introduced has landed and the camera is at rest | The presenter talks over the hold | Labels still entering while the presenter speaks |
-| Elements the new focus does not need fade out in the same beat as the move (`opacity` to 0 or to 0.12 for a platform) | Labels of the wide shot are the wrong size and position after the zoom | Wide-shot labels crowd the close-up |
-| A slide that starts on a camera hand-off tweens the camera at 0.2 s of beat 1 from the previous slide's framing | The previous slide's last frame is the first frame of this one | A visible jump between slides |
+| Tip: elements the new focus does not need can fade out in the same beat as the move (for example `opacity` to 0, or to 0.12 for a platform) | Labels of the wide shot are the wrong size and position after the zoom | Wide-shot labels crowd the close-up |
+| Tip: a slide that starts on a camera hand-off can tween the camera from the previous slide's framing early in beat 1 (0.2 s on the benchmark deck) | The previous slide's last frame is the first frame of this one | A visible jump between slides |
 
 ## Pitfalls
 
@@ -90,10 +90,10 @@ Motion that carries meaning while a slide is held (a packet that keeps crossing 
 | Start a packet with `tl.set(id, { x: 0, y: 0, opacity: 0 }, 0)`, then move it by `off(a, b)` | A packet is placed at its first world point and GSAP moves it by screen offsets | Packets start at the wrong place or show before the beat |
 | Use `bridge()` only for axis-aligned runs; for any other angle build a deck with `prism` over an oriented rectangle | The kit throws on a diagonal because it draws the sides exactly | Generator error, or a skewed deck |
 | Keep a prism's ground polygon convex and wound x+ then y+ | The visible-face test uses the edge normal of that winding | Missing or wrong side faces |
-| Place two things on one screen row by choosing world points on the same line `x + y = const` | Screen y depends on `x + y`; a bridge between points on that line is horizontal | A "straight" link tilts on screen |
-| Set text at 40 px or more and keep labels flat, with the halo | Labels are audience text; the halo keeps them readable over a slab edge | Unreadable labels over a slab |
+| Tip: to place two things on one screen row, choose world points on the same line `x + y = const` | Screen y depends on `x + y`; a bridge between points on that line is horizontal | A "straight" link tilts on screen |
+| Tip: keep labels flat, with the halo, at a size the back of the room can read (40 px or more worked on the benchmark deck) | Labels are audience text; the halo keeps them readable over a slab edge | Unreadable labels over a slab |
 | Give every `label()` with an icon an `anchor` and check it in a snapshot | The icon position uses a rough text width estimate (0.56 em per character, 0.6 mono) | An icon overlapping or far from its text |
 | Give every id a slide prefix (`s08-pk`) and every CSS selector the same prefix | A deck merges all slides in one document | A selector or gradient id of one slide hits another |
 | Name each layer that enters separately (`cloud`, `vpc`, `cidr`) and key them in a groups object | Each slide places the same objects in its own order | A reordered beat means a rewrite of the markup |
-| Keep a still `snapshot` at each hold and run the layout audit on it | A zoomed scene can run under the header or into the footer | A scene bleeding into the footer band |
+| Tip: take a still `snapshot` at each hold, and the layout audit can run on it | A zoomed scene can run under the header or into the footer | A scene bleeding into the footer band |
 | Draw the scene in an svg sized to the body box and leave the title area free | The header and the footer sit around the body box, wherever the slide's density places them (`references/layout/header-title.md`) | A scene hidden under the header |
