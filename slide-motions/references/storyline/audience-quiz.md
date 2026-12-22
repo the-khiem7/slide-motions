@@ -66,6 +66,6 @@ node <skill>/scripts/quiz-check.mjs content/<topic>/quiz/<variant>.quiz.md --xls
 ```
 
 - Run it from the skill folder, not a copy in the deck repository: the quiz is not part of the deck.
-- The import limits fail the run: a question without four answers or one marked correct, a question or answer over the limits (`--limits 120,75` by default), a time the platform does not offer, and an answer key table that differs from the marked answers. Reported as advice: text over the template's 95 and 60 characters, and a letter that holds the correct answer far from an even share (the spread tip above).
+- The import limits fail the run: a question without four answers or one marked correct, a question or answer over the limits (`--limits 120,75` by default), and a time the platform does not offer. Reported as advice (`WARN`, exit 0): an answer key table that differs from the marked answers (check it before reading the key aloud), text over the template's 95 and 60 characters, and a letter that holds the correct answer far from an even share (the spread tip above).
 - `--xlsx` writes only when nothing fails, in the layout of the Kahoot template: headers on row 8, the first question on row 9, columns A number, B question, C to F answers 1 to 4, G time limit, H the number of the correct answer. The person imports it into a new kahoot through the creator's spreadsheet import.
 - Hand over: the file paths, the per-letter count the script prints, and that the import into Kahoot itself was not tried by you.

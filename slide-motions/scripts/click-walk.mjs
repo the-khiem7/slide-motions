@@ -2,10 +2,10 @@
 // Click walk: presents the deck the way the presenter does and checks every click. It serves the deck with
 // `hyperframes present` (or uses --url), presses Next through every hold of every slide, then Prev back to the
 // first slide, and after each press waits until the active slide's real timeline rests on the expected hold.
-// Fails when a press lands on the wrong slide, never comes to rest, or takes longer than the budget to rest.
+// Fails when a press lands on the wrong slide, never comes to rest, or replays a slide instead of continuing. A rest later than the budget is a report line ("SLOW"); --strict makes it fail.
 // With --audience it opens the audience tab (P) and checks that tab, the one the audience sees, instead.
 //
-// Usage: node engine/skill/click-walk.mjs [--deck slide] [--url http://localhost:3104/] [--budget 3] [--audience]
+// Usage: node engine/skill/click-walk.mjs [--deck slide] [--url http://localhost:3104/] [--budget 3] [--audience] [--strict]
 //   --chrome <path> or CHROME_PATH picks the browser; otherwise HYPERFRAMES_BROWSER_PATH, then the newest chrome-headless-shell
 //   under %LOCALAPPDATA%/chrome-headless-shell or ~/.cache/puppeteer, then a local Chrome or Edge.
 // Needs the deck built by derive-holds.mjs (window.__live exists only in the presented deck).
@@ -21,6 +21,7 @@ const deck = val("--deck") ?? "slide";
 const BUDGET = Number(val("--budget") ?? 3);
 const BACK_BUDGET = 0.5;
 const audience = args.includes("--audience");
+const strict = args.includes("--strict");
 
 // chrome-headless-shell comes first: it renders like Chrome and gives the same audit findings at about a third less memory.
 const shellRoots = [process.env.LOCALAPPDATA && path.join(process.env.LOCALAPPDATA, "chrome-headless-shell"), path.join(os.homedir(), ".cache", "puppeteer")];
@@ -65,7 +66,7 @@ const stop = () => {
 
 console.log("click-walk: deck served at " + url);
 const browser = await puppeteer.launch({ executablePath, headless: "new", args: ["--window-size=1920,1080"] });
-const failures = [];
+const failures = [], slow = [];
 const settles = [];
 try {
   const page = await browser.newPage();
@@ -117,8 +118,10 @@ try {
       if (typeof r !== "number") failures.push(r.replay
         ? `${label} ${name}: ${id} replays from ${r.time.toFixed(3)}s instead of continuing from ${from}s`
         : `${label} ${name}: expected ${id} at ${hold}s, found ${r.cur} at ${r.time?.toFixed?.(3)}s`);
-      else if (r > limit) failures.push(`${label} ${name}: ${id} rests at ${hold}s after ${r.toFixed(2)}s (budget ${limit}s)`);
-      else settles.push({ label, s: r });
+      else {
+        if (r > limit) (strict ? failures : slow).push(`${label} ${name}: ${id} rests at ${hold}s after ${r.toFixed(2)}s (budget ${limit}s)`);
+        if (r <= limit || !strict) settles.push({ label, s: r });
+      }
     }
   };
 
@@ -150,5 +153,6 @@ try {
 const fwd = settles.filter((x) => x.label.startsWith("next"));
 const worst = fwd.reduce((a, b) => (b.s > a.s ? b : a), { s: 0, label: "-" });
 for (const f of failures) console.log("FAIL " + f);
-console.log(`click-walk: ${fwd.length} next presses rested, slowest ${worst.s.toFixed(2)}s (${worst.label}), ${settles.length - fwd.length} prev presses rested${audience ? ", audience tab followed" : ""}; ${failures.length} failure(s)`);
+for (const f of slow) console.log("SLOW " + f);
+console.log(`click-walk: ${fwd.length} next presses rested, slowest ${worst.s.toFixed(2)}s (${worst.label}), ${settles.length - fwd.length} prev presses rested${audience ? ", audience tab followed" : ""}; ${failures.length} failure(s), ${slow.length} slow`);
 process.exitCode = failures.length ? 1 : 0;

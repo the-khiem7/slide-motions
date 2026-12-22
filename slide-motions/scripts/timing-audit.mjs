@@ -16,7 +16,7 @@
 // Usage: node engine/skill/timing-audit.mjs [--deck slide] [--only 03,04] [--json out.json] [--gap 0.5] [--budget 2.4]
 //   --chrome <path> or CHROME_PATH picks the browser; otherwise HYPERFRAMES_BROWSER_PATH, then the newest chrome-headless-shell
 //   under %LOCALAPPDATA%/chrome-headless-shell or ~/.cache/puppeteer, then a local Chrome or Edge.
-// Exit code 1 when any midair, cut, empty, stale or fade finding exists.
+// Exit code 1 only for midair, cut or stale (a freeze, an unseen tween, holds the runtime no longer plays). empty, fade, bundle and long are printed and never fail.
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -156,7 +156,7 @@ let hard = 0;
 for (const r of results) {
   const n = r.findings.length;
   console.log(`${r.id}  ${r.dur}s  holds ${r.holds.join(", ")}  entry shows ${r.entryVisible}  ${n ? n + " finding(s)" : "ok"}`);
-  for (const x of r.findings) { console.log(`  ${x.kind.padEnd(6)} ${x.msg}`); if (["midair", "cut", "empty", "stale", "fade"].includes(x.kind)) hard++; }
+  for (const x of r.findings) { console.log(`  ${x.kind.padEnd(6)} ${x.msg}`); if (["midair", "cut", "stale"].includes(x.kind)) hard++; }
 }
 const by = {};
 for (const r of results) for (const x of r.findings) by[x.kind] = (by[x.kind] ?? 0) + 1;

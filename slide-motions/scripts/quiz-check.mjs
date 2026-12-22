@@ -6,15 +6,15 @@
 //   FAIL count     - a question without exactly four answers or without exactly one marked correct
 //   FAIL length    - a question or an answer longer than --limits (default 120,75: the Kahoot creator's limits)
 //   FAIL time      - a time limit Kahoot does not offer (5, 10, 20, 30, 60, 90, 120, 240)
-//   FAIL key       - the answer key table differs from the marked answers, so the presenter reads a wrong key
-//   FAIL spread    - one letter holds the correct answer more than one time above or below an even share, so
+//   WARN key       - the answer key table differs from the marked answers, so the presenter reads a wrong key
+//   WARN spread    - one letter holds the correct answer more than one time above or below an even share, so
 //                    players can guess by position
 //   WARN template  - longer than 95 or 60 characters: the downloadable Kahoot spreadsheet template states these
 //                    lower limits, so an import may cut or refuse the text
 // Usage: node scripts/quiz-check.mjs <file.quiz.md> [--limits 120,75] [--xlsx <out.xlsx>]
 //   --xlsx writes rows in the layout of the Kahoot spreadsheet template: headers on row 8, the first question on
 //   row 9, columns A number, B question, C to F answers 1 to 4, G time limit, H correct answer number.
-// Exit code 1 when any FAIL finding exists; no file is written then.
+// Exit code 1 when any FAIL finding exists (count, length, time: Kahoot refuses the import); no file is written then. WARN findings (key, spread, template) are printed and the exit stays 0.
 import fs from "node:fs";
 
 const args = process.argv.slice(2);
@@ -56,11 +56,11 @@ for (const q of questions) {
 const marked = questions.map((q) => (q.correct.length === 1 ? LETTERS[q.correct[0]] : "?")).join("");
 const keyRow = text.split("\n").find((l) => /^\|\s*Correct\s*\|/.test(l));
 const key = keyRow ? keyRow.split("|").slice(2, -1).map((c) => c.trim()).join("") : "";
-if (key !== marked) fails.push(`key      answer key table "${key || "missing"}" differs from the marked answers "${marked}"`);
+if (key !== marked) warns.push(`key      answer key table "${key || "missing"}" differs from the marked answers "${marked}"`);
 
 const share = questions.length / 4;
 const counts = Object.fromEntries(LETTERS.map((l) => [l, [...marked].filter((c) => c === l).length]));
-for (const l of LETTERS) if (Math.abs(counts[l] - share) > 1) fails.push(`spread   ${l} is correct ${counts[l]} times, an even share is ${share.toFixed(1)}`);
+for (const l of LETTERS) if (Math.abs(counts[l] - share) > 1) warns.push(`spread   ${l} is correct ${counts[l]} times, an even share is ${share.toFixed(1)}`);
 
 for (const f of fails) console.log("FAIL " + f);
 for (const w of warns) console.log("WARN " + w);

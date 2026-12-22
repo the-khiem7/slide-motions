@@ -8,6 +8,8 @@
 //   align-x    - two stacked elements whose centres almost line up (off by 5 to 40 px): meant to be centred
 //   align-y    - two side-by-side elements whose middles almost line up (off by 5 to 24 px)
 // The alignment checks are heuristics: every finding is a place to look at in the snapshot, not a verdict.
+// Advisory: the exit code is 0. title, head-gap and foot read the FCAJ theme classes (fcaj-title, fcaj-body, fcaj-head,
+// fcaj-foot, a 983 px footer line); a deck with none of those classes gets one notice line and only align-x and align-y run.
 //
 // Usage (the deck must be served, e.g. npm run present on port 3104):
 //   node engine/skill/layout-audit.mjs [--only 03,04] [--url http://localhost:3104/composition/index.html] [--json out.json]
@@ -69,12 +71,14 @@ const slides = await page.evaluate(() => {
   });
 });
 
+// Without a single fcaj-* class the title, head-gap and foot checks have nothing to measure against.
+const themed = await page.evaluate(() => !!document.querySelector('[class*="fcaj-"]'));
 const results = [];
 for (const s of slides) {
   if (only && !only.includes(s.id)) continue;
   await page.evaluate((t) => window.__player.seek(t), s.at);
   await new Promise((r) => setTimeout(r, 250));
-  const found = await page.evaluate((id) => {
+  const found = await page.evaluate((id, themed) => {
     const out = [];
     const slide = document.getElementById(id);
     const opacityOf = (el) => { let o = 1; for (let e = el; e && e !== slide.parentElement; e = e.parentElement) { const cs = getComputedStyle(e); if (cs.display === "none" || cs.visibility === "hidden") return 0; o *= +cs.opacity; } return o; };
@@ -131,7 +135,7 @@ for (const s of slides) {
         (cs.backgroundColor !== "rgba(0, 0, 0, 0)" && cs.backgroundColor !== "transparent") || cs.backgroundImage !== "none";
     };
     const painted = rects.filter((x) => paints(x.e));
-    if (painted.length) {
+    if (painted.length && themed) {
       const top = Math.min(...painted.map((x) => x.r.top));
       const bottom = Math.max(...painted.map((x) => x.r.bottom));
       if (titleBottom !== null) {
@@ -179,10 +183,11 @@ for (const s of slides) {
       }
     }
     return out;
-  }, s.id);
+  }, s.id, themed);
   results.push({ slide: s.id, at: s.at, findings: found.map(([kind, text]) => ({ kind, text })) });
   for (const [kind, text] of found) console.log(`${s.id} @${s.at}s ${kind.padEnd(8)} ${text}`);
   if (!found.length) console.log(`${s.id} @${s.at}s ok`);
 }
+if (!themed) console.log("layout-audit: no theme classes matched; title, head-gap and foot checks skipped (align-x and align-y ran)");
 if (jsonOut) fs.writeFileSync(jsonOut, JSON.stringify(results, null, 2));
 await browser.close();
