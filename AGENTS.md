@@ -46,7 +46,7 @@ A new concern gets a new folder and a row here in the same change.
 
 ### Theme layout
 
-A brand template lives in `slide-motions/theme/<template-name>/`, kebab-case, one folder per template, and is applied only when the person names it. Exception: `theme/neutral/` is the default recommendation of the visual outline for professional topics, still chosen by the person from sample slides. It holds principles only, never a fixed palette, font or spacing: the agent designs each neutral look. Why: a theme applied by default would put one event's brand on every deck, and a theme mixed into `references/` would be read as a method every deck must follow.
+A brand template lives in `slide-motions/theme/<template-name>/`, kebab-case, one folder per template, and is applied only when the person names it. Exception: `theme/neutral/` holds optional principles only, never a fixed palette, font or spacing, and is one option to weigh for professional topics, not a default. Why: a theme applied by default would put one event's brand on every deck, and a theme mixed into `references/` would be read as a method every deck must follow.
 
 | Path | Holds |
 |---|---|

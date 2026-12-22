@@ -2,27 +2,16 @@
 
 Read after the person accepted the word outline (`references/storyline/outline-words.md`): it decides what each slide shows and how it moves, then has the person review a low-fidelity storyboard before the script and the build.
 
-## Look
+## Design principles (optional)
 
-Before the slide rows, propose the deck's look and let the person choose from sample slides, never from a description alone.
+These are principles, not rules: each stands alone, and the agent decides which apply to this deck, adapts them or leaves them out. They never gate the outline or the storyboard. 3D, isometric and other mechanism visuals are unaffected.
 
-- A look is a background, a palette, a type family and the shape of titles and containers. `neutral` is a constraint, not a template: it means professional and corporate-safe, with no niche conventions (journal plates, figure numbering, paper textures, decorative frames), restrained colour and plain titles. The agent designs each neutral look itself from the principles in `theme/neutral/THEME.md`. Without this a fixed neutral spec makes every deck look alike.
-- For a topic that is professional, corporate, for technical colleagues or for customers, a neutral option is always shown, offered first and recommended first. Without this rule a deck gets a niche look (the editorial "journal plate" with paper, `Fig. N` frames and captions was rejected for a post-quantum TLS deck as too niche) that the audience reads as a style, not as the content.
-- Neutral options differ in design from deck to deck, and two neutral options in the same proposal differ from each other (palette, type, layout rhythm). Do not reuse an earlier deck's palette, font or spacing as a template.
-- Neutral applies to the surrounding style only. 3D, isometric and other mechanism visualisations stay as planned and are not toned down.
-- A distinctive or editorial look (journal plate, poster, hand-drawn and similar) may be recommended only when the person asked for it. Otherwise it may appear as an option, never as the recommendation.
-- The proposal always shows at least one `neutral` option, and each look carries one line on what it costs the audience, for example "neutral: professional, expected in any room, less personality" and "journal plate: niche, reads as a publication, slower to scan".
-- Compare visually: build one sample slide per look from the same real slide (a title, a table or chart, a diagram), `snapshot` each, and show the images side by side. Choose nothing before the person has seen them. A theme the person names (FCAJ) replaces this step.
-- Record the chosen look in the content file section "Visual outline", above the slide rows. Gate: the person accepts the look with the visual outline.
-
-## Layout system and wayfinding
-
-Define these in the visual outline, with the look, before the slide rows. They apply with any look, neutral included, and leave 3D, isometric and other mechanism visuals as they are.
-
-- **A layout system, not one frame.** Define a small set of different layouts for the deck, drawn from: section opener, illustration plus text, full-bleed illustration with overlay captions, two-column comparison, timeline, annotated diagram, definition card, table, keynote board. Map every slide to one, with the reason in the Layout column. One frame for every slide (title, subtitle, one centred box holding the illustration) is a defect: without variety the deck is monotonous and the audience cannot tell one slide from the next.
-- **Wayfinding.** Every slide shows its section (a small section marker or breadcrumb) and its slide number. A section opener differs in rank from a content slide (larger, its own layout), so the audience always knows the section, the topic and what the slide says.
-- **Self-explanatory slides.** Every slide carries a short content text: the key point, and a brief caption or annotation for each illustration, so it can be understood without the presenter. An illustration-only slide is allowed only when the owner asked for it. The annotation is plain text beside or on the illustration, not a figure number or a framed plate.
-- **Academic content in varied forms.** Do not show every academic list as the same table. Choose among grouped tables, bars or charts, matrices, definition cards, comparison axes and annotated lists, and give a one-line reason per choice in the Layout column.
+- **Looks can be compared on sample slides.** Seeing the same real slide in two or three looks is easier to judge than a description. It helps when the person is unsure of the style; it is unnecessary when a theme is named or the look is already settled.
+- **A neutral look suits professional audiences.** For corporate, customer or technical-colleague topics, a plain look keeps attention on the content, and `theme/neutral/THEME.md` describes what that can mean. It is one option to weigh next to others, not a default. A distinctive look can be right when the person wants it or the audience expects it; it costs reach with a general audience.
+- **Layout variety helps against monotony.** A deck where every slide reuses one frame is hard to tell apart and to follow. A few different layouts (an opener, illustration with text, full-bleed illustration, comparison, timeline, annotated diagram, definition card, table, keynote board) can fit the content slide by slide. A repeated frame is fine where the content really repeats.
+- **Wayfinding helps the audience keep their place.** A small section marker, a slide number or a larger section opener tells the audience where they are. It helps most in long decks with several sections and little in a short one.
+- **Words help a slide stand without the presenter.** Ask whether the audience can understand this slide; where they cannot, add the key point or a short annotation. A mostly visual slide is fine when the picture carries the point.
+- **Varied forms help academic content.** A list of concepts or results can be a grouped table, bars or a chart, a matrix, definition cards, comparison axes or an annotated list. A table is right when the content is a table.
 
 ## The visual outline
 
@@ -31,7 +20,6 @@ One row per slide, in the content file section "Visual outline".
 | Column | Holds |
 |---|---|
 | Slide | Number, as in the word outline |
-| Layout | The layout from the deck's layout system (section "Layout system and wayfinding") and the reason in a few words |
 | Visual | The type (table below) and what it concretely shows: which boxes, which numbers, which arrow |
 | Metaphor | Where the talk's metaphor appears on this slide, or none |
 | Beats | One line per fragment: what moves, and the sentence of the script it lands on |
@@ -67,7 +55,6 @@ Before hand-building any named visual, search the registry as `SKILL.md` says.
 - Ambient motion only where it means something (packets in a flow, a sync turning) and only on slides held long enough to watch it. Text-heavy slides stay still so the audience can read.
 - Entrances and ambient loops that play in the presented deck follow `references/deck/live-motion.md`; a background that moves follows the theme's own guidance.
 - Every slide planned for more than about two minutes of speaking has at least one beat or one ambient motion (`outline-words.md`, speaking time).
-- Check before the gate: no two consecutive slides share a layout without a reason, every slide has a section marker, a number and a content text, and the storyboard shows the layouts.
 - Gate: the person accepts the visual outline before the storyboard.
 
 ## Storyboard
