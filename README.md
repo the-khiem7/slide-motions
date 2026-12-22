@@ -29,20 +29,25 @@ Everything the HyperFrames slideshow gives you comes along:
 
 And it runs the project around the deck:
 
-- from a one-line idea: two or three story angles to pick from, a word outline titled by claims and a visual and motion outline revised in rounds until you accept them, a storyboard to review by eye, then the script and sourced figures, all before the final build
-- one folder per content file, so a second version of a topic never overwrites the first
+- from a one-line idea, the storyline phases the deck still lacks: story angles to pick from, a word outline titled by claims, a visual and motion outline with a storyboard to review by eye, then the script and sourced figures; bring a content file or a finished outline and the earlier phases are skipped, and you can confirm a direction wherever a surprise would be costly
+- one folder per content file, so a second version of a topic never overwrites the first (a suggested layout, `references/deck/repo-layout.md`)
 - one shared toolchain, a `.gitignore`, and a README that lists every deck with the command that serves it
 - a GitHub Pages site deployed by a browser-free workflow: a repository of one deck publishes the deck itself, with no homepage; a repository of several decks gets a cover thumbnail per deck and a homepage with "Open deck" and "Audience" buttons
 
   <picture><source media="(prefers-color-scheme: dark)" srcset="assets/fig-site-dark.webp"><img src="assets/fig-site.webp" alt="Two ways the site is published. One deck: the deck is the site root, with no homepage and no thumbnail. Several decks: a homepage of cover cards, each with a cover, a title and two buttons, Open deck and Audience; more cards continue past the edge." width="100%"></picture>
-- optional design principles (a neutral look for professional audiences, layout variety, wayfinding, varied forms for academic content) that the agent applies selectively
+- optional design principles (a neutral look for professional audiences, layout variety, wayfinding, varied forms for academic content, header and title placement, click pacing) that the agent applies selectively; only the runtime facts in `SKILL.md` are firm, each with its cause
+- click timing: holds derived from the tweens as one beat per click, so no hold freezes motion half-way
+- isometric scenes with a camera zoom into one part of a diagram per beat, from a small kit the deck generators import
+- a multiple-choice audience quiz for Kahoot, with a check script and a spreadsheet export
+- audits you can run when layout or motion changed: `timing-audit.mjs`, `layout-audit.mjs`, `click-walk.mjs`
+- the whole deck exported as one self-contained HTML file, and a `vercel.json` so the repository imports into Vercel without changing a setting
 - the FCAJ brand theme when you name it: the event backgrounds redrawn in CSS and SVG, header, footer, Arimo font, background motion, and a closing slide with your LinkedIn and GitHub QR codes generated on your machine
 
 ## <picture><source media="(prefers-color-scheme: dark)" srcset="assets/ic-how-dark.webp"><img src="assets/ic-how.webp" alt="" height="32" align="top"></picture> How it works
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/fig-layers-dark.webp"><img src="assets/fig-layers.webp" alt="Two stacked layers. On top, a transparent sheet with the SlideMotions logo, the layer on top: finds the official skills, or installs them with your OK; adds the rules a live deck needs; adds motion while you present. Underneath, the HyperFrames logo and its official skills, read from where you installed them: slideshow, hyperframes, hyperframes-cli, hyperframes-registry, media-use." width="100%"></picture>
 
-SlideMotions is a thin layer over the official HyperFrames skills by HeyGen, not a fork. It ships no copy of their guidance: on every run it finds the skills you installed and reads them there, so you always build with the version you have. Missing skills are installed only after you approve the command and choose project or global scope. The layer rules are tested against HyperFrames `v0.9.41`.
+SlideMotions is a thin layer over the official HyperFrames skills by HeyGen, not a fork. It ships no copy of their guidance: on every run it finds the skills you installed and reads them there, so you always build with the version you have. Missing skills are installed only after you approve the command and choose project or global scope. The layer's runtime facts are tested against HyperFrames `v0.9.41`.
 
 ## <picture><source media="(prefers-color-scheme: dark)" srcset="assets/ic-install-dark.webp"><img src="assets/ic-install.webp" alt="" height="32" align="top"></picture> Install
 
@@ -89,15 +94,17 @@ Open the URL it prints, then click Present, or press P, to open the audience tab
 
 | Path | Content |
 |---|---|
-| `slide-motions/SKILL.md` | The skill: finding the official skills, detecting the stage, then the rules for slides, the root clock, the runtime include, fragments, hotspots and hand-off |
+| `slide-motions/SKILL.md` | The skill: finding the official skills, detecting the stage, then the runtime facts for slides, the root clock, the runtime include, fragments, holds, hotspots and hand-off, and the reading table |
 | `slide-motions/references/upstream/` | Finding the official skills (client, search locations, mode) and installing them per client and scope, asked before running |
 | `slide-motions/references/workflow/stages.md` | Which stage the work is at and which file runs next |
-| `slide-motions/references/storyline/` | Discovery and story angles, the word outline and content file, the visual and motion outline and storyboard |
-| `slide-motions/references/deck/` | Folder layout, generator, toolchain, `.gitignore`, README; entrances that play at real speed and ambient loops in the presented deck, with code |
+| `slide-motions/references/storyline/` | A menu of phases: discovery and story angles, the word outline and content file, the visual and motion outline and storyboard, the audience quiz |
+| `slide-motions/references/deck/` | Folder layout, generator, toolchain, `.gitignore`, README; entrances that play at real speed and ambient loops in the presented deck; click timing and beats; isometric scenes with a camera zoom |
+| `slide-motions/references/layout/` | Optional: header, body and footer placement by content density, title wrapping, and the layout and alignment check |
+| `slide-motions/references/principles/` | Optional principle sets, each standing alone: layout and click pacing |
 | `slide-motions/references/site/deck-site.md` | The site mode (single deck or homepage), cover thumbnails, the homepage of several decks, the GitHub Pages deploy and the `slide/site.json` settings |
 | `slide-motions/theme/neutral/` | Optional principles for a neutral, professional look: `THEME.md` only, no fixed palette, font or assets |
-| `slide-motions/theme/fcaj/` | The FCAJ theme, used only when named: `THEME.md`, `closing-qr.md` and the `assets/` folder copied into a deck (`theme.css`, logo, backgrounds, font) |
-| `slide-motions/scripts/` | The deck-site engine copied into a deck repository's `engine/skill/`: `build-pages.mjs` and `pages-single.yml` for one deck; `decks.mjs`, `thumbs.mjs`, `build-site.mjs` and `pages.yml` for a homepage of several; `vercel.json` so the repository imports into Vercel with no setting changed |
+| `slide-motions/theme/fcaj/` | The FCAJ theme, used only when named: `THEME.md`, `closing-qr.md`, `isometric.md` and the `assets/` folder copied into a deck (`theme.css`, logo, backgrounds, font) |
+| `slide-motions/scripts/` | The deck-site engine copied into a deck repository's `engine/skill/`: `build-pages.mjs` and `pages-single.yml` for one deck; `decks.mjs`, `thumbs.mjs`, `build-site.mjs` and `pages.yml` for a homepage of several; `build-single.mjs` for the one-file HTML export; `vercel.json` so the repository imports into Vercel with no setting changed. Standalone tools: `timing-audit.mjs`, `layout-audit.mjs`, `click-walk.mjs`, `quiz-check.mjs` and the `iso-kit.mjs` module |
 | `AGENTS.md` | Rules for an agent that improves this skill |
 | `assets/` | README images; their HTML sources are in `assets/source/` |
 
