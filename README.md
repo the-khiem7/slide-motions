@@ -33,6 +33,8 @@ And it runs the project around the deck:
 - one folder per content file, so a second version of a topic never overwrites the first
 - one shared toolchain, a `.gitignore`, and a README that lists every deck with the command that serves it
 - a GitHub Pages site deployed by a browser-free workflow: a repository of one deck publishes the deck itself, with no homepage; a repository of several decks gets a cover thumbnail per deck and a homepage with "Open deck" and "Audience" buttons
+
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/fig-site-dark.webp"><img src="assets/fig-site.webp" alt="Two ways the site is published. One deck: the deck is the site root, with no homepage and no thumbnail. Several decks: a homepage of cover cards, each with a cover, a title and two buttons, Open deck and Audience; more cards continue past the edge." width="100%"></picture>
 - optional design principles (a neutral look for professional audiences, layout variety, wayfinding, varied forms for academic content) that the agent applies selectively
 - the FCAJ brand theme when you name it: the event backgrounds redrawn in CSS and SVG, header, footer, Arimo font, background motion, and a closing slide with your LinkedIn and GitHub QR codes generated on your machine
 
