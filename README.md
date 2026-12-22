@@ -1,8 +1,8 @@
 <h1 align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.webp"><img src="assets/banner.webp" alt="SlideMotions: slide decks that move the moment you present, powered by HyperFrames. The SlideMotions logo, a gradient play triangle beside the wordmark. A larger play triangle glides onto a transparent sheet laid over a slide and holds there while dotted motion trails flow behind it." width="100%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.webp"><img src="assets/banner.webp" alt="SlideMotions, powered by HyperFrames: a gradient play triangle beside the wordmark, then a larger triangle gliding onto a transparent sheet over a slide, with dotted trails behind it." width="100%"></picture>
 </h1>
 
-<p align="center"><b>Ask your agent for a deck, then present a HyperFrames slideshow whose slides actually move: entrances play at real speed and ambient loops keep running while you talk.</b></p>
+<p align="center"><b>Ask your agent for a deck, then present it.</b></p>
 
 <p align="center">
 <a href="#what-it-does"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-does-dark.webp"><img src="assets/btn-does.webp" alt="What it does" height="34"></picture></a>
@@ -13,38 +13,35 @@
 
 ## <picture><source media="(prefers-color-scheme: dark)" srcset="assets/ic-does-dark.webp"><img src="assets/ic-does.webp" alt="" height="32" align="top"></picture> What it does
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/fig-motion-dark.webp"><img src="assets/fig-motion.webp" alt="Two slides side by side. Stock slideshow: navigation seeks straight to the hold, the playhead jumps and every slide lands as a finished still. With SlideMotions: the title, cards and icons enter one after another as the playhead travels to the hold at real speed, then dots flow between the cards and a ring pings while the slide is held." width="100%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/fig-motion-dark.webp"><img src="assets/fig-motion.webp" alt="Two slides side by side. Stock slideshow: the slide lands as a finished still. With SlideMotions: title, cards and icons enter one after another, then dots flow between the cards and a ring pings while the slide is held." width="100%"></picture>
 
-A stock HyperFrames slideshow moves between slides by seeking, so every slide appears already finished. SlideMotions makes the presented deck play: entrances run at their authored speed up to each hold, and ambient loops (flowing lines, sweeps, pings) keep going while a slide is on screen. Stills, `check` and snapshots still see the clean, seek-only composition.
+A stock slideshow seeks, so every slide appears finished. SlideMotions plays entrances at their authored speed and keeps ambient loops running; stills, `check` and snapshots stay seek-only.
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/fig-clicks-dark.webp"><img src="assets/fig-clicks.webp" alt="Two timelines with a ring on each hold. Stock slideshow: a click seeks straight to the next hold, so the playhead jumps and the slide is already there. With SlideMotions: a click plays the motion up to the next hold, the playhead travels to it and the new card enters, then a ring pings while the slide is held." width="100%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/fig-clicks-dark.webp"><img src="assets/fig-clicks.webp" alt="Two timelines with a ring on each hold. Stock slideshow: a click jumps to the next hold. With SlideMotions: a click plays the motion up to the next hold, where the new card enters." width="100%"></picture>
 
-Everything the HyperFrames slideshow gives you comes along:
+A click plays up to the next hold.
 
-- slides with fragment reveals, every slide on the main line, and branching hotspots when you ask for them
-- presenter mode with speaker notes, served by `hyperframes present`
-- turning an existing page into a deck, keeping its look, motion and media
+The HyperFrames slideshow comes along: fragment reveals, optional branching hotspots, presenter mode with notes, and porting an existing page.
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/fig-flow-dark.webp"><img src="assets/fig-flow.webp" alt="From idea to site. Story angles, a word outline, a visual and motion outline, the built deck, the presented deck (hyperframes present) and a GitHub Pages site are stages on one path, and a play triangle travels along it. They are a menu, not a sequence: a content file or a finished outline you bring lets you skip the earlier stages and start part-way along." width="100%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/fig-flow-dark.webp"><img src="assets/fig-flow.webp" alt="From idea to site. Story angles, a word outline, a visual and motion outline, the built deck, the presented deck (hyperframes present) and a GitHub Pages site are stages on one path, and a play triangle travels along it. They are a menu, not a sequence: a content file or a finished outline you bring lets you skip the earlier stages." width="100%"></picture>
 
 And it runs the project around the deck:
 
-- from a one-line idea, the storyline phases the deck still lacks: story angles to pick from, a word outline titled by claims, a visual and motion outline with a storyboard to review by eye, then the script and sourced figures; bring a content file or a finished outline and the earlier phases are skipped, and you can confirm a direction wherever a surprise would be costly
-- one folder per content file, so a second version of a topic never overwrites the first (a suggested layout, `references/deck/repo-layout.md`)
-- one shared toolchain, a `.gitignore`, and a README that lists every deck with the command that serves it
-- a GitHub Pages site deployed by a browser-free workflow: a repository of one deck publishes the deck itself, with no homepage; a repository of several decks gets a cover thumbnail per deck and a homepage with "Open deck" and "Audience" buttons
+- from a one-line idea, only the storyline phases you lack; bring a content file or a finished outline and start part-way
+- one folder per content file, one shared toolchain and a README listing every deck (a suggested layout, `references/deck/repo-layout.md`)
+- a GitHub Pages site from a browser-free workflow
 
-  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/fig-site-dark.webp"><img src="assets/fig-site.webp" alt="Two ways the site is published. One deck: the deck is the site root, with no homepage and no thumbnail. Several decks: a homepage of cover cards, each with a cover, a title and two buttons, Open deck and Audience; more cards continue past the edge." width="100%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/fig-site-dark.webp"><img src="assets/fig-site.webp" alt="Two ways the site is published. One deck: the deck is the site root, with no homepage and no thumbnail. Several decks: a homepage of cover cards, each with a cover, a title and two buttons, Open deck and Audience; more cards continue past the edge." width="100%"></picture>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/fig-extras-dark.webp"><img src="assets/fig-extras.webp" alt="Optional extras, each one standalone. Look: design principles, and the FCAJ theme when you name it. Timing: click timing and isometric scenes with a camera zoom. Check: the timing audit, the layout audit and the click walk. Share: an audience quiz for Kahoot, and the whole deck as one HTML file." width="100%"></picture>
 
-Optional, each one on its own, so a deck takes only what it needs; only the runtime facts in `SKILL.md` are firm. Paths and scripts, including the audits and the `vercel.json`, are in the Reference table below.
+Optional, each on its own; only the runtime facts in `SKILL.md` are firm. Paths and scripts are in the Reference table below.
 
 ## <picture><source media="(prefers-color-scheme: dark)" srcset="assets/ic-how-dark.webp"><img src="assets/ic-how.webp" alt="" height="32" align="top"></picture> How it works
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/fig-layers-dark.webp"><img src="assets/fig-layers.webp" alt="Two stacked layers. On top, a transparent sheet with the SlideMotions logo, the layer on top: finds the official skills, or installs them with your OK; adds the rules a live deck needs; adds motion while you present. Underneath, the HyperFrames logo and its official skills, read from where you installed them: slideshow, hyperframes, hyperframes-cli, hyperframes-registry, media-use." width="100%"></picture>
 
-SlideMotions is a thin layer over the official HyperFrames skills by HeyGen, not a fork. It ships no copy of their guidance: on every run it finds the skills you installed and reads them there, so you always build with the version you have. Missing skills are installed only after you approve the command and choose project or global scope. The layer's runtime facts are tested against HyperFrames `v0.9.41`.
+A thin layer over the official HyperFrames skills by HeyGen, not a fork. It ships no copy of their guidance and reads the skills you installed, tested against HyperFrames `v0.9.41`.
 
 ## <picture><source media="(prefers-color-scheme: dark)" srcset="assets/ic-install-dark.webp"><img src="assets/ic-install.webp" alt="" height="32" align="top"></picture> Install
 
@@ -52,7 +49,7 @@ SlideMotions is a thin layer over the official HyperFrames skills by HeyGen, not
 npx skills add the-khiem7/slide-motions
 ```
 
-You also need Node.js 22+ and npm for the HyperFrames CLI. The official HyperFrames skills are set up on first use, with your approval, or you can install them ahead of time:
+You also need Node.js 22+ and npm for the HyperFrames CLI. The official HyperFrames skills are set up on first use, with your approval, or ahead of time:
 
 ```sh
 # Claude Code, as a plugin
@@ -64,7 +61,7 @@ npx hyperframes skills update
 npx hyperframes skills update slideshow
 ```
 
-Other clients (Copilot CLI, VS Code, Cursor, Gemini CLI, Codex, OpenCode, IBM Bob, Antigravity) have their own route; the skill picks the right one for the agent it runs in.
+Other clients have their own route, listed in `slide-motions/references/upstream/install.md`; the skill picks the right one.
 
 ## <picture><source media="(prefers-color-scheme: dark)" srcset="assets/ic-use-dark.webp"><img src="assets/ic-use.webp" alt="" height="32" align="top"></picture> Use
 
@@ -83,10 +80,10 @@ Open the URL it prints, then click Present, or press P.
 
 ## <picture><source media="(prefers-color-scheme: dark)" srcset="assets/ic-wont-dark.webp"><img src="assets/ic-wont.webp" alt="" height="32" align="top"></picture> What it will not do
 
-- Render a deck to MP4. `render` keeps only the first scene; stills come from `snapshot` instead.
-- Install anything without asking you first.
-- Carry or rewrite HeyGen's guidance. It reads the official skills where you installed them.
-- Report its work under the official skill's name through the HyperFrames usage beacon.
+- No MP4 render (`render` keeps only the first scene; use `snapshot`).
+- Nothing installed without asking.
+- No copy of HeyGen's guidance.
+- No usage beacon under the official skill's name.
 
 ## Reference
 
