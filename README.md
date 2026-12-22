@@ -23,6 +23,8 @@ Everything the HyperFrames slideshow gives you comes along:
 - presenter mode with speaker notes, served by `hyperframes present`
 - turning an existing page into a deck, keeping its look, motion and media
 
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/fig-flow-dark.webp"><img src="assets/fig-flow.webp" alt="From idea to site. Story angles, a word outline, a visual and motion outline, the built deck, the presented deck (hyperframes present) and a GitHub Pages site are stages on one path, and a play triangle travels along it. They are a menu, not a sequence: a content file or a finished outline you bring lets you skip the earlier stages and start part-way along." width="100%"></picture>
+
 And it runs the project around the deck:
 
 - from a one-line idea: two or three story angles to pick from, a word outline titled by claims and a visual and motion outline revised in rounds until you accept them, a storyboard to review by eye, then the script and sourced figures, all before the final build

@@ -5,9 +5,10 @@
 <title>SlideMotions README illustrations</title>
 <!-- Source of ../<id>.webp and ../<id>-dark.webp (banner-social: ../banner-social.png). Render from the repo root with fd, the frontdoor-core harness (fd = uvx --from playwright --with pillow python -I <frontdoor-core>/scripts/fd.py):
        fd render assets/source/readme.html --root assets --out assets
-     Moving versions (banner, fig-motion; a looping animated WebP, 90 frames at 10 fps) with:
+     Moving versions (banner, fig-motion, fig-flow; a looping animated WebP, 90 frames at 10 fps) with:
        fd animate assets/source/readme.html --root assets --item banner --call "drawBanner({v}, 90)" --name banner --out assets --motion loop --frames 90 --fps 10
        fd animate assets/source/readme.html --root assets --item fig-motion --call "drawMotion({v}, 90)" --name fig-motion --out assets --motion loop --frames 90 --fps 10
+       fd animate assets/source/readme.html --root assets --item fig-flow --call "drawFlow({v}, 60)" --name fig-flow --out assets --motion loop --frames 60 --fps 10 --quality 55 --size 1500x500
      The draw functions ignore the sine value and count frames instead, so the motion runs one way and the loop restarts cleanly.
 
      Signature note
@@ -31,6 +32,8 @@
   .chip { display: inline-flex; align-items: center; gap: 8px; font-size: 18px; font-weight: 500; color: var(--ink); background: var(--panel); border: 1.5px solid var(--cardline); border-radius: 999px; padding: 7px 16px; white-space: nowrap; }
   .chip.mono { font-size: 17px; background: var(--chipbg); border-color: transparent; color: var(--accentink); }
   .layer-h { font-family: "Inter", sans-serif; font-weight: 700; font-size: 34px; letter-spacing: -0.02em; display: inline-flex; align-items: center; gap: 12px; }
+  html:not([data-theme="dark"]) .fchip { color: #086e5f; }
+  .flabel { width: 140px; text-align: center; font-family: "Inter", sans-serif; font-weight: 600; font-size: 19px; line-height: 1.2; letter-spacing: -0.01em; }
   .btn { display: flex; align-items: center; justify-content: center; gap: 10px; height: 100%; font-family: "Inter", sans-serif; font-weight: 700; font-size: 21px; letter-spacing: -0.01em; }
 </style>
 </head>
@@ -174,6 +177,41 @@
   </div>
 </div>
 
+<!-- What it does: the stages from an idea to the published site are a menu, not a sequence; a content file or a finished outline lets you start part-way. drawFlow moves the triangle from stage to stage with onion-skin ghosts, holds on the last, then fades. -->
+<div class="item" id="fig-flow" style="height: 400px">
+  <svg class="art" viewBox="0 0 1200 400">
+    <line id="f-path" x1="100" y1="212" x2="1100" y2="212" stroke="var(--trail)" stroke-width="6" stroke-linecap="round" stroke-dasharray="2 14"/>
+    <g id="fc0" transform="translate(30 150)"><rect width="140" height="96" rx="12" fill="var(--slide)" stroke="var(--slideline)" stroke-width="2"/><g class="fc-in"><rect x="14" y="14" width="56" height="10" rx="4" fill="var(--slidebar)"/><rect class="fc-t" x="14" y="14" width="56" height="10" rx="4" fill="url(#gh)" opacity="0"/><rect x="14" y="30" width="100" height="5" rx="2.5" fill="var(--slidebar)" opacity=".7"/></g><rect class="fc-lit" width="140" height="96" rx="12" fill="none" stroke="var(--acetateline)" stroke-width="2.5" opacity="0"/></g>
+    <g id="fc1" transform="translate(230 150)"><rect width="140" height="96" rx="12" fill="var(--slide)" stroke="var(--slideline)" stroke-width="2"/><g class="fc-in"><rect x="14" y="14" width="56" height="10" rx="4" fill="var(--slidebar)"/><rect class="fc-t" x="14" y="14" width="56" height="10" rx="4" fill="url(#gh)" opacity="0"/><rect x="14" y="30" width="100" height="5" rx="2.5" fill="var(--slidebar)" opacity=".7"/></g><rect class="fc-lit" width="140" height="96" rx="12" fill="none" stroke="var(--acetateline)" stroke-width="2.5" opacity="0"/></g>
+    <g id="fc2" transform="translate(430 150)"><rect width="140" height="96" rx="12" fill="var(--slide)" stroke="var(--slideline)" stroke-width="2"/><g class="fc-in"><rect x="14" y="14" width="56" height="10" rx="4" fill="var(--slidebar)"/><rect class="fc-t" x="14" y="14" width="56" height="10" rx="4" fill="url(#gh)" opacity="0"/><rect x="14" y="30" width="100" height="5" rx="2.5" fill="var(--slidebar)" opacity=".7"/></g><rect class="fc-lit" width="140" height="96" rx="12" fill="none" stroke="var(--acetateline)" stroke-width="2.5" opacity="0"/></g>
+    <g id="fc3" transform="translate(630 150)"><rect width="140" height="96" rx="12" fill="var(--slide)" stroke="var(--slideline)" stroke-width="2"/><g class="fc-in"><rect x="14" y="14" width="56" height="10" rx="4" fill="var(--slidebar)"/><rect class="fc-t" x="14" y="14" width="56" height="10" rx="4" fill="url(#gh)" opacity="0"/><rect x="14" y="30" width="100" height="5" rx="2.5" fill="var(--slidebar)" opacity=".7"/></g><rect class="fc-lit" width="140" height="96" rx="12" fill="none" stroke="var(--acetateline)" stroke-width="2.5" opacity="0"/></g>
+    <g id="fc4" transform="translate(830 150)"><rect width="140" height="96" rx="12" fill="var(--slide)" stroke="var(--slideline)" stroke-width="2"/><g class="fc-in"><rect x="14" y="14" width="56" height="10" rx="4" fill="var(--slidebar)"/><rect class="fc-t" x="14" y="14" width="56" height="10" rx="4" fill="url(#gh)" opacity="0"/><rect x="14" y="30" width="100" height="5" rx="2.5" fill="var(--slidebar)" opacity=".7"/></g><rect class="fc-lit" width="140" height="96" rx="12" fill="none" stroke="var(--acetateline)" stroke-width="2.5" opacity="0"/></g>
+    <g id="fc5" transform="translate(1040 156)"><rect width="120" height="84" rx="12" fill="var(--slide)" stroke="var(--slideline)" stroke-width="2"/><g class="fc-in"><rect x="14" y="14" width="56" height="10" rx="4" fill="var(--slidebar)"/><rect class="fc-t" x="14" y="14" width="56" height="10" rx="4" fill="url(#gh)" opacity="0"/><rect x="14" y="30" width="80" height="5" rx="2.5" fill="var(--slidebar)" opacity=".7"/></g><rect class="fc-lit" width="120" height="84" rx="12" fill="none" stroke="var(--acetateline)" stroke-width="2.5" opacity="0"/></g>
+    <g transform="rotate(-2 600 222)">
+      <rect x="40" y="84" width="1120" height="276" rx="16" fill="var(--acetate)" stroke="var(--acetateline)" stroke-width="2.5"/>
+      <path d="M1160 326 L1126 360" stroke="var(--acetateline)" stroke-width="2.5"/>
+    </g>
+    <g fill="none" stroke="var(--accentink)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <path id="f-arc1" d="M60 146 C60 74 500 70 500 142" stroke-dasharray="1 9"/>
+      <path id="f-arc2" d="M90 146 C90 112 300 108 300 142" stroke-dasharray="1 9"/>
+      <path d="M492 130 L500 142 L508 130"/>
+      <path d="M292 130 L300 142 L308 130"/>
+    </g>
+    <g id="f-ghosts"></g>
+    <use id="f-tri" href="#tri" x="80" y="190" width="40" height="44"/>
+    <circle id="f-ping" cx="1100" cy="212" r="12" fill="none" stroke="#06E3FA" stroke-width="3" opacity="0"/>
+  </svg>
+  <div class="abs panel-h" style="left: 60px; top: 24px">A menu, not a sequence <span class="cap" style="font-weight: 500; letter-spacing: 0; margin-left: 10px">skip what you bring</span></div>
+  <span class="chip mono fchip abs" style="left: 330px; top: 66px">content file</span>
+  <span class="chip mono fchip abs" style="left: 140px; top: 108px">outline</span>
+  <div class="abs flabel" style="left: 30px; top: 262px">Story angles</div>
+  <div class="abs flabel" style="left: 230px; top: 262px">Word outline</div>
+  <div class="abs flabel" style="left: 430px; top: 262px">Visual and motion outline</div>
+  <div class="abs flabel" style="left: 630px; top: 262px">Deck</div>
+  <div class="abs flabel" style="left: 830px; top: 262px">Present</div>
+  <div class="abs flabel" style="left: 1030px; top: 262px">Pages site</div>
+  <span class="chip mono fchip abs" style="left: 805px; top: 306px">hyperframes present</span>
+</div>
 <!-- Section icons, shown at 32 px beside each heading. -->
 <div class="item" id="ic-does" style="width: 64px; height: 64px">
   <svg class="art" viewBox="0 0 64 64">
@@ -288,9 +326,48 @@
   }
   function drawMotion(v, frames) { var f = frameCounter("__mo", frames); setMotion(f.p, f.n); }
 
+  // fig-flow: p 0-0.7 the triangle visits the six stages (a short hold on each), 0.7-0.86 holds on the last with a ping, 0.86-1 fades back to the start.
+  var FLOW_X = [100, 300, 500, 700, 900, 1100];
+  function flowIdx(p) {
+    if (p >= 0.7) return { idx: 5, moving: false };
+    var s = p / 0.14, leg = Math.min(Math.floor(s), 4), m = clamp((s - leg) / 0.714);
+    return { idx: leg + easeOut(m), moving: m > 0 && m < 1 };
+  }
+  function flowX(idx) { return 100 + 200 * idx - 20; }
+  function setFlow(p, n) {
+    var tri = document.getElementById("f-tri"), ghosts = document.getElementById("f-ghosts");
+    var fade = p > 0.86 ? 1 - (p - 0.86) / 0.14 : 1;
+    var cur = flowIdx(p);
+    tri.setAttribute("x", flowX(cur.idx).toFixed(1));
+    tri.setAttribute("opacity", (Math.min(1, p / 0.03 + 0.001) * fade).toFixed(3));
+    ghosts.innerHTML = "";
+    for (var k = 1; k <= 4; k++) {
+      var q = p - k * 0.012;
+      if (q < 0 || !cur.moving) continue;
+      var u = document.createElementNS(NS, "use");
+      u.setAttribute("href", "#tri"); u.setAttribute("y", "190"); u.setAttribute("width", "40"); u.setAttribute("height", "44");
+      u.setAttribute("x", flowX(flowIdx(q).idx).toFixed(1)); u.setAttribute("opacity", (0.34 - k * 0.07).toFixed(2));
+      ghosts.appendChild(u);
+    }
+    for (var i = 0; i < 6; i++) {
+      var lit = i === 0 ? 1 : (cur.idx >= i - 0.12 ? fade : 0);
+      var g = document.getElementById("fc" + i);
+      g.querySelector(".fc-in").setAttribute("opacity", (0.55 + 0.45 * lit).toFixed(3));
+      g.querySelector(".fc-t").setAttribute("opacity", lit.toFixed(3));
+      g.querySelector(".fc-lit").setAttribute("opacity", lit.toFixed(3));
+    }
+    document.getElementById("f-path").setAttribute("stroke-dashoffset", (-(n * 3) % 16).toString());
+    var arcs = [document.getElementById("f-arc1"), document.getElementById("f-arc2")];
+    for (var a = 0; a < 2; a++) arcs[a].setAttribute("stroke-dashoffset", (-(n * 1.5) % 10).toString());
+    var ping = document.getElementById("f-ping"), cyc = (n % 15) / 15, hold = p >= 0.7 ? 1 : 0;
+    ping.setAttribute("r", (12 + cyc * 30).toFixed(1));
+    ping.setAttribute("opacity", (hold * (1 - cyc) * fade).toFixed(3));
+  }
+  function drawFlow(v, frames) { var f = frameCounter("__fl", frames); setFlow(f.p, f.n); }
   // Still images: the banner at rest with the trails mid-flow, the figure after both slides have landed.
   setBanner(0.5, 4);
   setMotion(0.7, 5);
+  setFlow(0.7, 4);
 </script>
 </body>
 </html>
