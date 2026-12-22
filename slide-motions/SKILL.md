@@ -19,9 +19,9 @@ Carry the mode found in Step 0 through the session. In plugin mode every `npx hy
 
 Read `references/workflow/stages.md`. It decides whether this is a brainstorm, a review of a given content file, a rebuild or a new deck, and sends the agent to the next file. An idea or a one-line topic runs the storyline phases, each gated on the person's approval: discover and pick a story angle (`references/storyline/discover.md`), the word outline and content file (`references/storyline/outline-words.md`), the visual and motion outline with a storyboard (`references/storyline/outline-visual.md`). Without them the agent builds a talk the person never chose. Where files go is in in `references/deck/repo-layout.md` (content in `content/<topic>/<variant>.md`, the deck in `slide/<topic>/<variant>/`, one toolchain at the repository root, `.gitignore` and a README listing every deck). Without it a second content file on the same topic overwrites or collides with the first deck. After a deck is built, and when the person wants the deck online, a cover or a homepage, follow `references/site/deck-site.md`, which picks the mode first: a repository of one deck is deployed as the site root with no homepage and no thumbnail, and a homepage is built only for several decks or when asked.
 
-## Themes (only when named)
+## Themes and looks
 
-Apply a theme only when the person names it; otherwise the deck's look comes from the visual outline. A theme in `theme/<name>/THEME.md` sets the brand identity only (backgrounds, header, footer, fonts) and never fixes the layout inside a slide, so it cannot narrow the visual outline. Available: `theme/fcaj/THEME.md` (FCAJ, AWS First Cloud AI Journey events), with its closing QR codes in `theme/fcaj/closing-qr.md` and its isometric scene colours in `theme/fcaj/isometric.md`.
+Apply a brand theme only when the person names it; otherwise the deck's look comes from the visual outline, which proposes looks from sample slides and recommends `neutral` first for professional, corporate, colleague or customer topics (`references/storyline/outline-visual.md`, section "Look"). A distinctive look is recommended only when the person asked for it. A theme in `theme/<name>/THEME.md` sets the brand identity only (backgrounds, header, footer, fonts) and never fixes the layout inside a slide, so it cannot narrow the visual outline. Available: `theme/neutral/THEME.md` (neutral: white, dark ink, one accent, sans-serif, no frames; the default recommendation for professional topics), `theme/fcaj/THEME.md` (FCAJ, AWS First Cloud AI Journey events), with its closing QR codes in `theme/fcaj/closing-qr.md` and its isometric scene colours in `theme/fcaj/isometric.md`.
 
 ## Where to read more
 
@@ -49,6 +49,7 @@ Paths are inside the official skill folders found in Step 0.
 | Header, body and footer placement by content density, title wrapping | `references/layout/header-title.md` (this skill) |
 | Layout and alignment check after a build, `scripts/layout-audit.mjs` | `references/layout/alignment-check.md` (this skill) |
 | Section recap or summary slide as a keynote board | `references/layout/keynote-summary.md` (this skill) |
+| Neutral look: palette, type, spacing, components | `theme/neutral/THEME.md` (this skill) |
 | FCAJ theme, only when named: backgrounds, header, footer, background motion | `theme/fcaj/THEME.md` (this skill) |
 | FCAJ closing slide with LinkedIn and GitHub QR codes | `theme/fcaj/closing-qr.md` (this skill) |
 | FCAJ colours, shading and label sizes of an isometric scene | `theme/fcaj/isometric.md` (this skill) |

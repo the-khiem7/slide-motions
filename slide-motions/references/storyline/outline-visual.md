@@ -2,6 +2,17 @@
 
 Read after the person accepted the word outline (`references/storyline/outline-words.md`): it decides what each slide shows and how it moves, then has the person review a low-fidelity storyboard before the script and the build.
 
+## Look
+
+Before the slide rows, propose the deck's look and let the person choose from sample slides, never from a description alone.
+
+- A look is a background, an ink and accent palette, a type family and the shape of titles and containers. The `neutral` look is `theme/neutral/THEME.md`: white or very light grey, dark ink, one accent, sans-serif, no frames, no figure numbers, plain titles.
+- For a topic that is professional, corporate, for technical colleagues or for customers, `neutral` is offered first and is the default recommendation. Without this rule a deck gets a niche look (the editorial "journal plate" with paper, `Fig. N` frames and captions was rejected for a post-quantum TLS deck as too niche) that the audience reads as a style, not as the content.
+- A distinctive or editorial look (journal plate, poster, hand-drawn and similar) may be recommended only when the person asked for it. Otherwise it may appear as an option, never as the recommendation.
+- The proposal always shows at least one `neutral` option, and each look carries one line on what it costs the audience, for example "neutral: professional, expected in any room, little personality" and "journal plate: niche, reads as a publication, slower to scan".
+- Compare visually: build one sample slide per look from the same real slide (a title, a table or chart, a diagram), `snapshot` each, and show the images side by side. Choose nothing before the person has seen them. A theme the person names (FCAJ) replaces this step.
+- Record the chosen look in the content file section "Visual outline", above the slide rows. Gate: the person accepts the look with the visual outline.
+
 ## The visual outline
 
 One row per slide, in the content file section "Visual outline".
