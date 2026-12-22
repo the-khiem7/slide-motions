@@ -310,7 +310,57 @@
   <div class="abs panel-h" style="left: 80px; top: 344px; width: 150px; font-size: 20px; font-weight: 600; color: var(--muted)">Share</div>
   <div class="chips" style="left: 250px; top: 338px; width: 800px"><span class="chip">audience quiz (Kahoot)</span><span class="chip">one-file HTML export</span></div>
 </div>
-<!-- Section icons, shown at 32 px beside each heading. -->
+<!-- What it does / Use: the present step of slide-motions SKILL.md "Present and hand off". The Present button (or P) opens the audience tab; Meet shares the tab, Zoom shares its own window (a fully covered window freezes). Still; no count is drawn. Ids here start with pr-. -->
+<div class="item" id="fig-present" style="height: 300px">
+  <style>
+    #fig-present .pr-t { position: absolute; font-family: "Inter", sans-serif; font-weight: 600; font-size: 15px; line-height: 1; white-space: nowrap; }
+    #fig-present .pr-out { position: absolute; left: 780px; width: 350px; padding: 12px 16px; display: flex; flex-direction: column; gap: 5px; }
+    #fig-present .pr-out b { font-family: "Inter", sans-serif; font-weight: 700; font-size: 20px; letter-spacing: -0.01em; }
+    #fig-present .pr-out span { font-size: 16px; line-height: 1.3; color: var(--muted); }
+    #fig-present .chips { flex-direction: column; align-items: center; gap: 8px; }
+    html:not([data-theme="dark"]) #fig-present .chip.mono { color: #086b5c; }
+  </style>
+  <svg class="art" viewBox="0 0 1200 300">
+    <rect x="40" y="20" width="1120" height="260" rx="16" fill="var(--acetate)" stroke="var(--acetateline)" stroke-width="2.5"/>
+    <path d="M1160 246 L1126 280" stroke="var(--acetateline)" stroke-width="2.5"/>
+    <g id="pr-presenter">
+      <rect x="64" y="62" width="200" height="176" rx="12" fill="var(--panel)" stroke="var(--cardline)" stroke-width="2"/>
+      <rect x="76" y="70" width="104" height="26" rx="8" fill="var(--chipbg)"/>
+      <rect x="78" y="106" width="172" height="84" rx="8" fill="var(--slide)" stroke="var(--slideline)" stroke-width="1.5"/>
+      <rect x="90" y="118" width="70" height="9" rx="4" fill="url(#gh)"/>
+      <rect x="90" y="136" width="110" height="5" rx="2.5" fill="var(--slidebar)" opacity=".7"/>
+      <rect x="90" y="156" width="64" height="24" rx="5" fill="var(--acetate)" stroke="var(--acetateline)" stroke-width="1.5"/>
+      <rect x="164" y="156" width="74" height="24" rx="5" fill="var(--acetate)" stroke="var(--acetateline)" stroke-width="1.5"/>
+      <rect x="78" y="198" width="172" height="30" rx="7" fill="var(--slide)" stroke="var(--slideline)" stroke-width="1.5"/>
+      <rect x="150" y="209" width="86" height="5" rx="2.5" fill="var(--slidebar)" opacity=".8"/>
+      <rect x="150" y="217" width="60" height="5" rx="2.5" fill="var(--slidebar)" opacity=".8"/>
+    </g>
+    <g id="pr-audience">
+      <rect x="520" y="62" width="200" height="176" rx="12" fill="var(--panel)" stroke="var(--cardline)" stroke-width="2"/>
+      <rect x="532" y="70" width="104" height="26" rx="8" fill="var(--chipbg)"/>
+      <rect x="534" y="106" width="172" height="122" rx="8" fill="var(--slide)" stroke="var(--slideline)" stroke-width="1.5"/>
+      <rect x="548" y="122" width="84" height="11" rx="5" fill="url(#gh)"/>
+      <rect x="548" y="144" width="130" height="6" rx="3" fill="var(--slidebar)" opacity=".7"/>
+      <rect x="548" y="174" width="76" height="40" rx="6" fill="var(--acetate)" stroke="var(--acetateline)" stroke-width="2"/>
+      <rect x="634" y="174" width="58" height="40" rx="6" fill="var(--acetate)" stroke="var(--acetateline)" stroke-width="2"/>
+    </g>
+    <g id="pr-trail" stroke="var(--trail)" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 13"><line x1="282" y1="124" x2="352" y2="124"/><line x1="300" y1="140" x2="352" y2="140"/></g>
+    <use id="pr-g2" href="#tri" x="338" y="96" width="48" height="53" opacity=".18"/>
+    <use id="pr-g1" href="#tri" x="356" y="96" width="48" height="53" opacity=".34"/>
+    <use id="pr-tri" href="#tri" x="376" y="96" width="48" height="53"/>
+    <g id="pr-out-trail" fill="none" stroke="var(--trail)" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 13">
+      <path d="M730 150 C 756 150, 752 81, 772 81"/><path d="M730 150 C 756 150, 752 197, 772 197"/>
+    </g>
+    <rect x="780" y="34" width="350" height="94" rx="14" fill="var(--panel)" stroke="var(--cardline)" stroke-width="2"/>
+    <rect x="780" y="138" width="350" height="118" rx="14" fill="var(--panel)" stroke="var(--cardline)" stroke-width="2"/>
+  </svg>
+  <div class="pr-t" style="left: 90px; top: 77px; color: var(--ink)">Presenter</div>
+  <div class="pr-t" style="left: 546px; top: 77px; color: var(--ink)">Audience</div>
+  <div class="abs" style="left: 90px; top: 203px; font-size: 14px; font-weight: 500; color: var(--muted); line-height: 1.1">notes</div>
+  <div class="chips" style="left: 282px; top: 160px; width: 220px"><span class="chip">click Present</span><span class="chip">or press <span class="mono" style="font-weight: 500; margin-left: -2px">P</span></span></div>
+  <div class="pr-out" style="top: 34px; height: 94px"><b>Google Meet</b><span>share the audience tab, it keeps rendering in the background</span></div>
+  <div class="pr-out" style="top: 138px; height: 118px"><b>Zoom</b><span>drag the audience tab into its own window and share that window; a fully covered window freezes</span></div>
+</div><!-- Section icons, shown at 32 px beside each heading. -->
 <div class="item" id="ic-does" style="width: 64px; height: 64px">
   <svg class="art" viewBox="0 0 64 64">
     <g stroke="var(--trail)" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="1 7"><line x1="8" y1="26" x2="24" y2="26"/><line x1="12" y1="38" x2="24" y2="38"/></g>

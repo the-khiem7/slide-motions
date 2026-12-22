@@ -75,7 +75,11 @@ npx hyperframes check --json
 npx hyperframes present <project-dir>
 ```
 
-Open the URL it prints, then click Present, or press P, to open the audience tab. Sharing in Google Meet: share the audience tab. In Zoom: drag the audience tab into its own window and share that window.
+Open the URL it prints, then click Present, or press P.
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/fig-present-dark.webp"><img src="assets/fig-present.webp" alt="Presenting. Open the URL that present prints. Clicking Present, or pressing P, opens the audience tab beside the presenter tab, which has the slide and its notes. In Google Meet, share the audience tab; it keeps rendering in the background. In Zoom, drag the audience tab into its own window and share that window; a fully covered window freezes." width="100%"></picture>
+
+<sub>Present opens the audience tab: share that tab in Google Meet, or its own window in Zoom.</sub>
 
 ## <picture><source media="(prefers-color-scheme: dark)" srcset="assets/ic-wont-dark.webp"><img src="assets/ic-wont.webp" alt="" height="32" align="top"></picture> What it will not do
 
