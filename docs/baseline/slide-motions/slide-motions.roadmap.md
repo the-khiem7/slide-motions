@@ -3,7 +3,7 @@ baseline_schema: "3.0"
 pack: "slide-motions"
 document: "roadmap"
 status: "active"
-updated: "2026-12-14"
+updated: "2026-12-22"
 code_ref: "uncommitted"
 ---
 
@@ -34,8 +34,11 @@ code_ref: "uncommitted"
 | SLM-P19 | Lighter capture engine evaluation | SLM-P12, SLM-P13 | complete |
 | SLM-P20 | Deck repository grouped by role | SLM-P12, SLM-P15 | in progress |
 | SLM-P21 | Single HTML file export | SLM-P7 | complete |
+| SLM-P22 | Restructure to principles | SLM-P10, SLM-P13 | in progress |
 
 ## Next action
+
+Phase 22 (SLM-P22, restructure to principles): step 1 is recorded; steps 2 to 6 follow in order, one local commit each, no push.
 
 Phase 20 (SLM-P20, deck repository grouped by role): the skill side is done; migrate `cloudmastery` to the layout of SLM-D52 when the user asks, with the two deck-side fixes recorded there, then the gates.
 
@@ -163,6 +166,14 @@ Phase 7 (SLM-P7, GitHub Pages deploy pilot), in `C:\.repos\Personal\S4`:
 - Status: complete 2026-12-10 for the files; uncommitted.
 - Evidence: `vercel.json`, `engines.node` and `.gitignore` applied in the VPC Peering deck repository; `npm run site` wrote `_site/`; the JSON parses.
 - Not verified: an import and build on Vercel; `build-site.mjs` and `thumbs.mjs` after the header change.
+
+## SLM-P22: Phase 22 - Restructure to principles
+
+- Deliver: six steps, one local commit each, approved by the user 2026-12-22 on the flexibility audit. Step 1 `AGENTS.md` stance and the pack decisions SLM-D55 to SLM-D57 (docs only). Step 2 `SKILL.md`: router, "Runtime facts" with their causes and one stance line. Step 3 `references/principles/` with independent principle sets, `layout/keynote-summary.md` removed into one optional paragraph, the layout and storyline references reduced to principles. Step 4 `workflow/stages.md` and the storyline references as a menu of phases. Step 5 the scripts: audits advisory except timing `midair`, `cut`, `stale` and the Kahoot import limits, selectors and numbers as flags. Step 6 the `deck/` and `site/` references, the README line and the final checks.
+- Status: in progress; step 1 recorded 2026-12-22, steps 2 to 6 not started.
+- Evidence: none yet beyond the recorded decisions; each step reports its `AGENTS.md` checks and the theme hashes in its own commit.
+- Constraint: `theme/` and `docs/baseline/theme-fcaj/` stay byte-identical (SLM-D57); a general file a theme names keeps its path.
+- Decisions: SLM-D55, SLM-D56, SLM-D57; supersedes in part SLM-D33, SLM-D42, SLM-D43.
 
 ## SLM-P21: Phase 21 - Single HTML file export
 

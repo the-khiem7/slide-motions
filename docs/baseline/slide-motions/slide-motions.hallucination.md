@@ -3,7 +3,7 @@ baseline_schema: "3.0"
 pack: "slide-motions"
 document: "hallucination"
 status: "active"
-updated: "2026-12-14"
+updated: "2026-12-22"
 code_ref: "uncommitted"
 ---
 
@@ -45,14 +45,14 @@ code_ref: "uncommitted"
 | SLM-D30 | Repository state "no commit, no remote" was stale | lesson | SLM-Q2 |
 | SLM-D31 | Site engine shared across repositories, per-repository `slide/site.json` | decided | SLM-Q3, SLM-D25, SLM-D26, SLM-Q4 |
 | SLM-D32 | References grouped by concern, two levels deep | decided | SLM-D13 |
-| SLM-D33 | Storyline phases: discover, word outline, visual and motion outline with storyboard | decided | SLM-D21, SLM-D32 |
+| SLM-D33 | Storyline phases: discover, word outline, visual and motion outline with storyboard | decided; gating superseded by SLM-D55 | SLM-D21, SLM-D32, SLM-D55 |
 | SLM-D34 | Template themes in `theme/<name>/`, identity only, called by name | decided | - |
 | SLM-D38 | Usage beacon of the upstream skill stays out of `SKILL.md` | decided | SLM-Q1 |
 | SLM-D39 | Flat layout for a repository that holds one talk | decided | SLM-D14, SLM-Q5 |
 | SLM-D40 | Site engine stays root-only, no split-toolchain support | decided | SLM-D16, SLM-D31, SLM-Q4 |
 | SLM-D41 | The reference folder `build/` is renamed `deck/` | decided | SLM-D32 |
-| SLM-D42 | Layout rules: header follows content, even title wraps, layout check, keynote summary board | decided | SLM-D32, SLM-D34 |
-| SLM-D43 | Click timing: holds measured from beats, timing audit after every build, click walk at the end of a phase | decided | SLM-D42, SLM-Q12 |
+| SLM-D42 | Layout rules: header follows content, even title wraps, layout check, keynote summary board | decided; style parts superseded by SLM-D56 | SLM-D32, SLM-D34, SLM-D55, SLM-D56 |
+| SLM-D43 | Click timing: holds measured from beats, timing audit after every build, click walk at the end of a phase | decided; audit cadence and orchestrator re-run superseded by SLM-D56 | SLM-D42, SLM-Q12, SLM-D55, SLM-D56 |
 | SLM-D44 | Isometric reference split: method in `references/deck/`, FCAJ part in `theme/fcaj/` | decided | SLM-Q13, SLM-D34, SLM-Q14 |
 | SLM-D45 | Live playthrough skips idle time and plays fragment steps faster | decided | SLM-Q12, SLM-D42, SLM-D43 |
 | SLM-D46 | Isometric kit shipped theme-neutral, theme values through `theme()` | decided | SLM-Q14, SLM-D44 |
@@ -64,6 +64,9 @@ code_ref: "uncommitted"
 | SLM-D52 | Deck repository grouped by role into root folders: `content/`, `slide/`, `engine/`, `docs/`, `.work/`; one folder per slide | decided | SLM-D14, SLM-D31, SLM-D39, SLM-D41, SLM-D47, SLM-D50, SLM-D51, SLM-Q19, SLM-Q22 |
 | SLM-D53 | Capture engine of the skill: `chrome-headless-shell` first, Chrome and Edge as fallback | decided | SLM-D19, SLM-D26, SLM-Q23 |
 | SLM-D54 | Whole deck exported as one HTML file by `build-single.mjs`, composition in the player's `srcdoc` | decided | SLM-D31, SLM-D47, SLM-D52 |
+| SLM-D55 | Deck guidance is independent optional principles; only technical invariants are hard; storyline phases become a menu | decided | SLM-D33, SLM-D56, SLM-D57 |
+| SLM-D56 | Layout and timing style parts become principles; audits advisory except timing `midair`, `cut`, `stale` and the Kahoot import limits; `keynote-summary.md` removed | decided | SLM-D42, SLM-D43, SLM-D55 |
+| SLM-D57 | A chosen theme keeps its own rules: FCAJ slate, QR placement and isometric placement stay FCAJ rules | decided | SLM-D34, SLM-D55, SLM-D56 |
 | SLM-Q2 | Licence status of a skill derived from the official `slideshow` | open | SLM-D3 |
 | SLM-Q11 | Whether the GitHub `origin` is an allowed publication target under the STYL Git server rule | open | SLM-Q2, SLM-D30 |
 | SLM-Q15 | Ticker reveal for ambient loops in the live-motion reference | open | SLM-D45 |
@@ -456,6 +459,34 @@ code_ref: "uncommitted"
 - Open: the `composition/sfx/*.mp3` requests of the present page have no file in this deck, in the site or in the export; whether to inline sound effects when a deck has them is untried.
 
 ## Open questions
+
+### SLM-D55: Deck guidance is a set of independent optional principles; only technical invariants are hard
+
+- Decision: guidance for building a deck is a set of independent principles that an agent applies selectively, never all together; only the runtime facts (each stated with its cause), consent and safety rules, and licence and personal-data rules are hard. The storyline phases of SLM-D33 (discover, word outline, visual and motion outline, storyboard) stay as a menu: an agent uses the phases the person lacks, asks only what is missing, and accepts a brought outline or content file as it is; the five approval gates become one principle (check the direction where the person would be surprised). `AGENTS.md` gains a "Stance" section, the reference folder `principles/` for optional principle sets, and the field "Principle or rule?" in the entry format. The work runs as six steps in SLM-P22. Decided by the user (Kai), 2026-12-22, on the flexibility audit.
+- Why: the skill had grown into a fixed process and a fixed look (five approval gates before a build, fixed layout numbers, checks that fail on taste), so a deck that did not match one benchmark deck was out of bounds; the owner wants the agent to choose what fits the person's input [user].
+- What breaks if ignored: every deck is pushed through the process and the look of one benchmark deck, a person who brought an outline or a content file is asked for it again, and a script fails a deck for taste.
+- Principle or rule? Rule: the runtime facts of `SKILL.md`, which have a technical cause. Principle: the storyline phases, layout and style hints, pacing numbers, repository layout defaults.
+- Rejected: keeping the five mandatory approval gates and the gated storyline of SLM-D33 as the only route - the user chose the optional menu [user].
+- Supersedes: the gating of SLM-D33 (phases and gates mandatory, "do not build from an unaccepted outline"); the files and the discover, word-outline and visual-outline content of SLM-D33 stay. The style and process parts of SLM-D42 and SLM-D43 are superseded by SLM-D56.
+- Not yet done: `SKILL.md`, the references and the scripts still carry the earlier wording; steps 2 to 6 of SLM-P22 change them.
+
+### SLM-D56: Layout and timing style parts become principles; audits advisory except the failing set; `keynote-summary.md` removed
+
+- Decision: of SLM-D42 and SLM-D43, the facts stay and the style and process parts become principles. Facts that stay: the click model (tweens end by their hold, nothing after the last hold, no auto-advance, hold pad above one frame, holds derived from tweens and not typed), and `scripts/timing-audit.mjs` findings `midair`, `cut` and `stale`, which keep failing the run, as do the Kahoot import limits (question count, text length, time) of `scripts/quiz-check.mjs`. Principles: header and title placement that follows content, even title wraps, the layout and alignment check, pacing numbers (benchmark values to adapt), the click walk at the end of a phase, the audit "after every build" cadence. The layout audit, the other timing-audit findings, the click walk budget and the quiz spread and key findings become advisory report items. The rule that the orchestrator re-runs the timing audit and the click walk before accepting workers' slides is dropped. `references/layout/keynote-summary.md` is removed and kept as one optional paragraph in the layout principles. Decided by the user (Kai), 2026-12-22.
+- Why: the audit found that fixed numbers (24 to 60 px gap, 8 to 11 tiles, 3.6 s step, 0.5 s idle gap) were applied to every deck, that the layout audit is tied to FCAJ selectors and silently does nothing on another deck, and that scripts failed a deck for taste [user]. `midair`, `cut` and `stale` are real faults of the live runtime, and the Kahoot limits make an import fail [user].
+- What breaks if ignored: decks keep one benchmark look, an agent loops to satisfy a gate that tests taste, and a worker optimises for the gate it is given (the cause recorded in SLM-D43 stays true for the failing set, which therefore stays).
+- Principle or rule? Rule: the failing set above. Principle: everything else named in this entry.
+- Rejected: keeping every audit failing and the keynote board as a fixed template (8 to 11 tiles) - the user chose advisory audits and one optional paragraph [user].
+- Supersedes: the style and process parts of SLM-D42 (the four layout rules as every-deck rules, the keynote board) and SLM-D43 (the audit cadence, the click walk at every phase end, the orchestrator re-run).
+- Not yet done: the files, scripts and `SKILL.md` lines still read as before; steps 2 to 6 of SLM-P22 change them.
+
+### SLM-D57: A chosen theme keeps its own rules; FCAJ slate, QR placement and isometric placement stay FCAJ rules
+
+- Decision: SLM-D55 and SLM-D56 loosen only the general layer (process, general style hints, general check scripts). A theme's own rules bind when that theme is named, so the FCAJ `slate` background on every scene slide, the QR placement of the closing slide and the isometric placement in `theme/fcaj/` stay FCAJ rules and `theme/` and `docs/baseline/theme-fcaj/` are not changed by the restructure. Decided by the user (Kai), 2026-12-22.
+- Why: the theme is identity the person asked for by name, and a theme applied by default or loosened by a general principle stops being the template of that event [user]; SLM-D34 already keeps a theme to identity only and called by name.
+- What breaks if ignored: a general principle rewrites a brand template the person chose, or the theme's rules leak into decks that did not ask for it.
+- Principle or rule? Rule within the chosen theme; optional everywhere else.
+- Rejected: softening the FCAJ `slate`, QR and isometric placement numbers to "worked on the benchmark deck" - the user chose to keep them as FCAJ rules [user].
 
 ### SLM-Q2: Licence status of a skill derived from the official `slideshow`
 

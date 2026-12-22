@@ -2,21 +2,26 @@
 
 Rules for an agent that improves the `slide-motions` skill in this repository. Read this file in full before changing anything. The repository root is `C:\.repos\Skills\slide-motions`; the skill is the folder `slide-motions/`.
 
+## Stance
+
+Guidance for building a deck is a set of independent principles that an agent applies selectively. Only technical invariants are hard: the runtime facts (what the engine does and what breaks without a measure), consent and safety rules, licence and personal-data rules. A theme's own rules bind when that theme is chosen and not otherwise. A new addition is a principle by default, with its benefit and the case where to skip it; it becomes a rule only with a technical cause that can be named and reproduced. Why: a style habit written as a rule gets applied to every deck, narrows the look and the process to one deck's taste, and is checked by scripts that fail on taste.
+
 ## What this skill is
 
-A wrapper over the official HyperFrames skills. It carries no copy of an official file; `SKILL.md` is derived from the official `slideshow` `SKILL.md`. `slide-motions/SKILL.md` is a thin layer on the official `slideshow` skill: Step 0 finds or installs the official skills, then a short list of rules changes how a deck is built. Everything else belongs to HeyGen and is read from where the person installed it. An improvement that restates official guidance breaks this model: the copy goes stale at the next tag.
+A wrapper over the official HyperFrames skills. It carries no copy of an official file; `SKILL.md` is derived from the official `slideshow` `SKILL.md`. `slide-motions/SKILL.md` is a thin layer on the official `slideshow` skill: Step 0 finds or installs the official skills, then a short list of runtime facts changes how a deck is built, and optional principle sets cover style, layout and process. Everything else belongs to HeyGen and is read from where the person installed it. An improvement that restates official guidance breaks this model: the copy goes stale at the next tag.
 
 ## Where an improvement goes
 
 | The improvement is | Put it in | Not in |
 |---|---|---|
-| A rule that changes how a deck is built and that the stock `slideshow` skill lacks or gets wrong (a runtime behaviour, a seek or freeze fault) | `slide-motions/SKILL.md`, section "What changes from a video project" (or "Porting an existing page", "Present and hand off") | a reference file, if every deck needs it |
+| A runtime fact: a technical invariant that the stock `slideshow` skill lacks or gets wrong (a runtime behaviour, a seek or freeze fault), stated with its cause | `slide-motions/SKILL.md`, section "What changes from a video project" (or "Porting an existing page", "Present and hand off") | a reference file, if every deck needs it |
 | A method with code that only some decks need (live playthrough, ambient loops, a new motion technique) | a file in the topic folder of `slide-motions/references/` that owns it (see "Reference layout"), plus one row in the "Where to read more" table of `SKILL.md` | `SKILL.md` body |
 | How to find the official skills, a new search location, a new client | `slide-motions/references/upstream/resolve.md` | `SKILL.md`, which keeps only the stub |
 | A new install route, a changed install command, a new client's route | `slide-motions/references/upstream/install.md` | `upstream/resolve.md` |
-| A layout rule or the layout audit (`scripts/layout-audit.mjs`, a standalone tool, not part of the site engine) | `slide-motions/references/layout/` and the script; try it on a real deck | `SKILL.md` body beyond its one-line rule |
-| A click-timing rule, the beat method, the timing audit or the click walk (`scripts/timing-audit.mjs`, `scripts/click-walk.mjs`, standalone tools) | `slide-motions/references/deck/click-timing.md` and the scripts; try them on a real deck, the click walk on `present` | `SKILL.md` body beyond its one-line rule |
-| An audience quiz rule or the quiz check (`scripts/quiz-check.mjs`, a standalone tool run from the skill folder) | `slide-motions/references/storyline/audience-quiz.md` and the script; try it on a real deck's quiz file, `--xlsx` included | `SKILL.md` body beyond its one-line reading row |
+| A layout fact or principle, or the layout audit (`scripts/layout-audit.mjs`, a standalone advisory tool, not part of the site engine) | `slide-motions/references/layout/` and the script, a style principle in `slide-motions/references/principles/`; try the script on a real deck | `SKILL.md` body beyond its one-line pointer |
+| A click-timing fact, the beat method, the timing audit or the click walk (`scripts/timing-audit.mjs`, `scripts/click-walk.mjs`, standalone tools) | `slide-motions/references/deck/click-timing.md` and the scripts; try them on a real deck, the click walk on `present` | `SKILL.md` body beyond its one-line pointer |
+| An audience quiz fact or the quiz check (`scripts/quiz-check.mjs`, a standalone tool run from the skill folder) | `slide-motions/references/storyline/audience-quiz.md` and the script; try it on a real deck's quiz file, `--xlsx` included | `SKILL.md` body beyond its one-line reading row |
+| A style, layout or process principle for building a deck (optional, applied selectively) | a file of its own in `slide-motions/references/principles/`, one independent set per file, with the benefit of each point and the case where to skip it, plus one row in the "Where to read more" table of `SKILL.md` | `SKILL.md` body; a runtime-facts line; a fixed number written as a requirement |
 | An isometric technique, a kit function or a theme key of the isometric kit (`scripts/iso-kit.mjs`, a standalone module the generators import) | `slide-motions/references/deck/isometric.md` and the kit; theme values in `theme/<name>/isometric.md`; regenerate a real deck's scenes and compare the bytes | brand values hardcoded in the kit |
 | A change to the deck-site engine (cover capture, homepage, site build, single-deck site build, single HTML file export `build-single.mjs`, Pages workflows, the Vercel `vercel.json`) | the files in `slide-motions/scripts/` and the guidance in `slide-motions/references/site/deck-site.md`; raise the `slide-motions site v<N>` header in every engine file | a copy inside one deck repository only, which leaves the others behind |
 | A brand template for a named event or organisation (backgrounds, header, footer, fonts, closing slide) | `slide-motions/theme/<template-name>/` (see "Theme layout"), plus one row in the "Where to read more" table and one name in the "Themes" section of `SKILL.md` | `slide-motions/references/`, which holds methods every deck may use; `SKILL.md` body |
@@ -41,6 +46,7 @@ Every improvement lands in a reference file, one of two ways:
 | `deck/` | The deck repository layout, the generator, the toolchain, live motion, click timing, isometric scenes |
 | `layout/` | Header, body and footer placement, title wrapping, the layout and alignment check, the section summary board |
 | `site/` | Cover thumbnails, the homepage of all decks, the Pages deploy |
+| `principles/` | Optional principle sets for style, layout and process; each file stands alone |
 
 A new concern gets a new folder and a row here in the same change.
 
@@ -63,16 +69,16 @@ A brand template lives in `slide-motions/theme/<template-name>/`, kebab-case, on
 Then make `SKILL.md` reach it, because an agent never opens a file `SKILL.md` does not name:
 
 - A new file needs a row in the "Where to read more" table: the need in the left column, the path in the right.
-- Add or change a section of `SKILL.md` only when the improvement is a rule every deck needs (it then goes under "What changes from a video project", "Porting an existing page" or "Present and hand off", stated in one or two lines with its cause) or when the router needs a new step. If the point is long, keep one line in `SKILL.md` and the detail in the reference file.
+- Add or change a section of `SKILL.md` only when the improvement is a runtime fact every deck needs (it then goes under "What changes from a video project", "Porting an existing page" or "Present and hand off", stated in one or two lines with its cause) or when the router needs a new step. If the point is long, keep one line in `SKILL.md` and the detail in the reference file.
 - A new section in `SKILL.md` stays short; if it grows past a few lines, move the body into a reference file and leave a pointer.
 
-`SKILL.md` stays a router plus the layer rules: do not let it grow by pasting a method into it.
+`SKILL.md` stays a router plus the runtime facts: do not let it grow by pasting a method or a style principle into it.
 
-## Before adding a rule
+## Before adding a rule or a principle
 
 1. Check the rule against the official skill at the paired version and, when the installed version differs, against the installed one. Read the official `slideshow` `SKILL.md` in full. If upstream already says it, do not add it.
-2. Reproduce the fault or the gain, or have evidence from a real deck: `check --json` output, a `snapshot`, or an observation of the presented deck. A rule written from memory or from a guess is not added. A static check is not evidence that motion works live.
-3. State the rule with its cause in the same sentence: what happens without it and why (for example, "without the root clock only the first slide plays"). A rule without its cause is the one a later agent deletes as noise.
+2. For a rule (a technical invariant), reproduce the fault or the gain, or have evidence from a real deck: `check --json` output, a `snapshot`, or an observation of the presented deck. A rule written from memory or from a guess is not added. A static check is not evidence that motion works live. For a principle (style, layout, process), a fault reproduction is not needed: name the deck or the reason it helped, and say what it is for and when to skip it.
+3. State a rule with its cause in the same sentence: what happens without it and why (for example, "without the root clock only the first slide plays"). A rule without its cause is the one a later agent deletes as noise. State a principle with its benefit and its exception; a number may appear only as "worked on one deck", never as a requirement. A principle that cannot name a technical cause is not worded as a rule.
 4. When upstream later absorbs a rule, remove it from `SKILL.md` as part of the next tag update (procedure in "Upstream pairing" below).
 
 ## Constraints that every edit keeps
@@ -116,7 +122,7 @@ Run from the repository root and report the result as observed, never as assumed
 
 The pack in `docs/baseline/slide-motions/` is the decision log and status record. Before creating or editing any pack file, read the pack contract in the `baseline-core` skill (`references/pack-contract.md`) in full, every time.
 
-- A new rule that changes behaviour, or a rejected alternative: add an entry to `slide-motions.hallucination.md` with Decision, Why, What breaks if ignored, Rejected, and its row in the Entry index. Allocate the next `SLM-D<N>` by scanning every pack document, never from memory.
+- A new rule that changes behaviour, a principle, or a rejected alternative: add an entry to `slide-motions.hallucination.md` with Decision, Why, What breaks if ignored, Rejected, the field "Principle or rule?" (principle: optional, applied selectively, "What breaks if ignored" names the cost of skipping it; rule: a technical invariant with its cause), and its row in the Entry index. Allocate the next `SLM-D<N>` by scanning every pack document, never from memory.
 - The user closes a decision. A choice between alternatives the user has not ruled on is an open question with your Recommendation, tagged `[agent]`, never a decision. Tag a reason `[user]` only when the user stated or confirmed it.
 - Work that finishes or starts goes in `slide-motions.roadmap.md` as a phase with its final evidence; a layout change goes in `slide-motions.sourcecode.md`; a change of current truth goes in `slide-motions.introduction.md`.
 - Do not delete a decision or a claim that was disproven: relocate it as a closed entry that records what was believed and what disproved it.

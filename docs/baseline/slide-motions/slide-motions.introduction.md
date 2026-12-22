@@ -3,7 +3,7 @@ baseline_schema: "3.0"
 pack: "slide-motions"
 document: "introduction"
 status: "active"
-updated: "2026-12-12"
+updated: "2026-12-22"
 code_ref: "uncommitted"
 ---
 
@@ -28,7 +28,8 @@ One agent skill, `slide-motions`: build a HyperFrames slideshow that presents li
 | Neither `hyperframes` nor `slideshow` is installed on this machine (Claude, agents and Gemini skill stores, plugin list) | observed 2026-11-14 |
 | The FireHydra vendor copies `.agents/skills/slideshow` and `.claude/skills/slideshow` equal the committed v0.9.41 | implemented |
 | `references/workflow/stages.md`, `references/storyline/discover.md`, `references/storyline/outline-words.md`, `references/deck/repo-layout.md` and `SKILL.md` Step 1 hold the deck project workflow (split from `project-workflow.md` by SLM-D32 on 2026-12-09); `SKILL.md` keeps every slide on the main line (SLM-D12), unique SVG defs ids per slide (SLM-D18) and accepts `composition_file_too_large` (SLM-D17) | implemented 2026-11-15; rules observed on the vLLM deck in `C:\.repos\Personal\S4`; the toolchain split (SLM-D16) not run |
-| `references/storyline/` runs a brainstorm as three gated phases: discover with story angles, word outline in revision rounds, visual and motion outline with a storyboard (SLM-D33) | implemented 2026-12-09, uncommitted; not yet run on a talk (SLM-P12) |
+| `references/storyline/` runs a brainstorm as three phases: discover with story angles, word outline in revision rounds, visual and motion outline with a storyboard (SLM-D33); the gating is superseded, the phases become a menu (SLM-D55), not yet reflected in the files | implemented 2026-12-09, uncommitted; not yet run on a talk (SLM-P12) |
+| Deck guidance is a set of independent optional principles an agent applies selectively; only the runtime facts, consent and safety, licence and personal-data rules are hard, and a chosen theme keeps its own rules (SLM-D55 to SLM-D57); `AGENTS.md` states it in "Stance". `SKILL.md`, the references and the scripts still carry the earlier gated and fixed wording until steps 2 to 6 of SLM-P22 | step 1 recorded 2026-12-22; steps 2 to 6 not started |
 | `slide-motions/theme/<name>/` holds brand templates applied only when named (SLM-D34); `SKILL.md` "Themes (only when named)" and `AGENTS.md` "Theme layout" reach them; the FCAJ theme, its assets and its evidence are in the pack `theme-fcaj` | implemented 2026-12-09, uncommitted |
 | Junctions `slide-motions` exist under the `agents` and `claude` skill targets | implemented, observed 2026-11-15 |
 | `/slide-motions` is listed in a session and drives a deck build | observed 2026-11-14 in Claude Code, standalone project install after a policy block; plugin and standalone global scenarios unverified |
