@@ -17,6 +17,8 @@
 
 A stock HyperFrames slideshow moves between slides by seeking, so every slide appears already finished. SlideMotions makes the presented deck play: entrances run at their authored speed up to each hold, and ambient loops (flowing lines, sweeps, pings) keep going while a slide is on screen. Stills, `check` and snapshots still see the clean, seek-only composition.
 
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/fig-clicks-dark.webp"><img src="assets/fig-clicks.webp" alt="Two timelines with a ring on each hold. Stock slideshow: a click seeks straight to the next hold, so the playhead jumps and the slide is already there. With SlideMotions: a click plays the motion up to the next hold, the playhead travels to it and the new card enters, then a ring pings while the slide is held." width="100%"></picture>
+
 Everything the HyperFrames slideshow gives you comes along:
 
 - slides with fragment reveals, every slide on the main line, and branching hotspots when you ask for them

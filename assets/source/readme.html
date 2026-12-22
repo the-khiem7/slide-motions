@@ -5,10 +5,11 @@
 <title>SlideMotions README illustrations</title>
 <!-- Source of ../<id>.webp and ../<id>-dark.webp (banner-social: ../banner-social.png). Render from the repo root with fd, the frontdoor-core harness (fd = uvx --from playwright --with pillow python -I <frontdoor-core>/scripts/fd.py):
        fd render assets/source/readme.html --root assets --out assets
-     Moving versions (banner, fig-motion, fig-flow; a looping animated WebP, 90 frames at 10 fps) with:
+     Moving versions (banner, fig-motion, fig-flow, fig-clicks; a looping animated WebP, 90 frames at 10 fps) with:
        fd animate assets/source/readme.html --root assets --item banner --call "drawBanner({v}, 90)" --name banner --out assets --motion loop --frames 90 --fps 10
        fd animate assets/source/readme.html --root assets --item fig-motion --call "drawMotion({v}, 90)" --name fig-motion --out assets --motion loop --frames 90 --fps 10
        fd animate assets/source/readme.html --root assets --item fig-flow --call "drawFlow({v}, 60)" --name fig-flow --out assets --motion loop --frames 60 --fps 10 --quality 55 --size 1500x500
+       fd animate assets/source/readme.html --root assets --item fig-clicks --call "drawClicks({v}, 60)" --name fig-clicks --out assets --motion loop --frames 60 --fps 10 --quality 55 --size 1500x450
      The draw functions ignore the sine value and count frames instead, so the motion runs one way and the loop restarts cleanly.
 
      Signature note
@@ -212,6 +213,53 @@
   <div class="abs flabel" style="left: 1030px; top: 262px">Pages site</div>
   <span class="chip mono fchip abs" style="left: 805px; top: 306px">hyperframes present</span>
 </div>
+<!-- What it does: what a click does. The stock slideshow seeks straight to the next hold; the layer plays the motion between two holds (click-timing.md, live-motion.md). drawClicks shows two clicks, then fades. -->
+<div class="item" id="fig-clicks" style="height: 360px">
+  <div class="abs panel-h" style="left: 60px; top: 30px; color: var(--muted)">Stock slideshow</div>
+  <div class="abs panel-h" style="left: 640px; top: 28px; display: flex; align-items: center; gap: 12px"><span>With</span><span class="brand lockup" style="font-size: 32px"><svg><use href="#tri" width="100%" height="100%"/></svg><span class="magic">SlideMotions</span></span></div>
+  <svg class="art" viewBox="0 0 1200 360">
+    <g transform="translate(60 88)">
+      <rect width="500" height="130" rx="12" fill="var(--slide)" stroke="var(--slideline)" stroke-width="2"/>
+      <rect x="30" y="22" width="150" height="16" rx="5" fill="var(--slidebar)"/>
+      <rect id="cl-c0" x="30" y="56" width="130" height="56" rx="9" fill="none" stroke="var(--slideline)" stroke-width="2.5"/>
+      <rect id="cl-c1" x="185" y="56" width="130" height="56" rx="9" fill="none" stroke="var(--slideline)" stroke-width="2.5"/>
+      <rect id="cl-c2" x="340" y="56" width="130" height="56" rx="9" fill="none" stroke="var(--slideline)" stroke-width="2.5"/>
+    </g>
+    <g transform="translate(80 262)">
+      <line x1="0" y1="0" x2="460" y2="0" stroke="var(--slideline)" stroke-width="4" stroke-linecap="round"/>
+      
+      <g fill="var(--panel)" stroke="var(--muted)" stroke-width="2.5"><circle cx="110" cy="0" r="6"/><circle cx="270" cy="0" r="6"/><circle cx="430" cy="0" r="6"/></g>
+      <circle id="cl-ring0" cx="110" cy="0" r="16" fill="none" stroke="var(--muted)" stroke-width="3"/>
+      <circle id="cl-ring1" cx="270" cy="0" r="16" fill="none" stroke="var(--muted)" stroke-width="3" opacity="0"/>
+      <circle id="cl-ring2" cx="430" cy="0" r="16" fill="none" stroke="var(--muted)" stroke-width="3" opacity="0"/>
+
+      <circle id="cl-head" cx="110" cy="0" r="10" fill="var(--muted)"/>
+    </g>
+    <g transform="translate(640 88)">
+      <rect width="500" height="130" rx="12" fill="var(--slide)" stroke="var(--slideline)" stroke-width="2"/>
+      <rect x="30" y="22" width="150" height="16" rx="5" fill="url(#gh)"/>
+      <rect id="ck-c0" x="30" y="56" width="130" height="56" rx="9" fill="var(--acetate)" stroke="var(--acetateline)" stroke-width="2.5"/>
+      <rect id="ck-c1" x="185" y="56" width="130" height="56" rx="9" fill="var(--acetate)" stroke="var(--acetateline)" stroke-width="2.5"/>
+      <rect id="ck-c2" x="340" y="56" width="130" height="56" rx="9" fill="var(--acetate)" stroke="var(--acetateline)" stroke-width="2.5"/>
+    </g>
+    <g transform="translate(660 262)">
+      <line x1="0" y1="0" x2="460" y2="0" stroke="var(--slideline)" stroke-width="4" stroke-linecap="round"/>
+      <line id="ck-prog" x1="0" y1="0" x2="110" y2="0" stroke="var(--trail)" stroke-width="4" stroke-linecap="round"/>
+      <g fill="var(--panel)" stroke="var(--muted)" stroke-width="2.5"><circle cx="110" cy="0" r="6"/><circle cx="270" cy="0" r="6"/><circle cx="430" cy="0" r="6"/></g>
+      <circle id="ck-ring0" cx="110" cy="0" r="16" fill="none" stroke="#06E3FA" stroke-width="3"/>
+      <circle id="ck-ring1" cx="270" cy="0" r="16" fill="none" stroke="#06E3FA" stroke-width="3" opacity="0"/>
+      <circle id="ck-ring2" cx="430" cy="0" r="16" fill="none" stroke="#06E3FA" stroke-width="3" opacity="0"/>
+      <circle id="ck-ping" cx="110" cy="0" r="16" fill="none" stroke="#06E3FA" stroke-width="3" opacity="0"/>
+      <circle id="ck-head" cx="110" cy="0" r="10" fill="#06E3FA"/>
+    </g>
+  </svg>
+  <span class="chip abs" id="cl-click" style="left: 466px; top: 32px">click</span>
+  <span class="chip abs" id="ck-click" style="left: 1056px; top: 32px">click</span>
+  <div class="abs cap" style="left: 150px; top: 282px; width: 120px">hold</div>
+  <div class="abs cap" style="left: 730px; top: 282px; width: 120px">hold</div>
+  <div class="abs cap" style="left: 60px; top: 312px; width: 500px">A click seeks straight to the next hold.</div>
+  <div class="abs cap" style="left: 640px; top: 312px; width: 520px; color: var(--ink)">A click plays the motion up to the next hold.</div>
+</div>
 <!-- Section icons, shown at 32 px beside each heading. -->
 <div class="item" id="ic-does" style="width: 64px; height: 64px">
   <svg class="art" viewBox="0 0 64 64">
@@ -364,7 +412,47 @@
     ping.setAttribute("opacity", (hold * (1 - cyc) * fade).toFixed(3));
   }
   function drawFlow(v, frames) { var f = frameCounter("__fl", frames); setFlow(f.p, f.n); }
-  // Still images: the banner at rest with the trails mid-flow, the figure after both slides have landed.
+
+  // fig-clicks: two clicks. Stock: the playhead jumps to the next hold and the card is there. Layer: the playhead travels and the card enters, then a ring pings on the hold. p 0.12 and 0.46 are the clicks, 0.86-1 fades back to the start.
+  var HOLD_X = [110, 270, 430], CLICK_P = [0.12, 0.46], CLICK_LEN = 0.16;
+  function setClicks(p, n) {
+    var fade = p > 0.86 ? 1 - (p - 0.86) / 0.14 : 1;
+    var e1 = easeOut((p - CLICK_P[0]) / CLICK_LEN), e2 = easeOut((p - CLICK_P[1]) / CLICK_LEN);
+    var lcur = p >= CLICK_P[1] ? 2 : p >= CLICK_P[0] ? 1 : 0;
+    var rx = HOLD_X[0] + (HOLD_X[1] - HOLD_X[0]) * e1 + (HOLD_X[2] - HOLD_X[1]) * e2;
+    var settled = (p < CLICK_P[0] || p >= CLICK_P[0] + CLICK_LEN) && (p < CLICK_P[1] || p >= CLICK_P[1] + CLICK_LEN);
+    var rcur = p >= CLICK_P[1] + CLICK_LEN ? 2 : p >= CLICK_P[0] + CLICK_LEN ? 1 : p < CLICK_P[0] ? 0 : -1;
+    if (p >= CLICK_P[1] && p < CLICK_P[1] + CLICK_LEN) rcur = -1;
+    function put(id, x) { document.getElementById(id).setAttribute("cx", x.toFixed(1)); }
+    put("cl-head", HOLD_X[lcur]); put("ck-head", rx);
+    document.getElementById("ck-prog").setAttribute("x2", rx.toFixed(1));
+    document.getElementById("cl-head").setAttribute("opacity", fade.toFixed(3));
+    document.getElementById("ck-head").setAttribute("opacity", fade.toFixed(3));
+    for (var i = 0; i < 3; i++) {
+      document.getElementById("cl-ring" + i).setAttribute("opacity", (lcur === i ? fade : 0).toFixed(3));
+      document.getElementById("ck-ring" + i).setAttribute("opacity", (rcur === i ? fade : 0).toFixed(3));
+    }
+    // cards: the first is always there, the others arrive with a click
+    var le = [1, p >= CLICK_P[0] ? 1 : 0, p >= CLICK_P[1] ? 1 : 0], re = [1, e1, e2];
+    for (var c = 0; c < 3; c++) {
+      var lc = document.getElementById("cl-c" + c), kc = document.getElementById("ck-c" + c);
+      var lo = c === 0 ? 1 : 1 - (1 - le[c]) - (1 - fade) * le[c];
+      lc.setAttribute("opacity", Math.max(0, lo).toFixed(3));
+      kc.setAttribute("opacity", (c === 0 ? 1 : re[c] * fade).toFixed(3));
+      kc.setAttribute("transform", "translate(0 " + (c === 0 ? 0 : (1 - re[c]) * 24).toFixed(1) + ")");
+    }
+    var ping = document.getElementById("ck-ping"), cyc = (n % 15) / 15;
+    ping.setAttribute("cx", rx.toFixed(1));
+    ping.setAttribute("r", (16 + cyc * 28).toFixed(1));
+    ping.setAttribute("opacity", ((settled && p >= CLICK_P[0] ? 1 : 0) * (1 - cyc) * fade).toFixed(3));
+    // the click chips light up on the click and for a short moment after it
+    var lit = 0;
+    for (var k = 0; k < 2; k++) if (p >= CLICK_P[k] - 0.02 && p < CLICK_P[k] + 0.08) lit = 1;
+    var o = (0.65 + 0.35 * lit).toFixed(2);
+    document.getElementById("cl-click").style.opacity = o;
+    document.getElementById("ck-click").style.opacity = o;
+  }
+  function drawClicks(v, frames) { var f = frameCounter("__ck", frames); setClicks(f.p, f.n); }  // Still images: the banner at rest with the trails mid-flow, the figure after both slides have landed.
   setBanner(0.5, 4);
   setMotion(0.7, 5);
   setFlow(0.7, 4);
