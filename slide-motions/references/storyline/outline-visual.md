@@ -15,6 +15,15 @@ Before the slide rows, propose the deck's look and let the person choose from sa
 - Compare visually: build one sample slide per look from the same real slide (a title, a table or chart, a diagram), `snapshot` each, and show the images side by side. Choose nothing before the person has seen them. A theme the person names (FCAJ) replaces this step.
 - Record the chosen look in the content file section "Visual outline", above the slide rows. Gate: the person accepts the look with the visual outline.
 
+## Layout system and wayfinding
+
+Define these in the visual outline, with the look, before the slide rows. They apply with any look, neutral included, and leave 3D, isometric and other mechanism visuals as they are.
+
+- **A layout system, not one frame.** Define a small set of different layouts for the deck, drawn from: section opener, illustration plus text, full-bleed illustration with overlay captions, two-column comparison, timeline, annotated diagram, definition card, table, keynote board. Map every slide to one, with the reason in the Layout column. One frame for every slide (title, subtitle, one centred box holding the illustration) is a defect: without variety the deck is monotonous and the audience cannot tell one slide from the next.
+- **Wayfinding.** Every slide shows its section (a small section marker or breadcrumb) and its slide number. A section opener differs in rank from a content slide (larger, its own layout), so the audience always knows the section, the topic and what the slide says.
+- **Self-explanatory slides.** Every slide carries a short content text: the key point, and a brief caption or annotation for each illustration, so it can be understood without the presenter. An illustration-only slide is allowed only when the owner asked for it. The annotation is plain text beside or on the illustration, not a figure number or a framed plate.
+- **Academic content in varied forms.** Do not show every academic list as the same table. Choose among grouped tables, bars or charts, matrices, definition cards, comparison axes and annotated lists, and give a one-line reason per choice in the Layout column.
+
 ## The visual outline
 
 One row per slide, in the content file section "Visual outline".
@@ -22,6 +31,7 @@ One row per slide, in the content file section "Visual outline".
 | Column | Holds |
 |---|---|
 | Slide | Number, as in the word outline |
+| Layout | The layout from the deck's layout system (section "Layout system and wayfinding") and the reason in a few words |
 | Visual | The type (table below) and what it concretely shows: which boxes, which numbers, which arrow |
 | Metaphor | Where the talk's metaphor appears on this slide, or none |
 | Beats | One line per fragment: what moves, and the sentence of the script it lands on |
@@ -57,6 +67,7 @@ Before hand-building any named visual, search the registry as `SKILL.md` says.
 - Ambient motion only where it means something (packets in a flow, a sync turning) and only on slides held long enough to watch it. Text-heavy slides stay still so the audience can read.
 - Entrances and ambient loops that play in the presented deck follow `references/deck/live-motion.md`; a background that moves follows the theme's own guidance.
 - Every slide planned for more than about two minutes of speaking has at least one beat or one ambient motion (`outline-words.md`, speaking time).
+- Check before the gate: no two consecutive slides share a layout without a reason, every slide has a section marker, a number and a content text, and the storyboard shows the layouts.
 - Gate: the person accepts the visual outline before the storyboard.
 
 ## Storyboard
