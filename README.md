@@ -35,13 +35,10 @@ And it runs the project around the deck:
 - a GitHub Pages site deployed by a browser-free workflow: a repository of one deck publishes the deck itself, with no homepage; a repository of several decks gets a cover thumbnail per deck and a homepage with "Open deck" and "Audience" buttons
 
   <picture><source media="(prefers-color-scheme: dark)" srcset="assets/fig-site-dark.webp"><img src="assets/fig-site.webp" alt="Two ways the site is published. One deck: the deck is the site root, with no homepage and no thumbnail. Several decks: a homepage of cover cards, each with a cover, a title and two buttons, Open deck and Audience; more cards continue past the edge." width="100%"></picture>
-- optional design principles (a neutral look for professional audiences, layout variety, wayfinding, varied forms for academic content, header and title placement, click pacing) that the agent applies selectively; only the runtime facts in `SKILL.md` are firm, each with its cause
-- click timing: holds derived from the tweens as one beat per click, so no hold freezes motion half-way
-- isometric scenes with a camera zoom into one part of a diagram per beat, from a small kit the deck generators import
-- a multiple-choice audience quiz for Kahoot, with a check script and a spreadsheet export
-- audits you can run when layout or motion changed: `timing-audit.mjs`, `layout-audit.mjs`, `click-walk.mjs`
-- the whole deck exported as one self-contained HTML file, and a `vercel.json` so the repository imports into Vercel without changing a setting
-- the FCAJ brand theme when you name it: the event backgrounds redrawn in CSS and SVG, header, footer, Arimo font, background motion, and a closing slide with your LinkedIn and GitHub QR codes generated on your machine
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/fig-extras-dark.webp"><img src="assets/fig-extras.webp" alt="Optional extras, each one standalone. Look: design principles, and the FCAJ theme when you name it. Timing: click timing and isometric scenes with a camera zoom. Check: the timing audit, the layout audit and the click walk. Share: an audience quiz for Kahoot, and the whole deck as one HTML file." width="100%"></picture>
+
+Optional, each one on its own, so a deck takes only what it needs; only the runtime facts in `SKILL.md` are firm. Paths and scripts, including the audits and the `vercel.json`, are in the Reference table below.
 
 ## <picture><source media="(prefers-color-scheme: dark)" srcset="assets/ic-how-dark.webp"><img src="assets/ic-how.webp" alt="" height="32" align="top"></picture> How it works
 
