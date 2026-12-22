@@ -21,7 +21,7 @@ Read `references/workflow/stages.md`. It decides whether this is a brainstorm, a
 
 ## Themes and looks
 
-Apply a brand theme only when the person names it; otherwise the deck's look comes from the visual outline, which proposes looks from sample slides and recommends `neutral` first for professional, corporate, colleague or customer topics (`references/storyline/outline-visual.md`, section "Look"). A distinctive look is recommended only when the person asked for it. A theme in `theme/<name>/THEME.md` sets the brand identity only (backgrounds, header, footer, fonts) and never fixes the layout inside a slide, so it cannot narrow the visual outline. Available: `theme/neutral/THEME.md` (neutral: white, dark ink, one accent, sans-serif, no frames; the default recommendation for professional topics), `theme/fcaj/THEME.md` (FCAJ, AWS First Cloud AI Journey events), with its closing QR codes in `theme/fcaj/closing-qr.md` and its isometric scene colours in `theme/fcaj/isometric.md`.
+Apply a brand theme only when the person names it; otherwise the deck's look comes from the visual outline, which proposes looks from sample slides and recommends `neutral` first for professional, corporate, colleague or customer topics (`references/storyline/outline-visual.md`, section "Look"). A distinctive look is recommended only when the person asked for it. A theme in `theme/<name>/THEME.md` sets the brand identity only (backgrounds, header, footer, fonts) and never fixes the layout inside a slide, so it cannot narrow the visual outline. Available: `theme/neutral/THEME.md` (neutral: a constraint, not a template, with principles and a check list; the agent designs each neutral look; the default recommendation for professional topics), `theme/fcaj/THEME.md` (FCAJ, AWS First Cloud AI Journey events), with its closing QR codes in `theme/fcaj/closing-qr.md` and its isometric scene colours in `theme/fcaj/isometric.md`.
 
 ## Where to read more
 
@@ -49,7 +49,7 @@ Paths are inside the official skill folders found in Step 0.
 | Header, body and footer placement by content density, title wrapping | `references/layout/header-title.md` (this skill) |
 | Layout and alignment check after a build, `scripts/layout-audit.mjs` | `references/layout/alignment-check.md` (this skill) |
 | Section recap or summary slide as a keynote board | `references/layout/keynote-summary.md` (this skill) |
-| Neutral look: palette, type, spacing, components | `theme/neutral/THEME.md` (this skill) |
+| Neutral look: what neutral means, what the agent decides per deck, check list | `theme/neutral/THEME.md` (this skill) |
 | FCAJ theme, only when named: backgrounds, header, footer, background motion | `theme/fcaj/THEME.md` (this skill) |
 | FCAJ closing slide with LinkedIn and GitHub QR codes | `theme/fcaj/closing-qr.md` (this skill) |
 | FCAJ colours, shading and label sizes of an isometric scene | `theme/fcaj/isometric.md` (this skill) |
