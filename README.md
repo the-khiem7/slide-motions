@@ -1,5 +1,5 @@
 <h1 align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.gif"><img src="assets/banner.gif" alt="SlideMotions: slide decks that move the moment you present, powered by HyperFrames. The SlideMotions logo, a gradient play triangle beside the wordmark. A larger play triangle glides onto a transparent sheet laid over a slide and holds there while dotted motion trails flow behind it." width="100%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.webp"><img src="assets/banner.webp" alt="SlideMotions: slide decks that move the moment you present, powered by HyperFrames. The SlideMotions logo, a gradient play triangle beside the wordmark. A larger play triangle glides onto a transparent sheet laid over a slide and holds there while dotted motion trails flow behind it." width="100%"></picture>
 </h1>
 
 <p align="center"><b>Ask your agent for a deck, then present a HyperFrames slideshow whose slides actually move: entrances play at real speed and ambient loops keep running while you talk.</b></p>
@@ -13,7 +13,7 @@
 
 ## <picture><source media="(prefers-color-scheme: dark)" srcset="assets/ic-does-dark.webp"><img src="assets/ic-does.webp" alt="" height="32" align="top"></picture> What it does
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/fig-motion-dark.gif"><img src="assets/fig-motion.gif" alt="Two slides side by side. Stock slideshow: navigation seeks straight to the hold, the playhead jumps and every slide lands as a finished still. With SlideMotions: the title, cards and icons enter one after another as the playhead travels to the hold at real speed, then dots flow between the cards and a ring pings while the slide is held." width="100%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/fig-motion-dark.webp"><img src="assets/fig-motion.webp" alt="Two slides side by side. Stock slideshow: navigation seeks straight to the hold, the playhead jumps and every slide lands as a finished still. With SlideMotions: the title, cards and icons enter one after another as the playhead travels to the hold at real speed, then dots flow between the cards and a ring pings while the slide is held." width="100%"></picture>
 
 A stock HyperFrames slideshow moves between slides by seeking, so every slide appears already finished. SlideMotions makes the presented deck play: entrances run at their authored speed up to each hold, and ambient loops (flowing lines, sweeps, pings) keep going while a slide is on screen. Stills, `check` and snapshots still see the clean, seek-only composition.
 

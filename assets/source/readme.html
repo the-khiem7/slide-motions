@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <title>SlideMotions README illustrations</title>
-<!-- Source of ../<id>.webp and ../<id>-dark.webp (banner-social: ../banner-social.png). Render from the repo root with:
-       uvx --from playwright --with pillow python -I <frontdoor-illustrate>/scripts/render.py assets/source/readme.html --root assets --out assets
-     Moving versions (banner, fig-motion) with:
-       uvx --from playwright --with pillow python -I <frontdoor-readme>/scripts/animate.py assets/source/readme.html --root assets --item banner --call "drawBanner({v}, 90)" --name banner --out assets
-       uvx --from playwright --with pillow python -I <frontdoor-readme>/scripts/animate.py assets/source/readme.html --root assets --item fig-motion --call "drawMotion({v}, 90)" --name fig-motion --out assets
+<!-- Source of ../<id>.webp and ../<id>-dark.webp (banner-social: ../banner-social.png). Render from the repo root with fd, the frontdoor-core harness (fd = uvx --from playwright --with pillow python -I <frontdoor-core>/scripts/fd.py):
+       fd render assets/source/readme.html --root assets --out assets
+     Moving versions (banner, fig-motion; a looping animated WebP, 90 frames at 10 fps) with:
+       fd animate assets/source/readme.html --root assets --item banner --call "drawBanner({v}, 90)" --name banner --out assets --motion loop --frames 90 --fps 10
+       fd animate assets/source/readme.html --root assets --item fig-motion --call "drawMotion({v}, 90)" --name fig-motion --out assets --motion loop --frames 90 --fps 10
      The draw functions ignore the sine value and count frames instead, so the motion runs one way and the loop restarts cleanly.
 
      Signature note
