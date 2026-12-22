@@ -170,8 +170,8 @@ Phase 7 (SLM-P7, GitHub Pages deploy pilot), in `C:\.repos\Personal\S4`:
 ## SLM-P22: Phase 22 - Restructure to principles
 
 - Deliver: six steps, one local commit each, approved by the user 2026-12-22 on the flexibility audit. Step 1 `AGENTS.md` stance and the pack decisions SLM-D55 to SLM-D57 (docs only). Step 2 `SKILL.md`: router, "Runtime facts" with their causes and one stance line. Step 3 `references/principles/` with independent principle sets, `layout/keynote-summary.md` removed into one optional paragraph, the layout and storyline references reduced to principles. Step 4 `workflow/stages.md` and the storyline references as a menu of phases. Step 5 the scripts: audits advisory except timing `midair`, `cut`, `stale` and the Kahoot import limits, selectors and numbers as flags. Step 6 the `deck/` and `site/` references, the README line and the final checks.
-- Status: in progress; step 1 recorded 2026-12-22, steps 2 to 6 not started.
-- Evidence: none yet beyond the recorded decisions; each step reports its `AGENTS.md` checks and the theme hashes in its own commit.
+- Status: in progress; step 1 recorded 2026-12-22, step 2 done 2026-12-22 (`SKILL.md` only: "Runtime facts (what changes from a video project)" with causes, one stance line, storyline phases as a menu, the "Slide layout (every deck)" section removed, the layout rows of the reading table marked optional, L98, hotspot, 40 px, catalog search, `check --json` and component-control wording softened), steps 3 to 6 not started.
+- Evidence: step 2 checks as observed: no `../` in `SKILL.md`; every `references/` and `theme/` file is named in `SKILL.md` and every named file exists; no en or em dash; description line 1013 characters; theme hashes equal the baseline; not run: a deck build, `check --json`, `snapshot` and `present` (wording change only, no behaviour change); each step reports its `AGENTS.md` checks and the theme hashes in its own commit.
 - Constraint: `theme/` and `docs/baseline/theme-fcaj/` stay byte-identical (SLM-D57); a general file a theme names keeps its path.
 - Decisions: SLM-D55, SLM-D56, SLM-D57; supersedes in part SLM-D33, SLM-D42, SLM-D43.
 
